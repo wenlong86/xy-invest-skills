@@ -1,0 +1,18 @@
+{
+  "time": "2026-06-22T10:33:39.832391",
+  "round": "第3轮-10:26",
+  "learned": [
+    "skills/xy_inv_* 这些其实是符号链接（symlink），不是普通文件",
+    "git add -A 会把符号链接也加入追踪，删除符号链接后git commit会删除它们",
+    "PROJ-007规范：skills/下只允许xy-inv-xxx格式子目录，软链不应纳入git"
+  ],
+  "problems": [
+    "ISSUE-030遗留：skills/xy_inv_* 软链存在多年，本以为是文件，实际是软链",
+    "git revert HEAD后需要手动还原数据文件和非关键文件"
+  ],
+  "improvements": [
+    "skills/xy_inv_* 软链已从git删除（已推送），但本地仍可重建供本地开发使用",
+    "根目录data/openclaw/_push/和reports/openclaw/仍存在，待ISSUE-038处理"
+  ],
+  "comparison_vs_last": "第2轮做了目录巡检但没发现skills/xy_inv_*软链问题；本轮通过git commit异常发现并修复"
+}

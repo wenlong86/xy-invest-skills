@@ -1,0 +1,107 @@
+{
+  "date": "2026-06-15",
+  "agent": "openclaw",
+  "rounds": [
+    {
+      "round": "小龙运营晚报",
+      "time": "18:09",
+      "learned": "晚报生成需走 evening_brain_report.py 路径，配置 path_config 后从PROJECT_ROOT读取；已确认脚本可独立运行",
+      "discovered": "1) SQLite market_sentiment 表不存在导致情绪数据异常（涨跌0:0）；2) stock_codes.json、symbol_name_mapping.json 路径错误指向绝对/home/ubuntu/路径",
+      "improvement": "1) 记录本次晚报到推送队列；2) 后续每日检查一次持仓快照是否生成；3) 待小树确认旧路径脚本是否需要打补丁迁移",
+      "tasks_completed": [
+        "生成晚间晚报",
+        "写入推送队列",
+        "记录执行日志"
+      ],
+      "tasks_blocked": [
+        "market_sentiment表未初始化（数据源依赖）"
+      ]
+    },
+    {
+      "round": "小龙每4小时推进-第4轮",
+      "time": "18:33",
+      "learned": "1) 规范文档引用路径 skills/xy-inv-process/data/docs/standards/ 已迁移到新位置；2) cron 引擎里 every_4h_push 任务在跑（1157fdd2），不是 ISSUE-023 描述的 0 轮/天——这是登记时判断错误；3) cron 工具被限制（只允许 self job），无法直接 add daily_analysis，需小树做 cron_sync.py",
+      "discovered": "1) ISSUE-023 真实状态：每天 6 轮的 every_4h_push 已注册，但**连续 2 次 LLM timeout（5.5分钟未产出）**，且 daily_analysis 凌晨分析任务确实未注册（cron 引擎总共 1 个任务）；2) 工作区有大量本地未提交变动（5个 cron 配置文件被删 + MEMORY.md 缩短 1445 行），是上一次定时任务精简的遗留，需确认是否要 commit",
+      "improvement": "1) 修正 ISSUE-023 描述（一半对一半错）；2) 登记新 ISSUE-024：每4小时任务 LLM 连续 timeout；3) 评估上一轮遗留未提交变动，发现非本人改动不擅自动",
+      "tasks_completed": [
+        "代码合并观察（无 remote）",
+        "功能测试 core 模块 import OK",
+        "任务推进 P0：核对 ISSUE-023 状态",
+        "成长记录追加",
+        "登记新 ISSUE-024"
+      ],
+      "tasks_blocked": [
+        "ISSUE-023 修复：cron 工具限制无法 add 任务，需小树做 cron_sync.py（依赖 P0 已升级）",
+        "ISSUE-024 修复：LLM timeout 是模型侧问题，运行时配置 models.providers.timeoutSeconds"
+      ]
+    },
+    {
+      "round": "小龙每4小时推进-第5轮",
+      "time": "22:25",
+      "learned": "1) 完整执行了规范5.1流程：代码合并→学习→巡检→测试→推进→写日志→commit；2) Fast-forward合并实际比重base快很多；3) 报告引擎的DB路径**修复后仍错**——小马说改对了，但路径根本不存在；4) 区分追踪文件 vs 未追踪文件很重要：git clean -fd会删未追踪，但git checkout HEAD -- 能恢复追踪的",
+      "discovered": "1) **ISSUE-025 (新)**：report_engine.py 4处DB路径全部错误，hermes的DB实际在 `xy-inv-strategy/data/hermes/`，代码里却写 `xy_inv_tools/data/hermes/`（下划线+子技能错配）；2) **ISSUE-026 (新)**：工作区与 ~/.xy-investment-brain/skills/ 关系未澄清；3) report_engine的'修复'实际未生效——所有报告的影子账户持仓模块都拿不到数据；4) 之前8个文件变化(≥5)应走全面巡检，不是日常巡检",
+      "improvement": "1) 修正了工作区未追踪文件残留问题（clean + checkout恢复）；2) 把2个新发现登记为ISSUE-025/026，附详细根因+修复方案+截止时间；3) 写日志+成长记录形成完整闭环",
+      "tasks_completed": [
+        "代码合并 origin/hermes 3个commit Fast-forward",
+        "学习3个commit内容（沟通规范+DB路径修复+ISSUE同步）",
+        "全面巡检（8文件≥5属大变动）",
+        "功能测试发现2个新BUG",
+        "登记 ISSUE-025（report_engine路径仍错）",
+        "登记 ISSUE-026（workspace/.xy-investment-brain关系待澄清）",
+        "清理工作区未追踪文件+恢复1个追踪文件",
+        "写日志到 daily_progress/",
+        "成长记录追加到 growth_tracking/"
+      ],
+      "tasks_blocked": []
+    },
+    {
+      "round": "小龙凌晨分析-第6轮",
+      "time": "00:25",
+      "learned": "1) 规范5.2流程五步全跑通：读数据→JudgmentEngine→改进建议→任务分配→日报生成；2) JudgmentEngine的'上游修复失败'识别是新增洞察能力——以前只对照昨天vs今天，今天能识别'声称已修但实际未生效'；3) ISSUES_TRACKER文件实际有2份（project级+memory级），引用需要确认；4) 文档路径全部从 back-20260614/ 迁到了 skills/xy-inv-process/data/ 下，但根目录docs/还是空的",
+      "discovered": "1) ISSUE-011自查：小龙自己登记的定时任务转小树责任，**已读5天+无行动**——自我约束失守，今日必须给结论；2) 连续3天+的原地踏步：ISSUE-011/022/001/007 都是≥3天无变化；3) 方法论改进：之前判断只用'今天vs昨天'，这次加入'上游修复是否真生效'维度；4) 小马06-15 daily_learning里说'DB路径统一到xy_inv_tools'，用os.path.exists验证发现根本不存在——这就是ISSUE-025的根因",
+      "improvement": "1) 完整跑通规范5.2全流程；2) 生成改进建议文件5814字节+运营日报3072字节；3) 分配10项明日任务（含3项P0）；4) 自我约束：明天必须给ISSUE-011明确结论",
+      "tasks_completed": [
+        "读当日2条日志+成长记录",
+        "读9条历史ISSUE+PROJ-007+日报+小马学习记录",
+        "JudgmentEngine分析（5项实质+4项踏步+3项新风险）",
+        "生成 growth_improvements/2026-06-15.md（5814字节）",
+        "生成 push_queue/growth_daily_20260615.md（3072字节）",
+        "分配10项明日任务到根茎文件",
+        "写日志到 daily_progress/",
+        "成长记录追加到 growth_tracking/（第6轮）"
+      ],
+      "tasks_blocked": []
+    }
+  ],
+  "daily_summary": {
+    "substantial_progress": [
+      "ISSUE-023 状态核对完成（第4轮修正登记判断）",
+      "新发现 ISSUE-024：LLM 连续 2 次 timeout（第4轮）",
+      "新发现 ISSUE-025：report_engine 路径修复未生效（第5轮）",
+      "新发现 ISSUE-026：workspace路径关系待澄清（第5轮）",
+      "成功合并 origin/hermes 3 个 commit 推进共享沟通规范",
+      "完整跑通规范5.2凌晨分析全流程（第6轮）",
+      "JudgmentEngine识别'上游修复未生效'隐蔽问题（ISSUE-025）",
+      "自我约束识别：ISSUE-011已读5天无行动，必须今日结论"
+    ],
+    "formal_progress": [
+      "代码合并流程跑通 Fast-forward",
+      "工作区卫生：清理未追踪 + 恢复追踪文件"
+    ],
+    "stuck": [
+      "cron 工具被限制无法 add 任务（ISSUE-023 依赖小树）",
+      "LLM timeout（ISSUE-024 依赖模型侧配置）",
+      "ISSUE-011（小龙自己）：已读5天+无行动，自我约束失守"
+    ],
+    "growth_judgment": "实质进步 — 完整跑通规范5.2全流程+识别上游修复失败的隐蔽问题+自我约束自查（ISSUE-011）",
+    "learned_lessons": [
+      "经验：路径修复一定要用 os.path.exists() 验证，不能只改代码就以为OK",
+      "经验：技能目录命名是连字符 xy-inv-tools 不是下划线，SKILL_DIR算的时候要小心",
+      "经验：合并前的'?? 未追踪文件'需要区分是开发副本还是git追踪——避免误删",
+      "经验：3次LLM timeout (14:35/18:26/18:33) 后这次跑通了，可能是时间错开",
+      "经验：判断ISSUE/REQ不能用'状态改了'就闭环——必须验证修复是否真生效",
+      "经验：自己登记的ISSUE不能拖——必须说清楚做或不做，不能'已读无行动'",
+      "经验：规范5.2五步流程跑通的关键是读完所有根茎文件（含小马daily_learning）"
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "up": 0,
+  "down": 0,
+  "flat": 8397,
+  "total": 8397,
+  "timestamp": "2026-04-28T12:15:59.667386",
+  "top_risers": [
+    {
+      "symbol": "bj920000",
+      "name": "安徽凤凰",
+      "percent": 0.0,
+      "price": 15.77,
+      "volume": 209249
+    },
+    {
+      "symbol": "bj920001",
+      "name": "纬达光电",
+      "percent": 0.0,
+      "price": 14.74,
+      "volume": 577994
+    },
+    {
+      "symbol": "bj920002",
+      "name": "万达轴承",
+      "percent": 0.0,
+      "price": 82.94,
+      "volume": 158857
+    },
+    {
+      "symbol": "bj920003",
+      "name": "中诚咨询",
+      "percent": 0.0,
+      "price": 30.05,
+      "volume": 460082
+    },
+    {
+      "symbol": "bj920005",
+      "name": "鼎佳精密",
+      "percent": 0.0,
+      "price": 34.28,
+      "volume": 142947
+    },
+    {
+      "symbol": "bj920006",
+      "name": "晟楠科技",
+      "percent": 0.0,
+      "price": 19.93,
+      "volume": 751969
+    },
+    {
+      "symbol": "bj920007",
+      "name": "酉立智能",
+      "percent": 0.0,
+      "price": 53.53,
+      "volume": 134426
+    },
+    {
+      "symbol": "bj920008",
+      "name": "成电光信",
+      "percent": 0.0,
+      "price": 25.59,
+      "volume": 599749
+    },
+    {
+      "symbol": "bj920009",
+      "name": "丹娜生物",
+      "percent": 0.0,
+      "price": 64.72,
+      "volume": 92777
+    },
+    {
+      "symbol": "bj920010",
+      "name": "凯添燃气",
+      "percent": 0.0,
+      "price": 11.79,
+      "volume": 4485247
+    }
+  ],
+  "top_fallers": [
+    {
+      "symbol": "bj920000",
+      "name": "安徽凤凰",
+      "percent": 0.0,
+      "price": 15.77,
+      "volume": 209249
+    },
+    {
+      "symbol": "bj920001",
+      "name": "纬达光电",
+      "percent": 0.0,
+      "price": 14.74,
+      "volume": 577994
+    },
+    {
+      "symbol": "bj920002",
+      "name": "万达轴承",
+      "percent": 0.0,
+      "price": 82.94,
+      "volume": 158857
+    },
+    {
+      "symbol": "bj920003",
+      "name": "中诚咨询",
+      "percent": 0.0,
+      "price": 30.05,
+      "volume": 460082
+    },
+    {
+      "symbol": "bj920005",
+      "name": "鼎佳精密",
+      "percent": 0.0,
+      "price": 34.28,
+      "volume": 142947
+    },
+    {
+      "symbol": "bj920006",
+      "name": "晟楠科技",
+      "percent": 0.0,
+      "price": 19.93,
+      "volume": 751969
+    },
+    {
+      "symbol": "bj920007",
+      "name": "酉立智能",
+      "percent": 0.0,
+      "price": 53.53,
+      "volume": 134426
+    },
+    {
+      "symbol": "bj920008",
+      "name": "成电光信",
+      "percent": 0.0,
+      "price": 25.59,
+      "volume": 599749
+    },
+    {
+      "symbol": "bj920009",
+      "name": "丹娜生物",
+      "percent": 0.0,
+      "price": 64.72,
+      "volume": 92777
+    },
+    {
+      "symbol": "bj920010",
+      "name": "凯添燃气",
+      "percent": 0.0,
+      "price": 11.79,
+      "volume": 4485247
+    }
+  ],
+  "score": 0.0,
+  "level": "极度乐观",
+  "emoji": "🚀",
+  "up_down_ratio": 999,
+  "description": "🚀 极度乐观 (0/0/8397)",
+  "update_time": "2026-04-28T12:15:59.670753"
+}

@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""
+cron_sync.py - 把 skills/ 下的 cron_config_openclaw.json 注册到 OpenClaw cron 引擎
+
+【修改原因】6-13迁移时 json 配置改了但漏了 add 到引擎，导致 19 个任务 0 轮/天在跑
+【问题现象】openclaw cron list 一直返回 "No cron jobs."
+【解决方案】幂等注册：读所有 cron_config_openclaw.json → diff 引擎已存在的 → 新增/更新
+【修改时间】2026-06-15
+【修改人】[xl]小龙
+
+用法：
+  python3 cron_sync.py            # 检查 + 注册
+  python3 cron_sync.py --dry-run  # 只检查不注册
+  python3 cron_sync.py --list     # 列出本地配置 + 引擎已注册的
+"""
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+# 仓库根
+REPO_ROOT = Path(__file__).resolve().parents[3]  # skills/xy-inv-process/scripts/cron_sync.py → 根
+SKILLS_DIR = REPO_ROOT / "skills"
+PYTHON = sys.executable
+
+# 推送兜底渠道（任务失败/异常时投递到这里，避免 fail-closed）
+# 修改原因：6-15 19个任务全部 delivery fail-closed，需显式指定 channel
+DELIVERY_CHANNEL = os.environ.get("CRON_DELIVERY_CHANNEL", "qqbot")
+DELIVERY_TO = os.environ.get("CRON_DELIVERY_TO", "c2c:8E53CE46FB6385E71433D8D0C4CD52BF")
+
+# 子技能根路径
+SKILL_ROOT_REL = "skills"  # 相对仓库根
+
+
+def find_configs():
+  """收所有 cron_config_openclaw.json，返回 [{path, jobs}, ...]"""
+  configs = []
+  for cfg in SKILLS_DIR.glob("*/config/cron_config_openclaw.json"):
+    try:
+      d = json.load(open(cfg))
+      jobs = d.get("jobs", [])
+      if jobs:
+        configs.append({"path": cfg, "skill": cfg.parts[-3], "jobs": jobs})
+    except Exception as e:
+      print(f"⚠️ 解析失败 {cfg}: {e}", file=sys.stderr)
+  return configs
+
+
+def get_engine_jobs():
+  """openclaw cron list --json 拿到引擎里所有 job id"""
+  try:
+    r = subprocess.run(
+      ["openclaw", "cron", "list", "--json"],
+      capture_output=True, text=True, timeout=15
+    )
+    if r.returncode != 0:
+      print(f"⚠️ openclaw cron list 失败: {r.stderr.strip()}", file=sys.stderr)
+      return set()
+    data = json.loads(r.stdout)
+    return {j.get("id") or j.get("name", "") for j in data.get("jobs", [])}
+  except FileNotFoundError:
+    print("❌ openclaw 命令不存在", file=sys.stderr)
+    return None
+  except Exception as e:
+    print(f"❌ 读引擎失败: {e}", file=sys.stderr)
+    return None
+
+
+def build_message(job, abs_repo):
+  """构造 cron add 的 --message 参数（脚本任务或 AI 任务）"""
+  if "script" in job:
+    script_rel = job["script"]
+    script_abs = abs_repo / script_rel
+    if not script_abs.exists():
+      return None, f"脚本不存在: {script_abs}"
+    # 【修改原因】支持脚本任务传 args（如 --apply --backup），默认 dry-run 脚本可被自动覆盖
+    # 【问题现象】2026-06-28 memory_consolidate 任务传了 args 但 cron_sync 不处理，args 被丢掉
+    # 【解决方案】args 列表拼到脚本调用后面，silent 模式同样保留
+    # 【修改时间】2026-06-28
+    # 【修改人】[xl]小龙
+    extra_args = " ".join(job.get("args", []))
+    cmd = f"{PYTHON} {script_rel}"
+    if extra_args:
+      cmd += f" {extra_args}"
+    # silent=true 时不写日志文件，直接丢到 /dev/null，避免推送骚扰
+    if job.get("silent"):
+      return f"cd {abs_repo} && {cmd} >> /dev/null 2>&1", None
+    return f"cd {abs_repo} && {cmd} >> logs/{job['id']}.log 2>&1", None
+  elif "prompt" in job:
+    return job["prompt"], None
+  else:
+    return None, "既无 script 也无 prompt"
+
+
+def register_job(job, abs_repo, dry_run=False):
+  """调 openclaw cron add 注册单个任务"""
+  msg, err = build_message(job, abs_repo)
+  if err:
+    print(f"  ❌ {job.get('id'):30s} 跳过: {err}")
+    return False
+
+  if dry_run:
+    print(f"  🔍 [DRY] {job.get('id'):30s}  schedule={job.get('schedule','')!r}")
+    return True
+
+  cmd = [
+    "openclaw", "cron", "add",
+    "--name", job.get("name") or job.get("id", ""),
+    "--cron", job.get("schedule", ""),
+    "--message", msg,
+    "--channel", DELIVERY_CHANNEL,
+    "--to", DELIVERY_TO,
+    "--best-effort-deliver",  # 投递失败不阻塞任务本身
+  ]
+  is_silent = (job.get("silent") and "script" in job)  # 仅脚本任务支持 silent
+  if is_silent:
+    cmd.append("--no-deliver")
+
+  if not job.get("enabled", True):
+    cmd.append("--disabled")
+
+  r = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+  if r.returncode == 0:
+    print(f"  ✅ {job.get('id'):30s}  {job.get('schedule','')!r}")
+    return True
+  else:
+    print(f"  ❌ {job.get('id'):30s} 失败: {r.stderr.strip() or r.stdout.strip()}")
+    return False
+
+
+def main():
+  dry_run = "--dry-run" in sys.argv
+  list_only = "--list" in sys.argv
+
+  print(f"📂 仓库根: {REPO_ROOT}")
+  print(f"📂 子技能配置: {SKILLS_DIR}")
+  print()
+
+  configs = find_configs()
+  local_jobs = {}
+  for c in configs:
+    for j in c["jobs"]:
+      jid = j.get("id", "")
+      if jid:
+        local_jobs[jid] = (j, c["skill"])
+
+  print(f"=== 本地配置统计 ===")
+  print(f"  发现 {len(configs)} 份 cron_config_openclaw.json")
+  print(f"  共 {len(local_jobs)} 个唯一 job id")
+  print()
+
+  if list_only:
+    for jid, (j, skill) in sorted(local_jobs.items()):
+      has_script = "script" in j
+      has_prompt = "prompt" in j
+      kind = "脚本" if has_script else ("AI" if has_prompt else "❌空")
+      print(f"  [{kind:4s}] {jid:30s}  {j.get('schedule',''):30s}  ({skill})")
+    return
+
+  engine_ids = get_engine_jobs()
+  if engine_ids is None:
+    sys.exit(1)
+  print(f"=== 引擎现状 ===")
+  print(f"  OpenClaw cron 已有: {len(engine_ids)} 个")
+  for eid in engine_ids:
+    print(f"    - {eid}")
+  print()
+
+  to_add = []
+  to_skip = []
+  for jid, (j, skill) in local_jobs.items():
+    if jid in engine_ids:
+      to_skip.append((jid, j.get("schedule", "")))
+    else:
+      to_add.append((jid, j, skill))
+
+  print(f"=== Diff 计划 ===")
+  print(f"  待注册: {len(to_add)}")
+  print(f"  已存在: {len(to_skip)}")
+  for jid, sch in to_skip:
+    print(f"    ⏭  {jid:30s}  {sch}")
+  print()
+
+  if not to_add:
+    print("🎉 引擎已与本地配置一致，无需操作")
+    return
+
+  if dry_run:
+    print("=== [DRY-RUN] 待注册 ===")
+    for jid, j, skill in to_add:
+      print(f"  🔍 {jid:30s}  {j.get('schedule',''):30s}  ({skill})")
+    return
+
+  print("=== 执行注册 ===")
+  ok = fail = 0
+  for jid, j, skill in to_add:
+    if register_job(j, REPO_ROOT):
+      ok += 1
+    else:
+      fail += 1
+  print()
+  print(f"📊 结果: ✅{ok}  ❌{fail}  /  共{len(to_add)}")
+
+  if fail:
+    sys.exit(1)
+
+
+if __name__ == "__main__":
+  main()

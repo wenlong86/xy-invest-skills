@@ -1,0 +1,27 @@
+{
+  "round": 29,
+  "time": "2026-06-25 14:37 CST",
+  "execution_time_ms": 180000,
+  "status": "ok",
+  "learned": [
+    "skills/xy-investment-brain/skills/xy_inv_tools是目录（非symlink），违反PROJ-007命名规范",
+    "xy_inv_tools是hermes分支遗留，在openclaw的xy-investment-brain/skills/内以目录形式存在",
+    "reports/根目录违反PROJ-007，x-inf-report应接管reports/openclaw/",
+    "skills/xy-investment-brain/skills/xy_inv_market_data是symlink（workspace根目录vs submodule路径问题）",
+    "ISSUE-051复核结论有误：说「问题不存在」但实际存在xy_inv_tools目录"
+  ],
+  "issues_found": [
+    "ISSUE-051复核结论草率：说「问题不存在」但实际存在xy_inv_tools目录",
+    "reports/根目录仍在活跃使用（openclaw/market_review/等子目录）",
+    "skills/xy-investment-brain/skills/xy_inv_tools违反命名规范（应为xy-inv-tools）"
+  ],
+  "improvements": [
+    "更新ISSUES_TRACKER.md中ISSUE-051的复核结论为更准确的描述",
+    "记录：ISSUE-051应改为「xy_inv_tools命名不规范」（而非「broken symlink不存在」）"
+  ],
+  "next_actions": [
+    "向阳沟通：ISSUE-051实际问题是什么（broken symlink vs 命名不规范）",
+    "向阳沟通：reports/根目录处理方案",
+    "等待小树：ISSUE-030系统性修复"
+  ]
+}

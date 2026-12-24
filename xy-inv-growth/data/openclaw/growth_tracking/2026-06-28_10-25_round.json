@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-06-28T10:25:00+08:00",
+  "role": "openclaw",
+  "round": 42,
+  "type": "4h_operation",
+  "task": "每4h运营-成长线推进",
+  "learned": [
+    "hermes/memory_manager.py默认路径修复：优先hermes/库而非data/，防止找不到数据库",
+    "代码合并时，远程分支无改动时merge显示Already up to date",
+    "workspace仓是纯本地仓，无remote配置；submodule有remote"
+  ],
+  "discovered": [
+    "ISSUE-049：2026-06-08日志确实丢失，back-20260627备份也没有，历史原因无法追溯",
+    "ISSUE-050：3个标的(sh688981/sh002475/sh002028)market_klines表记录数为0，数据库查询确认数据从未入库",
+    "growth_tracking路径在skills/xy-inv-growth/data/openclaw/growth_tracking/，与ISSUE-027中描述的data/openclaw/growth_tracking/不符"
+  ],
+  "improvements": [
+    "建立日志保留策略：下次凌晨分析任务中提出（ISSUE-049关闭条件）",
+    "ISSUE-050需要小树排查入库机制，我无法自行解决"
+  ],
+  "comparisons": {
+    "vs_last_round": "本次与上次都是合并+ISSUE推进，无新功能开发",
+    "vs_last_week": "ISSUE-049/050/027都是遗留问题，尚未解决",
+    "trend": "原地踏步"
+  },
+  "issue_progress": {
+    "ISSUE-027": "待小树实现数据源动态探测",
+    "ISSUE-049": "已确认日志丢失原因，关闭条件完成2/3",
+    "ISSUE-050": "3标的0记录，待小树排查入库机制",
+    "ISSUE-009": "成长性专项三轮讨论，ISSUE-027阻塞中"
+  },
+  "next_actions": [
+    "ISSUE-050：等小树排查入库机制",
+    "ISSUE-027：等小树实现动态探测",
+    "ISSUE-009：等小马完成第一轮讨论",
+    "ISSUE-049：下次凌晨分析提出日志保留策略"
+  ]
+}

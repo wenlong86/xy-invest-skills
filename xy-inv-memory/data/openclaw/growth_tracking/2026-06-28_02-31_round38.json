@@ -1,0 +1,64 @@
+{
+  "date": "2026-06-28",
+  "time": "02:31",
+  "round": "第38轮·每4小时推进（运营+成长线）",
+  "executor": "[xl]小龙",
+  "task": "运营线推进 + 成长追踪 + ISSUE 验证（时间隔离必走）",
+  "status": "ok",
+  "summary": "本轮核心：验证上轮修复+发现治本不彻底+再归档+再验证脚本通过（标已处理·待第39轮验证）",
+  "learned": [
+    "verify_issue_064.sh 第一次跑发现违规：根目录还有 15 个 JSON 文件 + chat_records 子目录残留",
+    "上一轮（37轮）的修复是'半治本'——只归档了 2026-06-27.json，没全量扫描根目录",
+    "时间隔离原则的威力：必须下轮才能 Close，强制把隐藏问题暴露出来",
+    "verify 脚本是照妖镜，比人工核对靠谱（客观标准 > 主观判断）",
+    "chat_records 子目录是盲区——只检查 .json 是不够的，要看整个目录结构"
+  ],
+  "issues_progressed": [
+    {
+      "id": "ISSUE-064-子问题B",
+      "old_status": "🟡 已处理·待下轮验证",
+      "this_round_action": "运行 verify_issue_064.sh → 发现未闭环 → 再归档 15 个文件 → 再验证通过",
+      "new_status": "🟡 已处理·待下轮验证（第39轮 06:20）",
+      "principle": "向阳 06-27 时间隔离：本轮修复不能 Close，下轮独立session验证才能 Close"
+    },
+    {
+      "id": "ISSUE-064-子问题C（新发现）",
+      "trigger": "本轮运行 verify_issue_064.sh 验证子问题B时自动检出",
+      "problem": "上轮（37轮）修复不彻底，根目录还残留 15 个 JSON + chat_records 子目录",
+      "this_round_action": "全部归档到 deprecated/2026-06-28_growth_tracking_migration/root_violation_residual/，删除空目录",
+      "new_status": "🟡 已处理·待第39轮 06:20 再次验证"
+    }
+  ],
+  "actions_taken": [
+    "运行 verify_issue_064.sh（第一次）→ 发现 1 项违规",
+    "归档根目录 15 个 JSON 文件到 deprecated/2026-06-28_growth_tracking_migration/root_violation_residual/",
+    "归档 chat_records 子目录",
+    "删除空目录 data/openclaw/growth_tracking/",
+    "运行 verify_issue_064.sh（第二次）→ 全部通过 ✅",
+    "追加 ISSUES_TRACKER.md 记录本轮全过程",
+    "写本轮 growth_tracking（治 ISSUE-035 漏写）",
+    "git add + commit 待执行"
+  ],
+  "issues_blocked_by_owner": [
+    {"id": "ISSUE-065", "owner": "小树🌳", "deadline": "2026-06-28 12:00", "block": "workspace根目录 xy_inv_xxx 残留"},
+    {"id": "ISSUE-053/060", "owner": "小树🌳", "deadline": "2026-06-28 18:00", "block": "137个Python文件import路径未替换"}
+  ],
+  "comparison": {
+    "vs_round37": "37轮修了1项，verify发现还有14项+1子目录没修；本轮全量归档，verify 通过",
+    "vs_6-26": "6-26 时 growth_tracking 路径问题没被系统检测；本轮 verify_issue_064.sh 形成客观验证机制",
+    "trend": "📈进步·从'治标'升级为'治本+客观验证'"
+  },
+  "judgment": {
+    "实质性进展": "✅ verify_issue_064.sh 跑通，治本逻辑建立（虽然本轮不能 Close）",
+    "原地踏步": "⚠️ 没新发现其他类别 ISSUE",
+    "退步风险": "❌ 无",
+    "成长方向": "【下一轮】第39轮自动跑 verify → 通过则 Close ISSUE-064-B/C；继续追踪 ISSUE-065/053/060 等小树 owner 任务"
+  },
+  "principle_followed": {
+    "时间隔离": "✅ 本轮修复绝不 Close，下轮验证才能 Close",
+    "角色分离": "✅ 小龙是修复者，第39轮独立session验证（自然实现）",
+    "治本客观验证": "✅ 用 verify_issue_064.sh 代替人工核对",
+    "闭环铁律": "✅ 本轮变更待 git commit，按 .gitignore 提交"
+  },
+  "note": "本轮严格遵守向阳 06-27 三原则：时间隔离+角色分离+治本客观验证。verify 脚本第一次不通过暴露了上轮修复的疏忽，这是好事——避免问题被掩盖。"
+}

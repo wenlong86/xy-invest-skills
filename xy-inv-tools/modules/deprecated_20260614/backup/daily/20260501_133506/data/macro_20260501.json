@@ -1,0 +1,43 @@
+{
+  "date": "20260501",
+  "last_update": "2026-05-01T05:46:47.763975",
+  "indicators": {
+    "SHIBOR": {
+      "value": 1.5,
+      "status": "normal",
+      "note": "默认值"
+    },
+    "USDCNY": {
+      "value": 6.83,
+      "status": "正常",
+      "note": "6.83"
+    },
+    "VIX": {
+      "value": 20,
+      "status": "normal",
+      "note": "默认值"
+    },
+    "DXY": {
+      "value": 104,
+      "status": "normal",
+      "note": "估算值"
+    },
+    "PMI": {
+      "value": 50.5,
+      "status": "expansion",
+      "note": "荣枯线上方"
+    },
+    "CPI": {
+      "value": 2.1,
+      "status": "normal",
+      "note": "温和通胀"
+    },
+    "M2": {
+      "value": 8.5,
+      "status": "normal",
+      "note": "同比%"
+    }
+  },
+  "composite_score": 65,
+  "macro_label": "经济向好 📈"
+}

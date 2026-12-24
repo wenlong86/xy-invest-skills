@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-06-23T02:20:00+08:00",
+  "round": "第16轮",
+  "role": "小龙",
+  "learned": [
+    "备份目录（back-20260614/）stash pop时有4个文件冲突，统一用--ours保留本地版本",
+    "ISSUE-038 reports路径迁移需要系统性改多个脚本，不能只改一个path_config"
+  ],
+  "issues_found": [
+    "ISSUE-038：根目录reports/仍在（openclaw/daily/两子目录），path_config.py未迁移",
+    "ISSUE-041：skills/xy-inv-compliance/push_queue/目录存在（已迁到data/openclaw/_push/queue/，残留空目录）",
+    "ISSUE-035：ISSUE-038持续逾期，今天是小龙截止日"
+  ],
+  "improvements": [
+    "ISSUE-038需协调小树：先迁移skills/xy-inv-report/data/openclaw/reports/到正确位置，再统一改path_config",
+    "ISSUE-041：skills/xy-inv-compliance/push_queue/只剩pushed/子目录，可以直接删除空父目录"
+  ],
+  "progress": [
+    "目录规范巡检完成：5项中2项未通过（reports/根目录+xy-inv-compliance/push_queue/空目录）",
+    "ISSUE-038: 需要系统性方案，不能单点改",
+    "ISSUE-041: 空目录可直接删除"
+  ],
+  "next_actions": [
+    "向小树登记ISSUE-038协作请求（小龙改path_config.py，小树确认脚本引用）",
+    "删除skills/xy-inv-compliance/push_queue/空目录（小龙可自行处理）",
+    "ISSUE-034(ISSUE-030逾期): 今天18:00小树截止，需跟进"
+  ],
+  "comparison_with_previous": "与第15轮(06-22 22:25)对比：ISSUE-038仍悬空，小树ISSUE-030软链修复仍逾期"
+}

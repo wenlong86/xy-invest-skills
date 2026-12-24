@@ -1,0 +1,157 @@
+{
+  "up": 4605,
+  "down": 3523,
+  "flat": 273,
+  "total": 8401,
+  "timestamp": "2026-05-08T11:31:22.946992",
+  "top_risers": [
+    {
+      "symbol": "bj920270",
+      "name": "天铭科技",
+      "percent": 29.975,
+      "price": 20.64,
+      "volume": 9554063
+    },
+    {
+      "symbol": "sz300488",
+      "name": "恒锋工具",
+      "percent": 20.012,
+      "price": 41.56,
+      "volume": 23514135
+    },
+    {
+      "symbol": "sz300488",
+      "name": "恒锋工具",
+      "percent": 20.012,
+      "price": 41.56,
+      "volume": 23514135
+    },
+    {
+      "symbol": "sh688260",
+      "name": "昀冢科技",
+      "percent": 20.0,
+      "price": 45.72,
+      "volume": 9844162
+    },
+    {
+      "symbol": "sh688655",
+      "name": "迅捷兴",
+      "percent": 20.0,
+      "price": 55.8,
+      "volume": 13199940
+    },
+    {
+      "symbol": "bj920438",
+      "name": "戈碧迦",
+      "percent": 17.325,
+      "price": 67.11,
+      "volume": 12574045
+    },
+    {
+      "symbol": "sh688818",
+      "name": "电科蓝天",
+      "percent": 16.295,
+      "price": 83.0,
+      "volume": 38322399
+    },
+    {
+      "symbol": "sh688096",
+      "name": "京源环保",
+      "percent": 15.802,
+      "price": 9.82,
+      "volume": 32546589
+    },
+    {
+      "symbol": "sz301028",
+      "name": "鼎熔岩",
+      "percent": 15.551,
+      "price": 17.09,
+      "volume": 29679770
+    },
+    {
+      "symbol": "sz301028",
+      "name": "鼎熔岩",
+      "percent": 15.551,
+      "price": 17.09,
+      "volume": 29679770
+    }
+  ],
+  "top_fallers": [
+    {
+      "symbol": "bj920200",
+      "name": "振宏股份",
+      "percent": -25.016,
+      "price": 70.5,
+      "volume": 10633537
+    },
+    {
+      "symbol": "sz300430",
+      "name": "*ST益通",
+      "percent": -20.018,
+      "price": 8.71,
+      "volume": 1871500
+    },
+    {
+      "symbol": "sz300430",
+      "name": "*ST益通",
+      "percent": -20.018,
+      "price": 8.71,
+      "volume": 1871500
+    },
+    {
+      "symbol": "sz300352",
+      "name": "ST信源",
+      "percent": -13.913,
+      "price": 3.96,
+      "volume": 182997801
+    },
+    {
+      "symbol": "sz300352",
+      "name": "ST信源",
+      "percent": -13.913,
+      "price": 3.96,
+      "volume": 182997801
+    },
+    {
+      "symbol": "sz000020",
+      "name": "深华发Ａ",
+      "percent": -9.988,
+      "price": 14.42,
+      "volume": 7217600
+    },
+    {
+      "symbol": "sz000020",
+      "name": "深华发Ａ",
+      "percent": -9.988,
+      "price": 14.42,
+      "volume": 7217600
+    },
+    {
+      "symbol": "sh605158",
+      "name": "华达新材",
+      "percent": -9.845,
+      "price": 8.15,
+      "volume": 34185150
+    },
+    {
+      "symbol": "sz002140",
+      "name": "东华科技",
+      "percent": -9.587,
+      "price": 11.6,
+      "volume": 27784500
+    },
+    {
+      "symbol": "sz002140",
+      "name": "东华科技",
+      "percent": -9.587,
+      "price": 11.6,
+      "volume": 27784500
+    }
+  ],
+  "score": 54.8,
+  "level": "偏多",
+  "emoji": "🟢",
+  "up_down_ratio": 1.31,
+  "description": "🟢 偏多 (4605/3523/273)",
+  "update_time": "2026-05-08T11:31:22.956165"
+}

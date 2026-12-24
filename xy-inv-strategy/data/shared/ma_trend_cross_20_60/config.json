@@ -1,0 +1,14 @@
+{
+  "strategy_name": "MA(20,60)趋势交叉策略",
+  "strategy_key": "ma_trend_cross_20_60",
+  "params": {
+    "short_period": 20,
+    "long_period": 60,
+    "momentum_period": 20,
+    "stop_loss_pct": 0.05
+  },
+  "data_source": "futu_cache_full.db",
+  "universe": "22只港股",
+  "backtest_range": "2015-01-01至2026-05-22",
+  "created_at": "2026-05-22"
+}

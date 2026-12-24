@@ -1,0 +1,157 @@
+{
+  "up": 1750,
+  "down": 6548,
+  "flat": 106,
+  "total": 8404,
+  "timestamp": "2026-05-14T11:31:21.079233",
+  "top_risers": [
+    {
+      "symbol": "bj920580",
+      "name": "科创新材",
+      "percent": 29.952,
+      "price": 18.83,
+      "volume": 21360931
+    },
+    {
+      "symbol": "sh688281",
+      "name": "华秦科技",
+      "percent": 20.005,
+      "price": 94.9,
+      "volume": 3290382
+    },
+    {
+      "symbol": "sh688146",
+      "name": "中船特气",
+      "percent": 20.0,
+      "price": 141.12,
+      "volume": 25387049
+    },
+    {
+      "symbol": "sz300965",
+      "name": "恒宇信通",
+      "percent": 20.0,
+      "price": 95.04,
+      "volume": 5572355
+    },
+    {
+      "symbol": "sz300965",
+      "name": "恒宇信通",
+      "percent": 20.0,
+      "price": 95.04,
+      "volume": 5572355
+    },
+    {
+      "symbol": "sh688478",
+      "name": "晶升股份",
+      "percent": 19.997,
+      "price": 68.65,
+      "volume": 6374734
+    },
+    {
+      "symbol": "sh688143",
+      "name": "长盈通",
+      "percent": 19.995,
+      "price": 91.64,
+      "volume": 19269770
+    },
+    {
+      "symbol": "sz300959",
+      "name": "线上线下",
+      "percent": 15.323,
+      "price": 154.29,
+      "volume": 12351554
+    },
+    {
+      "symbol": "sz300959",
+      "name": "线上线下",
+      "percent": 15.323,
+      "price": 154.29,
+      "volume": 12351554
+    },
+    {
+      "symbol": "sz300565",
+      "name": "科信技术",
+      "percent": 15.071,
+      "price": 16.11,
+      "volume": 59290350
+    }
+  ],
+  "top_fallers": [
+    {
+      "symbol": "sh688496",
+      "name": "*ST清越",
+      "percent": -20.144,
+      "price": 2.22,
+      "volume": 1289601
+    },
+    {
+      "symbol": "sz300363",
+      "name": "博腾股份",
+      "percent": -20.019,
+      "price": 16.46,
+      "volume": 30325794
+    },
+    {
+      "symbol": "sz300363",
+      "name": "博腾股份",
+      "percent": -20.019,
+      "price": 16.46,
+      "volume": 30325794
+    },
+    {
+      "symbol": "sz301139",
+      "name": "*ST元道",
+      "percent": -19.983,
+      "price": 9.45,
+      "volume": 239900
+    },
+    {
+      "symbol": "sz301139",
+      "name": "*ST元道",
+      "percent": -19.983,
+      "price": 9.45,
+      "volume": 239900
+    },
+    {
+      "symbol": "sh688108",
+      "name": "赛诺医疗",
+      "percent": -11.961,
+      "price": 19.8,
+      "volume": 34802739
+    },
+    {
+      "symbol": "sz301217",
+      "name": "铜冠铜箔",
+      "percent": -11.12,
+      "price": 88.0,
+      "volume": 36275484
+    },
+    {
+      "symbol": "sz301217",
+      "name": "铜冠铜箔",
+      "percent": -11.12,
+      "price": 88.0,
+      "volume": 36275484
+    },
+    {
+      "symbol": "sz000066",
+      "name": "中国长城",
+      "percent": -10.004,
+      "price": 22.67,
+      "volume": 469997132
+    },
+    {
+      "symbol": "sz000066",
+      "name": "中国长城",
+      "percent": -10.004,
+      "price": 22.67,
+      "volume": 469997132
+    }
+  ],
+  "score": 20.8,
+  "level": "极度悲观",
+  "emoji": "💥",
+  "up_down_ratio": 0.27,
+  "description": "💥 极度悲观 (1750/6548/106)",
+  "update_time": "2026-05-14T11:31:21.088855"
+}

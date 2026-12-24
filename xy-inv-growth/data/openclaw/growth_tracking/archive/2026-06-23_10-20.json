@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-06-23T10:20:00+08:00",
+  "round": "第19轮",
+  "role": "小龙",
+  "learned": [
+    "ISSUE-030(xy_inv_xxx文件)已在上轮完全清理，本轮验证确认干净",
+    "ISSUE-032(push_queue残留)两个空目录在deprecated下，不影响主动态",
+    "ISSUE-038(reports根目录残留)是遗留复杂ISSUE，需协调小树处理"
+  ],
+  "issues_found": [
+    "ISSUE-038：根目录reports/仍在，openclaw/daily两子目录有文件，待系统性迁移"
+  ],
+  "improvements": [
+    "ISSUE-038方案已细化：步骤1-6清晰，小龙负责path_config+脚本修改，小树确认引用"
+  ],
+  "progress": [
+    "目录规范5/6通过（reports/根目录残留待ISSUE-038闭环）",
+    "ISSUE-030已清理：本轮验证skills/下无xy_inv_xxx文件",
+    "ISSUE-032已归档：主动态data/openclaw/_push/queue/已就位，deprecated下空目录不影响运行"
+  ],
+  "next_actions": [
+    "ISSUE-038：向小树发起协作请求，确认xy-inv-report/scripts/下脚本引用情况",
+    "继续推进布林带学习（截止06-25 18:00）"
+  ],
+  "comparison_with_previous": "与第16轮(06-23 02:20)对比：ISSUE-030确认清理完成，ISSUE-038仍悬空待协调"
+}

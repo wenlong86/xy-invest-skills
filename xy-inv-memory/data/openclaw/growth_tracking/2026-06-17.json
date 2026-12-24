@@ -1,0 +1,93 @@
+{
+  "date": "2026-06-17",
+  "agent": "openclaw",
+  "rounds": [
+    {
+      "round": "每4小时推进第2轮",
+      "time": "06:25",
+      "learned": "1) path_config.py 的 get_unified_config_path() 查找顺序写死了 CONFIG_PATH → PROJECT_ROOT/config → SHARED_CONFIG_PATH (config/shared)，但 PROJ-007 拆分(commit 8126a8d) 实际把真值移到了 xy-inv-tools/data/shared/unified_config.json——查找顺序没覆盖，导致 load_unified_config() 必崩（FileNotFoundError）；2) 3 份 path_config.py 漂移：pc1=skills/xy-inv-tools/ (自己), pc2=skills/xy-investment-brain/ (真项目根), pc3=skills/xy-inv-market-data/ (自己)——同一项目里 3 个'项目根'，几乎所有跨子技能脚本都是错的；3) 报告引擎有 try-except 兜底所以没崩，但'涨跌比 0:0'/'涨跌停 0/0'是静默失真而非真实数据（ISSUE-029）",
+      "discovered": "1) **path_config 真值查找是真 P0 bug**：load_unified_config() 当前在生产环境直接崩，仅靠 report_engine 的 try-except 兜底才让日报没崩——和 06-16 '跑 cron ≠ 任务成功' 是同类教训，'有兜底 ≠ 真的对'；2) **PROJ-007 拆分漏改 path_config 优先级**：commit 8126a8d 删了 modules/ 和 config/shared/ 但没改 path_config 的 SHARED_CONFIG_PATH 公式——这是 commit 者的盲点（删了旧路径但没写新路径）；3) **本轮选了 P0 建议3（市场情绪占位符）而非 P0 建议5（path_config 修复）**：因为 path_config 是小树 P0 统一方案一部分，小龙本轮改会冲突小树后续修复",
+      "improvement": "1) 报告 calc_market_stats 在涨跌比/成交额/中位数异常时返回 [暂无实时数据]（之前是'数据异常/数据缺失'，容易被读成真值）；2) format_report 在 up_pct=0 时不追加'约0:0'误导后缀；3) 把 path_config 真值查找 / 3 份漂移 问题追加进 ISSUE-030（已发现但本轮不修，等小树统一方案）",
+      "tasks_completed": [
+        "代码合并：hermes/trae-dev/openclaw 全 up-to-date（无冲突）",
+        "学习代码变动：02:20 第1轮后无新 commit（本地只领先 1 个 commit）",
+        "功能测试：calc_market_stats() 实地调用验证 → [暂无实时数据] 占位符生效；3 个核心脚本 import 验证通过",
+        "ISSUE 发现：path_config 真值查找必崩（3 份漂移 + PROJ-007 后真值位置未覆盖），属于 ISSUE-030 P0 子项",
+        "P0 推进：建议3（市场情绪占位符）— 修改 calc_market_stats + format_report，ISSUE-029 配套",
+        "写日志 6 条到 daily_progress/2026-06-17.json",
+        "成长记录追加到 growth_tracking/2026-06-17.json"
+      ],
+      "tasks_blocked": [
+        "ISSUE-030 P0（path_config 真值查找 + 3 份漂移）— 等小树统一方案（小龙本轮不修避免冲突）",
+        "ISSUE-029 P1（fetch_sentiment_data_unified 增字段）— 截止 06-18 18:00，下次推进时做"
+      ]
+    },
+    {
+      "round": "每4小时推进第3轮",
+      "time": "06:33",
+      "learned": "1) db_helper.SentimentDB.get_latest_sentiment() 修复完成且实地验证：双 market 标识（ashare↔A股、hk↔港股、us↔美股）映射生效，A 股返回真实数据{up:3905, down:1475, total:5380, amount:30502.52 亿元}；2) 边界处理：港股/美股标识映射存在但表里无数据→返回空 dict（合理），invalid_market 走原路径→返回 None；3) 报告引擎因此可以读到真实情绪数据，ISSUE-029 P0 占位符问题在读取侧彻底闭环；4) 关键洞察：表结构是行式（indicator/value/unit/note），get_latest_sentiment 之前的查询 SELECT * ... LIMIT 1 必然只返回一行一指标，永远拼不出完整 dict——根因是查询逻辑不懂行式存储",
+      "discovered": "1) **行式表 vs 聚合列 是 2 套数据模型**：fetch_sentiment_data_unified.py 写行式（每个指标一行），save_sentiment 路径写聚合列（一次一行 13 列）——两套写入并存导致查询时只能赌哪套是当前主路径；2) **报告引擎的 try-except 兜底掩盖了真问题**：报告里 [暂无实时数据] 不是没数据，是查询逻辑不懂行式——ISSUE-029 真正的根因；3) **本轮的小修复实际暴露了 1 个老问题**：fetch_sentiment_data_unified.py 还没存 limit_up/limit_down——所以报告里\"涨停家数 0\"还是不对（应显示 [暂无实时数据]）",
+      "improvement": "1) db_helper 双 market 别名+行式聚合，代码注释完整五要素；2) 报告引擎从此能读到真实情绪数据；3) 识别出 fetch_sentiment_data_unified 还需要补 limit_up/limit_down 字段（下轮 P1 推进）",
+      "tasks_completed": [
+        "代码合并：hermes/trae-dev/openclaw 全 up-to-date（无冲突）",
+        "学习代码变动：本地只有 db_helper.py 未提交，远端无新 commit",
+        "功能测试：SentimentDB.get_latest_sentiment 6 种输入验证通过（含边界）",
+        "P0 推进：db_helper 双 market 标识修复（ISSUE-029 读取侧闭环）",
+        "写日志 6 条到 daily_progress/2026-06-17.json",
+        "成长记录追加到 growth_tracking/2026-06-17.json"
+      ],
+      "tasks_blocked": [
+        "ISSUE-030 P0（path_config 真值查找）— 等小树统一方案",
+        "ISSUE-029 P1（fetch_sentiment_data_unified 增 limit_up/limit_down 字段）— 截止 06-18 18:00，下轮推进"
+      ]
+    },
+    {
+      "round": "运营日报(早报)",
+      "time": "08:10",
+      "learned": "1) 报告生成采用 3 步法（生成 report → reports/ → push_queue），path_config.PUSH_QUEUE_PATH 路径规范生效；2) 报告内容基于昨日改进建议 + 今晨 2 轮日志动态组织，覆盖 8 大模块（值守/凌晨分析/已闭环/新发现/P0/风险/协同/时段安排）；3) 8:10 早报按时落盘 5720 字符/85 行",
+      "discovered": "1) 8:16 cron 触发是补跑（08:10 任务已正常完成）—— cron 重复/延迟触发需用幂等保护（先查 queue 是否已存在）；2) 补跑时不能简单覆盖原报告，否则会丢失 08:10 那次任务记录",
+      "improvement": "1) 本次 8:16 补跑采用幂等保护（文件已存在 → 跳过生成，仅记录日志）；2) daily_progress/2026-06-17.json 修复了一个 JSON 结构 bug（两个独立 JSON 块被错误拼接）—— raw_decode 解析并重写为标准数组格式",
+      "tasks_completed": [
+        "运营日报 8:10 生成完成（5720 字符/85 行）",
+        "日报写入推送队列 data/openclaw/_push/queue/daily_20260617.txt",
+        "8:16 补跑：幂等保护（不覆盖）",
+        "修复 daily_progress/2026-06-17.json JSON 结构 bug（raw_decode + 重写为标准数组）",
+        "记录补跑日志到 daily_progress/2026-06-17.json"
+      ],
+      "tasks_blocked": [
+        "ISSUE-030 P0（path_config 真值查找）— 等小树统一方案",
+        "ISSUE-029 P1（fetch_sentiment_data_unified 增字段）— 截止 06-18 18:00",
+        "ACT-01（拆 every_4h_push cron）— 连续 2 天未执行，今日 P0 时间窗口（10:25/14:25/18:25）必做",
+        "ACT-03（.gitignore 加 push_queue）— 连续 2 天未执行，今日 P0 必做"
+      ]
+    }
+  ],
+  "daily_summary": {
+    "substantial_progress": [
+      "每4小时推进第2轮（cron 1157fdd2）实地验证 calc_market_stats 占位符生效 + path_config 真值查找存在 P0 bug",
+      "建议3 P0 闭环：calc_market_stats 在数据异常时返回 [暂无实时数据]，format_report 涨跌比显示按 up_pct=0 判断跳过误导后缀",
+      "每4小时推进第3轮（cron 1157fdd2）db_helper 双 market 标识修复+实地验证",
+      "运营日报 8:10 按时落盘 5720 字符/85 行（3步法: report → reports/ → push_queue 完整）"
+    ],
+    "status_change": [
+      "ISSUE-029 P0（占位符）部分推进：calc_market_stats 已返回 [暂无实时数据]，但 fetch_sentiment_data_unified 增字段未做（截止 06-18 18:00）",
+      "ISSUE-029 P0（占位符）读取侧闭环：双 market 标识 + 行式聚合生效；写入侧（fetch_sentiment_data_unified 增字段）下轮做"
+    ],
+    "comparison_with_yesterday": {
+      "yesterday_p0_issue_030": "昨日 02:20 第1轮发现 ISSUE-030 死软链问题，做了 3 个核心脚本 fallback 修复",
+      "today_p0_path_config": "今日 06:25 第2轮发现 path_config 真值查找本身就有 P0 bug（load_unified_config() 必崩），属于 ISSUE-030 的更深层子问题",
+      "insight": "昨天修的是'symlink 死链 + 脚本 fallback'，今天发现的是'path_config.py 公式写死'——是 PROJ-007 拆分的更上游 bug。等小树统一处理"
+    },
+    "next_actions": [
+      "下轮 P1：fetch_sentiment_data_unified.py 增 limit_up/limit_down 指标采集（ISSUE-029 写入侧）",
+      "下轮验证 report_engine 报告里情绪板块不再显示 [暂无实时数据]",
+      "ISSUE-030 P0 path_config 仍等小树评估"
+    ],
+    "formal_progress": [
+      "8:16 cron 补跑时采用幂等保护（未覆盖原报告）"
+    ],
+    "stuck": [
+      "ACT-01/ACT-03 连续 2 天未执行——今日 P0 必做窗口（10:25/14:25/18:25）"
+    ]
+  }
+}

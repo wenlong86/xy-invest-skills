@@ -1,0 +1,42 @@
+{
+  "_config_version": "1.0",
+  "_note": "报告子技能定时任务配置",
+  "_owner": "小龙(openclaw)",
+  "jobs": [
+    {
+      "id": "daily_report",
+      "name": "🦞 小龙运营日报",
+      "prompt": "【任务】小龙运营日报：生成早报并按 v2 规则用 message 工具直接发到向阳 QQ 对话（target=c2c:8E53CE46FB6385E71433D8D0C4CD52BF），报告>4000字符需分条发；同步备份到 data/openclaw/reports/ 和 data/openclaw/_push/queue/。详细流程见：skills/xy-inv-process/data/docs/standards/规范_定时任务_通用流程.md 第6节 + 规范_定时任务_小龙专属.md",
+      "schedule": "10 8 * * 1-5",
+      "enabled": true
+    },
+    {
+      "id": "noon_report",
+      "name": "🦞 小龙运营午报",
+      "prompt": "【任务】小龙运营午报：生成午报并按 v2 规则用 message 工具直接发到向阳 QQ 对话（target=c2c:8E53CE46FB6385E71433D8D0C4CD52BF），报告>4000字符需分条发；同步备份到 data/openclaw/reports/ 和 data/openclaw/_push/queue/。详细流程见：skills/xy-inv-process/data/docs/standards/规范_定时任务_通用流程.md 第6节 + 规范_定时任务_小龙专属.md",
+      "schedule": "10 12 * * 1-5",
+      "enabled": true
+    },
+    {
+      "id": "evening_report",
+      "name": "🦞 小龙运营晚报",
+      "prompt": "【任务】小龙运营晚报：生成晚报并按 v2 规则用 message 工具直接发到向阳 QQ 对话（target=c2c:8E53CE46FB6385E71433D8D0C4CD52BF），报告>4000字符需分条发；同步备份到 data/openclaw/reports/ 和 data/openclaw/_push/queue/。详细流程见：skills/xy-inv-process/data/docs/standards/规范_定时任务_通用流程.md 第6节 + 规范_定时任务_小龙专属.md",
+      "schedule": "10 18 * * 1-5",
+      "enabled": true
+    },
+    {
+      "id": "weekly_report",
+      "name": "🦞 小龙运营周报",
+      "prompt": "【任务】小龙运营周报：生成周报并按 v2 规则用 message 工具直接发到向阳 QQ 对话（target=c2c:8E53CE46FB6385E71433D8D0C4CD52BF），报告>4000字符需分条发；同步备份到 data/openclaw/reports/ 和 data/openclaw/_push/queue/。详细流程见：skills/xy-inv-process/data/docs/standards/规范_定时任务_通用流程.md 第6节 + 规范_定时任务_小龙专属.md",
+      "schedule": "10 9 * * 6",
+      "enabled": true
+    },
+    {
+      "id": "position_snapshot",
+      "name": "📸 持仓快照",
+      "script": "skills/xy-inv-market-data/scripts/save_position_snapshot.py",
+      "schedule": "5 15 * * 1-5",
+      "enabled": true
+    }
+  ]
+}

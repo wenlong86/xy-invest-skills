@@ -1,0 +1,45 @@
+{
+  "_config_version": "1.1",
+  "_note": "市场数据子技能定时任务配置",
+  "_owner": "小龙(openclaw)",
+  "_changelog": "1.1: 新增 save_position_snapshot cron（ISSUE-108关联：持仓快照未自动保存）",
+  "jobs": [
+    {
+      "id": "fetch_macro_data",
+      "name": "📊 宏观数据拉取",
+      "script": "skills/xy-inv-market-data/scripts/fetch/fetch_macro_data_unified.py",
+      "schedule": "0 6 * * *",
+      "enabled": true
+    },
+    {
+      "id": "fetch_market_data",
+      "name": "📊 行情数据拉取",
+      "script": "skills/xy-inv-market-data/scripts/fetch/fetch_market_data_unified.py",
+      "schedule": "0 7 * * 1-5",
+      "enabled": true
+    },
+    {
+      "id": "fetch_sentiment_data",
+      "name": "📊 情绪数据拉取",
+      "script": "skills/xy-inv-market-data/scripts/fetch/fetch_sentiment_data_unified.py",
+      "schedule": "10 7 * * 1-5",
+      "enabled": true
+    },
+    {
+      "id": "position_sync",
+      "name": "🔄 持仓同步",
+      "script": "skills/xy-inv-market-data/scripts/sync_position_to_symbols.py",
+      "schedule": "0 * * * *",
+      "enabled": true,
+      "silent": true
+    },
+    {
+      "id": "save_position_snapshot",
+      "name": "📸 持仓快照保存",
+      "script": "skills/xy-inv-market-data/scripts/save_position_snapshot.py",
+      "schedule": "5 15 * * 1-5",
+      "enabled": true,
+      "silent": false
+    }
+  ]
+}

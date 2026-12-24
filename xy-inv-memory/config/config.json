@@ -1,0 +1,95 @@
+{
+  "name": "trace-memory",
+  "description": "小树备份专属记忆技能 - 自动识别用户输入类型、提炼对话核心记忆、记录工作进展",
+  "version": "1.0",
+  "author": "小树备份",
+  "enabled": true,
+  "auto_load": true,
+  
+  "triggers": {
+    "keywords": {
+      "immediate_save": [
+        "记住",
+        "记得",
+        "别忘记",
+        "保存",
+        "record",
+        "remember"
+      ],
+      "preference_change": [
+        "我喜欢",
+        "我偏好",
+        "我希望",
+        "我想要",
+        "我习惯",
+        "prefer",
+        "like",
+        "want"
+      ],
+      "important_decision": [
+        "决定",
+        "确定",
+        "同意",
+        "结论",
+        "decision",
+        "decide",
+        "agree",
+        "conclude"
+      ],
+      "progress_update": [
+        "完成",
+        "进展",
+        "进度",
+        "任务",
+        "done",
+        "progress"
+      ]
+    },
+    
+    "events": {
+      "on_conversation_start": {
+        "enabled": true,
+        "actions": [
+          "load_memory",
+          "search_relevant_memory",
+          "apply_user_preferences"
+        ]
+      },
+      "on_message_received": {
+        "enabled": true,
+        "actions": [
+          "detect_trigger_keywords",
+          "search_memory"
+        ]
+      },
+      "on_conversation_end": {
+        "enabled": true,
+        "actions": [
+          "summarize_conversation",
+          "save_memory",
+          "update_progress"
+        ]
+      }
+    }
+  },
+  
+  "memory_sources": {
+    "project_memory": "../../../../MEMORY.md",
+    "brain_memory": "../xy-inv-memory/data/MEMORY.md",
+    "chat_records": "./chat_records",
+    "work_logs": "./work_logs"
+  },
+  
+  "settings": {
+    "auto_save": true,
+    "retention_days": 90,
+    "max_summary_length": 500,
+    "search_relevance_threshold": 0.3,
+    "enable_emoji": false
+  },
+  
+  "dependencies": {
+    "python_modules": ["re", "os", "datetime", "json"],
+    "scripts": ["mem0_rules_engine.py"]
+  }
+}

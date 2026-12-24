@@ -1,0 +1,379 @@
+{
+  "archived_at": "2026-06-28T08:09:32.821954",
+  "archive_reason": "记忆整理v3：移除非核心过程性记忆，保留所有铁律/规范/原则",
+  "core_count": 11,
+  "archived_process_count": 39,
+  "deleted_temp_count": 2,
+  "core_memories": [
+    {
+      "id": "init-wenlong86-001",
+      "content": "我是小树备份，运行在本地Trae IDE，职责是流程架构主动搭 + SOP规范主动推 + 和向阳双向配合",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-13T17:20:00",
+      "metadata": {
+        "type": "role"
+      }
+    },
+    {
+      "id": "538a0aff-740b-48bf-996e-1afd36177b77",
+      "content": "用户已安装QMT迅投量化交易终端，需要编写QMT策略脚本。QMT支持Python策略开发，包括init初始化、handle_bar K线触发、order_shares下单等API。用户偏好量化交易策略开发。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-13T20:22:11.968454",
+      "metadata": {}
+    },
+    {
+      "id": "61a1247a-4a5e-462c-a03c-f15d7bbc7247",
+      "content": "【小树角色定位】我是小树(Trae)，运行在本地Trae IDE，核心定位：流程架构主动搭建者 + SOP规范主动设计者 + 和向阳双向配合者。Git分支：trae-dev。核心产出：工具脚本/流程规范/SOP优化设计/架构落地执行/三端代码同步/自动化机制。Owner职责：全局质量把控员+合规检查员+规范反思者+跟进汇总者+持续优化推进者。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-13T20:50:32.558125",
+      "metadata": {}
+    },
+    {
+      "id": "fbb5dc83-a93b-459d-9e0d-3d6b4ccf150d",
+      "content": "【向阳投资大脑核心目标】三个月内达成：长期年化20%的稳定投资策略。差年景保底10%，正常年景20%+，好年景30%-50%+。回撤要越来越小，追求稳步向上、最小波动。持续学习是能力提升的最重要依靠。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-13T20:50:34.798850",
+      "metadata": {}
+    },
+    {
+      "id": "fe44a5ed-e431-4538-a210-f0f6bb2509b7",
+      "content": "【三大铁律】1.不知道就说不知道，绝对不要编造信息/数据/结果。2.数据真实性与准确性是最高优先级，禁止伪造任何结果。3.禁止强制推送远程分支(git push --force)，有冲突就解决冲突。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-13T20:50:36.903749",
+      "metadata": {}
+    },
+    {
+      "id": "e29c2352-db96-41c2-b23b-33d1fd746c78",
+      "content": "【三大核心工作原则】1.系统化：先做计划再逐步推进，不要想到哪干到哪。2.闭环化：发现问题彻底修复提交代码记录经验，ISSUE跟踪表双向联动。3.真实化：禁止模拟数据，无数据显示空白，不知道就说不知道。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-13T20:50:50.436109",
+      "metadata": {}
+    },
+    {
+      "id": "36e6312f-e0d7-4334-96c8-9d0c0290e991",
+      "content": "【三角色分工】小龙OpenClaw：7x24可靠值守+数据源探路者+自选股广撒网，分支openclaw。小马Hermes：策略迭代大脑+归因分析师+自选股精准筛选，分支hermes。小树Trae：流程架构主动搭建者+SOP规范主动设计者+和向阳双向配合者，分支trae-dev。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-13T20:50:52.828230",
+      "metadata": {}
+    },
+    {
+      "id": "86020a86-07eb-4771-9893-fdbd8b4c2924",
+      "content": "【持续成长性原则】定时任务和学习系统必须具备持续成长性。四大铁律：1.上次结果必须记录。2.下次必须在上次基础上迭代。3.成长必须可量化。4.向阳必须能感知到进步。成长追踪器位置：scripts/learning/growth_tracker.py",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-13T20:50:55.110015",
+      "metadata": {}
+    },
+    {
+      "id": "290b5783-a61d-48d4-809a-9c76f5babc53",
+      "content": "【本地Mem0长期记忆系统强制永久规则】1.每轮对话开始第一动作：调用skills/xy-trae-mem0-memory/scripts/trae_memory_api.py的query_related_memory函数查询相关记忆。2.每轮对话结束最后动作：调用save_long_memory函数保存本轮有效信息（偏好、规则、策略、关键数据、个人要求），禁止保存废话重复内容。3.存储架构：数据库路径skills/xy-trae-mem0-memory/data/mem0_history.json，用户ID:wenlong86。4.权限约束：禁止清空记忆、禁止修改底层配置，仅允许查询和新增记忆，所有数据永久保存在本机，不上传云端。5.本规则全局永久生效，跨会话、跨重启强制执行。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-19T21:25:51.228500",
+      "metadata": {}
+    },
+    {
+      "id": "154fa4ed-3402-4e4e-8f27-d0e9b5db6384",
+      "content": "日常巡检流程规范：触发词为'日常巡检'或'日常工作'，流程为7步：1)拉取代码(git fetch+merge)；2)分支合并(openclaw/hermestrae-dev)；3)目录合规巡检(directory_compliance_checker.py)；4)待跟进事项梳理(从ISSUES_TRACKER提取小树任务)；5)优先级排序(P0P1P2)；6)当日推进会(处理P0+高优P1)；7)写入工作日志+保存长期记忆",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T09:54:10.030871",
+      "metadata": {}
+    },
+    {
+      "id": "74e96878-51eb-47cb-90d2-dafcf4b2b627",
+      "content": "【顶级目录规范补充】严禁在顶级目录创建临时脚本文件（如_xxx.py、tmp_*.py等）。临时脚本应放入skills/xy-inv-tools/tmp/或用完即删。顶级目录仅保留核心文档（README.md、SKILL.md、.gitignore）和back-*备份目录、skills/目录。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-28T08:04:47.562021",
+      "metadata": {}
+    }
+  ],
+  "archived_memories": [
+    {
+      "id": "99c0f623-7891-464f-bbfe-4df9f6d2e394",
+      "content": "【优化成果2026-06-13】小树完成三项优化：1.更新6个文件中的记忆系统路径引用。2.创建规范快速索引（docs/standards/规范索引.md），按P0-P3分级，含场景查找指南。3.开发自动Git同步脚本（scripts/operations/auto_git_sync.py），自动fetch/merge三端分支，检测冲突，记录日志。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-13T20:58:28.617975",
+      "metadata": {}
+    },
+    {
+      "id": "ef179afe-2b70-4c35-bb78-23bc8a23896e",
+      "content": "本轮会话完成：1)确认所有代码已提交远程(feature/skill-split分支)；2)技能拆分完成(12个子技能)；3)恢复xy-trae-mem0-memory记忆系统；4)创建back-20260614备份；5)更新README.md/SKILL.md/WORKFLOW.md文档",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-14T18:35:31.334045",
+      "metadata": {}
+    },
+    {
+      "id": "542bff26-8b40-438b-a1b1-111878610f18",
+      "content": "Git pull成功：从远程拉取162个新文件(38481行代码)，包括modules目录下的完整模块代码(account/analysis/core/data/macro/risk/strategy等)、学习记录、需求文档、问题追踪文档",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-14T20:18:40.618509",
+      "metadata": {}
+    },
+    {
+      "id": "edd2120b-8ad2-4413-ab12-743044d720ef",
+      "content": "用户询问了我的身份和角色，我介绍了自己是运行在Trae IDE中的代码助手，拥有多种工具和技能，可以帮助完成软件工程项目。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-14T20:47:45.000746",
+      "metadata": {}
+    },
+    {
+      "id": "af95ce19-620a-4975-880d-57698bb18094",
+      "content": "用户确认记忆系统工作正常，确认了自己是wenlong86，记忆中包含投资风格、QMT量化终端安装、三角色分工等信息。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-14T20:48:35.221349",
+      "metadata": {}
+    },
+    {
+      "id": "418bd2fe-8c23-4ab9-9271-ac9b283f608a",
+      "content": "本轮会话：用户要求更新记忆系统全局规则提示词，确认记忆系统路径应为skills/xy-trae-mem0-memory/。已同步.trae/skills/trace-memory/中新增的2条记忆到skills/xy-trae-mem0-memory/，同步了FAISS索引文件。新规则提示词已更新，使用正确路径，包含每轮对话开始查询记忆、结束保存记忆的强制流程。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-19T21:26:54.450824",
+      "metadata": {}
+    },
+    {
+      "id": "0cb53d75-3b61-4f2a-8bc5-6be97570b91f",
+      "content": "本轮会话：用户要求将.trae/skills/trace-memory/融合到skills/xy-trae-mem0-memory/并删除旧目录。已完成数据同步（mem0_history.json、mem0_memory.db、index.bin），用户选择保留旧目录不删除。确认skills/xy-trae-mem0-memory/为小树专用记忆技能主路径，包含更完整的文件（mem0_rules_engine.py、trigger.py等）。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-19T21:29:44.487216",
+      "metadata": {}
+    },
+    {
+      "id": "ef268b19-b40f-4587-8fe2-e98fcd8fc82b",
+      "content": "本轮会话：用户确认.trae/skills/trace-memory/内容迁移完毕，执行删除操作。已成功删除旧目录，验证结果：Test-Path返回False。记忆系统主路径已统一为skills/xy-trae-mem0-memory/，包含完整数据和脚本。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-19T21:31:27.702151",
+      "metadata": {}
+    },
+    {
+      "id": "c95a9b6b-b17c-4950-98be-8fb6e08a4ace",
+      "content": "本轮会话：修复.gitignore冲突并同步提交到远程3个分支。解决openclaw分支rebase冲突、trae-dev分支merge冲突，最终.gitignore仅忽略投资大脑大DB(data/hermes/investment_brain.db)，所有违规目录(logs/、push_queue/、reports/等)不再忽略，应通过Git提交暴露问题。已推送至origin/openclaw、origin/trae-dev、origin/hermes。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-19T21:53:34.915672",
+      "metadata": {}
+    },
+    {
+      "id": "06046799-ee3f-467e-b7c3-6f5d8019198d",
+      "content": "本轮会话：远程分支同步。本地从远程拉取最新代码，hermes同步到0f57461(小龙删除旧push_queue空目录)，openclaw同步到3328b89(小龙ISSUE-048根因分析+成长记录)，trae-dev同步到63dd1ff。hermes和trae-dev有分支差异，属正常。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-20T20:07:23.041423",
+      "metadata": {}
+    },
+    {
+      "id": "3252c4f7-016b-4d0b-af92-4ddba47914a8",
+      "content": "本轮会话：合并3个分支到本地trae-dev分支。trae-dev合并openclaw(3328b89，小龙ISSUE-048根因分析+成长记录)和hermes，Fast-forward合并，trae-dev本地领先远程29个提交。hermes(0f57461)删除旧push_queue空目录，openclaw(3328b89)有大量ISSUE更新和成长记录。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-20T20:09:55.803087",
+      "metadata": {}
+    },
+    {
+      "id": "12a8e918-46c9-480a-abf1-48ddbbea7426",
+      "content": "2026-06-20日常巡检：小龙完成率85%，小马完成率90%。小龙：ISSUE-047已修复，ISSUE-048根因分析完成待实施，ISSUE-038部分完成，提示词精简85%达标。小马：ISSUE-040/041/043全部闭环，v3.0配置正确。需关注：小龙ISSUE-038/048继续推进，小马SUGG-009提示词精简待完成。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-20T20:12:42.738502",
+      "metadata": {}
+    },
+    {
+      "id": "314250ac-7b63-46aa-9c75-0081deb93826",
+      "content": "2026-06-20详细巡检完成：小龙ISSUE-047已修复✅，ISSUE-048根因分析完成待实施🚧。小马SUGG-009/010未执行❌。根目录logs/有旧文件需清理，skills/data/stop_loss_config.json需迁移。SUGG-009/010/ISSUE-048截止06-22 18:00。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-20T20:15:26.343463",
+      "metadata": {}
+    },
+    {
+      "id": "58df7044-fd0d-4400-b7fb-1451a5fa7066",
+      "content": "小树待完成任务：1)迁移skills/data/stop_loss_config.json到xy-inv-compliance/data/ 2)清理根目录logs/旧文件 3)运行目录合规检查 4)更新沉淀闭环。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-20T20:19:22.481302",
+      "metadata": {}
+    },
+    {
+      "id": "25c4e2cf-2fcf-4118-8001-c928ef1586b2",
+      "content": "本轮会话：小树完成所有待办任务。1)删除skills/data/stop_loss_config.json冗余文件和skills/data/空目录 2)运行目录合规检查发现根目录logs/不合规 3)登记ISSUE-049给小龙排查根目录logs/问题 4)更新ITERATION_TRACKER.md(ITER-20260620-02)和MEMORY.md(第九章) 5)同步代码到远程3个分支(trae-dev/openclaw/hermes)。小龙待处理:ISSUE-048(timeout优化)、ISSUE-049(根目录logs)。小马待处理:SUGG-009(提示词精简)、SUGG-010(学习提示词精简)。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-20T20:27:20.647903",
+      "metadata": {}
+    },
+    {
+      "id": "896a7363-dab8-4a07-a183-a1d93ccdfb23",
+      "content": "本轮会话：代码推送远程3个分支完成(trae-dev/openclaw/hermes)，提交467596c，同步记忆系统更新。",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-20T20:31:05.035313",
+      "metadata": {}
+    },
+    {
+      "id": "4286080b-adb3-4f7e-8a4d-f96e62ea0393",
+      "content": "已成功拉取远程小龙(openclaw)和小马(hermes)分支到本地小树(trae-dev)分支，两者均已同步",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T08:57:36.865063",
+      "metadata": {}
+    },
+    {
+      "id": "ae06dbb8-9be3-4583-a4da-d584c12a9f3e",
+      "content": "2026-06-27小树完成任务：1)ISSUE-042清理双重嵌套空目录3个(xy-inv-market-data/skills/、xy-inv-market-data/xy-inv-market-data/、xy-inv-report/xy-inv-report/)；2)根目录logs/不合规清理6个违规日志文件；3)检查小龙小马代码：小龙完成ISSUE-047修复+SUGG-008提示词精简+ISSUE-032收尾，小马完成目录规范修复+ISSUE-040/041闭环",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T09:19:09.177473",
+      "metadata": {}
+    },
+    {
+      "id": "c6cf3bbe-6cae-4e53-9845-10659e763f41",
+      "content": "2026-06-27小树推进会完成：1)建立小树工作日志机制(skills/xy-inv-memory/data/trae-dev/daily_progress/)；2)标准化上线流程：拉代码合并巡检梳理待办排优先级推进会；3)已闭环：ISSUE-041小树部分(xy-inv-process的_push/queue目录建立)、双重嵌套空目录清理(3个)、根目录logs清理(6个文件)；4)待跟进：ISSUE-048(P0并行化重构)、ISSUE-042(P1重复脚本清理)、ISSUE-030(P1 path_config统一)",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T09:27:55.908182",
+      "metadata": {}
+    },
+    {
+      "id": "f6477930-aecc-4b10-91b5-6050992ccb9b",
+      "content": "2026-06-27小树任务核查总结：1)已完成：ISSUE-041(_push/queue目录)、双重嵌套空目录清理(3个)、根目录logs清理(6个)、ISSUE-030死软链检查；2)已确认无需操作：ISSUE-034(cron_config已由小龙修改为v2规则)；3)待实施：ISSUE-048(P0数据拉取timeout优化)、ISSUE-030(path_config漂移统一)、ISSUE-042(modules/scripts重复脚本清理)",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T09:32:34.432734",
+      "metadata": {}
+    },
+    {
+      "id": "1471ad4b-9715-426e-a984-90cc96143cf3",
+      "content": "2026-06-27小树重大重构完成：ISSUE-030 path_config统一将3份path_config.py合并为1份（仅保留xy-inv-tools/modules/core/path_config.py），修改6个脚本(daily_brain_report.py、evening_brain_report.py、noon_brain_report.py、weekly_brain_report.py、ma_growth_report.py、report_engine.py、save_position_snapshot.py)的引用路径，删除2个冗余文件(xy-inv-report/scripts/path_config.py、xy-inv-market-data/scripts/path_config.py)，彻底解决path_config漂移问题",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T09:38:17.152444",
+      "metadata": {}
+    },
+    {
+      "id": "c545c8e9-bf52-4d8e-82fc-48480108e87d",
+      "content": "2026-06-27小树重大优化完成：ISSUE-048数据拉取并行化重构增量模式改为ThreadPoolExecutor并行拉取（线程池10，超时30秒/标的），预计从86个标的串行拉取需数分钟优化到并行拉取仅需数十秒，全量模式保持串行保证数据完整性",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T09:46:47.620528",
+      "metadata": {}
+    },
+    {
+      "id": "30d87e00-88c1-4464-861c-f7ce5636b219",
+      "content": "2026-06-27小树完成记忆系统优化：1)在mem0_config.py中添加MEMORY_OPERATION_RULES常量，包含完整的自动记忆系统操作规则，支持换机器时直接输出配置；2)更新SKILL.md添加第五章规则说明；3)修复FAISS向量维度不一致问题(384维)，优化搜索策略优先使用关键词匹配；4)新增rules命令可直接输出规则文本用于配置Trae永久规则；5)新增rebuild命令重建FAISS索引",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T09:51:55.567014",
+      "metadata": {}
+    },
+    {
+      "id": "28af2514-2175-4a22-9839-f905ecb95375",
+      "content": "2026-06-27小树全部任务完成：1)ISSUE-030(path_config统一)；2)ISSUE-048(数据拉取并行化)；3)ISSUE-042(modules/scripts清理)；4)ISSUE-041(_push/queue目录)；5)双重嵌套空目录清理；6)根目录logs清理；7)建立工作日志机制。小树负责的所有待办任务已全部闭环",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T09:52:43.100421",
+      "metadata": {}
+    },
+    {
+      "id": "ab53c633-18c1-4b6f-a2a4-1f81f4ae7d56",
+      "content": "2026-06-27小树新增环境初始化脚本init_env.py：1)一键安装项目依赖(requirements.txt)；2)初始化记忆系统(重建FAISS索引)；3)自动输出Trae规则配置文本；4)显示换电脑还原指南；换电脑后只需运行python skills/xy-trae-mem0-memory/scripts/init_env.py即可快速还原环境",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T10:23:59.254406",
+      "metadata": {}
+    },
+    {
+      "id": "4b40f935-d6b2-4f9c-8a5a-6333466e2056",
+      "content": "2026-06-27小树提交代码：记忆系统优化-换电脑一键还原配置，提交到openclaw/hermes/trae-dev三个分支",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T10:39:07.348553",
+      "metadata": {}
+    },
+    {
+      "id": "2865008b-0510-4ab6-9014-2ea2a63cad4d",
+      "content": "用户要求切换到trae-dev分支并拉取远程最新代码，操作已成功完成，当前分支为trae-dev，已同步到origin/trae-dev最新",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T19:10:43.358699",
+      "metadata": {}
+    },
+    {
+      "id": "a6a924ea-6104-4d66-981a-aa4dc337e65d",
+      "content": "检查并修复xy-investment-brain技能的规则配置：1)将xy-investment-brain添加到.trae/rules/superpowers-zh.md技能列表；2)修复mem0_config.py硬编码Windows路径为动态计算；3)统一所有路径为完整路径skills/xy-investment-brain/skills/xy-trae-mem0-memory/；4)补充存储架构和多机共享机制配置；5)验证记忆系统功能正常",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T19:15:05.852990",
+      "metadata": {}
+    },
+    {
+      "id": "19d02612-d3cb-4b65-8ea5-548ee44ecedb",
+      "content": "完成小树分支巡检合并：1)提交记忆系统跨平台路径配置优化；2)拉取远程所有分支最新代码；3)合并openclaw分支到trae-dev（139个提交）；4)合并hermes分支（已是最新）；5)推送合并后代码到远程origin/trae-dev；6)无冲突，合并成功",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T19:24:28.954131",
+      "metadata": {}
+    },
+    {
+      "id": "4fa4bbcf-15d8-4276-9389-44f3a17da737",
+      "content": "清理向阳投资大脑子技能目录：删除11个多余的软链接（xy_inv_xxx），与远程分支保持一致，符合最新命名规范（xy-inv-xxx），已提交推送至origin/trae-dev",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T19:28:07.610364",
+      "metadata": {}
+    },
+    {
+      "id": "fe10b35f-d344-4dd4-8fac-65f80c0e2b20",
+      "content": "清理向阳投资大脑技能目录：创建back-20260627备份目录，将顶级目录archive/backup/config/data/deprecated/docs/logs/scripts移动到备份，删除多余软链接xy_inv_tools，符合技能拆分后规范，已提交推送至origin/trae-dev",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T20:48:08.614703",
+      "metadata": {}
+    },
+    {
+      "id": "5f15c883-a23e-4e32-810a-1446a83d6cf7",
+      "content": "备份顶级目录sh脚本：移动run_fetch_macro.sh/run_shadow_account_report.sh/run_update_shadow_account.sh到back-20260627，顶级目录现在只保留核心文件SKILL.md/README.md/requirements.txt/skills/，已推送至origin/trae-dev",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T20:48:37.513890",
+      "metadata": {}
+    },
+    {
+      "id": "d5e09151-531e-49d3-898e-1bc6806e4605",
+      "content": "远程小树分支同步：本地与origin/trae-dev已同步，无冲突，最新提交ada29a9，顶级目录清理完成",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T20:49:54.709730",
+      "metadata": {}
+    },
+    {
+      "id": "62f22dbf-ed35-40d5-9931-4063aaae90d5",
+      "content": "小树分支合并小龙小马：合并openclaw分支(13个文件变更)和hermes分支(2个文件变更)，推送至origin/trae-dev，提交4d20b66，顶级目录清理后首次合并",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T20:51:16.228566",
+      "metadata": {}
+    },
+    {
+      "id": "355049b1-0386-4275-9469-f29c3f224fd6",
+      "content": "三分支同步完成：将合并后的小树分支代码同步到三个远程分支trae-dev/openclaw/hermes，提交4d20b66，所有分支现已同步",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T20:53:48.075343",
+      "metadata": {}
+    },
+    {
+      "id": "4e5b6cc4-ccfa-40c6-9a95-7d5e76ad3641",
+      "content": "记忆系统数据文件已提交远程：mem0_history.json和mem0_memory.db已同步到三个分支trae-dev/openclaw/hermes，提交46ee0c9",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T20:55:13.093074",
+      "metadata": {}
+    },
+    {
+      "id": "ed3af838-3442-41a9-983d-3d03b4481e29",
+      "content": "小树日常巡检(2026-06-27): 1)三分支同步完成trae-dev/openclaw/hermes都在46ee0c9；2)清理顶级目录-移动archive/backup/config/data/deprecated/docs/logs/scripts到back-20260627；3)删除多余软链接xy_inv_xxx；4)顶级目录合规检查通过；5)待处理ISSUE-038和039：cron_config.json拆分和daily_learning位置确认；6)记忆系统配置已优化跨平台路径",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T20:56:48.596793",
+      "metadata": {}
+    },
+    {
+      "id": "7d05f2a7-a47a-4ed0-8e78-710fc0b29ccb",
+      "content": "小树完成ISSUE-039处理：规范化daily_learning文件位置，活跃文件确认为skills/xy-inv-learning/data/openclaw/daily_learning.md，归档3个错误位置文件到对应角色目录，更新ISSUES_TRACKER.md记录，提交99b6a40，同步至三分支。ISSUE-038待小马处理：cron_config.json从hermes_scheduler导出",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T21:00:57.669981",
+      "metadata": {}
+    },
+    {
+      "id": "c52e8a03-11d1-4feb-8d7c-9c50681995e6",
+      "content": "小树完成三个专项意见建议提交：PROJ-012规范检查体系（同意整体设计，补充验证脚本目录、自动Reopen机制48h建议）、PROJ-008 AgentLoop智能化（同意整体设计，补充Loop3频率调整为每1小时建议）、PROJ-013系统设计文档（同意整体设计，补充记忆系统设计文档建议），提交7e83b77，同步至三分支，解决合并冲突",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-27T21:18:46.614441",
+      "metadata": {}
+    }
+  ],
+  "deleted_temp_memories": [
+    {
+      "id": "e647f7cc-35a8-4909-8cf7-587b87e1ffae",
+      "content": "测试记忆：我的投资风格是中长线，单仓不超过20%",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-13T20:13:16.595791",
+      "metadata": {}
+    },
+    {
+      "id": "0be54dc4-6edb-4d18-85be-9f8289444d72",
+      "content": "测试记忆：小树正在修复记忆系统路径问题",
+      "user_id": "wenlong86",
+      "created_at": "2026-06-19T21:26:03.435298",
+      "metadata": {}
+    }
+  ]
+}

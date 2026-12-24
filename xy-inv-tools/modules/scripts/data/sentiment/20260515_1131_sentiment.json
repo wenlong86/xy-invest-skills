@@ -1,0 +1,157 @@
+{
+  "up": 4746,
+  "down": 3409,
+  "flat": 252,
+  "total": 8407,
+  "timestamp": "2026-05-15T11:31:23.441005",
+  "top_risers": [
+    {
+      "symbol": "bj920178",
+      "name": "N锐翔",
+      "percent": 513.505,
+      "price": 180.8,
+      "volume": 9243096
+    },
+    {
+      "symbol": "sz001393",
+      "name": "N维通利",
+      "percent": 329.23,
+      "price": 130.4,
+      "volume": 27617094
+    },
+    {
+      "symbol": "sz001393",
+      "name": "N维通利",
+      "percent": 329.23,
+      "price": 130.4,
+      "volume": 27617094
+    },
+    {
+      "symbol": "bj920100",
+      "name": "三协电机",
+      "percent": 23.47,
+      "price": 70.6,
+      "volume": 5686027
+    },
+    {
+      "symbol": "sh688549",
+      "name": "中巨芯",
+      "percent": 20.014,
+      "price": 16.79,
+      "volume": 36298368
+    },
+    {
+      "symbol": "sz301696",
+      "name": "三瑞智能",
+      "percent": 20.003,
+      "price": 139.48,
+      "volume": 9291193
+    },
+    {
+      "symbol": "sz301696",
+      "name": "三瑞智能",
+      "percent": 20.003,
+      "price": 139.48,
+      "volume": 9291193
+    },
+    {
+      "symbol": "sh688143",
+      "name": "长盈通",
+      "percent": 20.0,
+      "price": 109.92,
+      "volume": 22206391
+    },
+    {
+      "symbol": "sh688697",
+      "name": "纽威数控",
+      "percent": 20.0,
+      "price": 24.18,
+      "volume": 22845081
+    },
+    {
+      "symbol": "sz300263",
+      "name": "隆华科技",
+      "percent": 20.0,
+      "price": 13.74,
+      "volume": 164362343
+    }
+  ],
+  "top_fallers": [
+    {
+      "symbol": "sz301139",
+      "name": "*ST元道",
+      "percent": -20.0,
+      "price": 7.56,
+      "volume": 300700
+    },
+    {
+      "symbol": "sz301139",
+      "name": "*ST元道",
+      "percent": -20.0,
+      "price": 7.56,
+      "volume": 300700
+    },
+    {
+      "symbol": "sh688496",
+      "name": "*ST清越",
+      "percent": -19.82,
+      "price": 1.78,
+      "volume": 28311662
+    },
+    {
+      "symbol": "sz300965",
+      "name": "恒宇信通",
+      "percent": -14.795,
+      "price": 79.99,
+      "volume": 5391396
+    },
+    {
+      "symbol": "sz300965",
+      "name": "恒宇信通",
+      "percent": -14.795,
+      "price": 79.99,
+      "volume": 5391396
+    },
+    {
+      "symbol": "sz301373",
+      "name": "凌玮科技",
+      "percent": -13.056,
+      "price": 124.33,
+      "volume": 7143841
+    },
+    {
+      "symbol": "sz301373",
+      "name": "凌玮科技",
+      "percent": -13.056,
+      "price": 124.33,
+      "volume": 7143841
+    },
+    {
+      "symbol": "sz301580",
+      "name": "爱迪特",
+      "percent": -12.203,
+      "price": 64.03,
+      "volume": 7504109
+    },
+    {
+      "symbol": "sz301580",
+      "name": "爱迪特",
+      "percent": -12.203,
+      "price": 64.03,
+      "volume": 7504109
+    },
+    {
+      "symbol": "sz301531",
+      "name": "C春光集",
+      "percent": -10.842,
+      "price": 95.31,
+      "volume": 16771564
+    }
+  ],
+  "score": 56.5,
+  "level": "偏多",
+  "emoji": "🟢",
+  "up_down_ratio": 1.39,
+  "description": "🟢 偏多 (4746/3409/252)",
+  "update_time": "2026-05-15T11:31:23.450193"
+}

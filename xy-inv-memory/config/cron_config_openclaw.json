@@ -1,0 +1,19 @@
+{
+  "_config_version": "1.0",
+  "_note": "xy-inv-memory定时任务配置",
+  "jobs": [
+    {
+      "id": "memory_consolidate",
+      "name": "🦞 小龙：记忆整理与提炼（每日·凌晨1点）",
+      "script": "skills/xy-inv-memory/scripts/memory_consolidator.py",
+      "schedule": "0 1 * * *",
+      "enabled": true,
+      "silent": true,
+      "args": [
+        "--apply",
+        "--backup"
+      ]
+    }
+  ],
+  "_changelog": " | v3.3: 新增 memory_consolidate 任务（凌晨1点记忆整理，2026-06-28 向阳强调）"
+}

@@ -1,0 +1,21 @@
+{
+  "_config_version": "1.0",
+  "_note": "工具子技能定时任务配置",
+  "_owner": "小龙(openclaw)",
+  "jobs": [
+    {
+      "id": "shadow_account_update",
+      "name": "💰 影子账户更新",
+      "script": "skills/xy-inv-tools/scripts/update_shadow_account.py",
+      "schedule": "30 17 * * 1-5",
+      "enabled": true
+    },
+    {
+      "id": "shadow_account_report",
+      "name": "📊 影子账户报告",
+      "script": "skills/xy-inv-tools/scripts/shadow_account_report.py",
+      "schedule": "35 17 * * 1-5",
+      "enabled": true
+    }
+  ]
+}

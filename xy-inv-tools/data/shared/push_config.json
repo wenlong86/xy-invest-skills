@@ -1,0 +1,32 @@
+{
+  "push": {
+    "channels": [
+      {
+        "name": "QClaw",
+        "type": "qclaw",
+        "address": "qclaw:8E53CE46FB6385E71433D8D0C4CD52BF",
+        "enabled": true
+      },
+      {
+        "name": "QQ",
+        "type": "qqbot",
+        "address": "qqbot:c2c:8E53CE46FB6385E71433D8D0C4CD52BF",
+        "enabled": true
+      },
+      {
+        "name": "飞书",
+        "type": "feishu",
+        "address": "user:ou_a7d1e52b643b102eef5631b217fbf459",
+        "enabled": true
+      }
+    ],
+    "_comment_schedule": "推送调度由 cron_config.json 的定时任务控制，每15分钟执行一次推送脚本",
+    "schedule": {
+      "daily": "08:30",
+      "noon": "12:00",
+      "evening": "18:00",
+      "weekly": "Saturday 09:00"
+    }
+  },
+  "_migrated_from": "config/shared/unified_config.json"
+}

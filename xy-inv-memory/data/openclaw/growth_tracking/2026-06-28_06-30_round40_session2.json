@@ -1,0 +1,43 @@
+{
+  "round": 40,
+  "round_label": "第40轮·每4小时推进·session2（当前session）",
+  "timestamp": "2026-06-28T06:30:00+08:00",
+  "executor": "[xl]小龙",
+  "context": {
+    "cron_id": "current-session",
+    "day_of_week": "周日",
+    "three_lines": "运营线（🔄）",
+    "defect_lifecycle_phase": "本轮修复→下轮验证（时间隔离严格遵守）",
+    "session_relation": "本session是session1（05:23-06:25）的后续：session1已处理ISSUE-066症状+登记ISSUE-067+创建verify脚本；本session验证稳定性+推进ISSUE-067治标"
+  },
+  "what_i_learned": [
+    "【幽灵脚本识别】workspace根 scripts/data/*.py 是历史存量，cron 100% 走子技能 skills/xy-inv-market-data/scripts/。diff 对比发现两份脚本内容不同——根目录版本缺日志记录、合规path_config等。是典型的"老路径缓存"，不是活跃引用",
+    "【治本验证脚本威力】7个verify脚本全跑通过（038/050/053/060/062/064/066），证明ISSUE-066治标彻底。但有15+ Python文件仍引用xy_inv_xxx符号链接（ISSUE-053/060 P0 owner未根治），是PROJ-007清理的盲区",
+    "【归档分类判断逻辑】94文件按"是否被活跃 cron 调用"分类：被调用的→保留建软链；只被老脚本引用但 cron 不用→归档；完全无人引用→删除。本轮53文件归档属第二类（被老脚本引用但cron不调），剩余41文件属第一类（活跃 cron 间接依赖）",
+    "【issue生命周期再认识】session1已"症状闭环"ISSUE-066，本session验证稳定性（仍PASS）=时间隔离测试通过。但本session不能再次标Close——Close由第41轮10:20独立session跑脚本验证后才决定"
+  ],
+  "what_i_discovered": [
+    "【data/openclaw/ 真实状态量化】session1登记ISSUE-067说"94文件"，本session实测find确认：93文件+1daily_learning.md=94。按目录细分：_push/pushed/45个+_push/queue/7个+learning_accumulator/22个+growth_improvements/1个+macro/4个+opportunities/6个+data_exploration/9个+cache/1个+daily_progress/2个（已删）+daily_learning.md",
+    "【幽灵脚本 vs 活跃脚本实证】cron_config_openclaw.json显示活跃脚本全部是 skills/xy-inv-market-data/scripts/ 子技能版本，workspace根 scripts/data/*.py 全是历史存量。workspace/scripts/ 整个目录是PROJ-007未清理的盲区（应属小树owner）",
+    "【活跃引用目录的写入断流】learning_accumulator最新文件2026-06-18（10天前）、macro最新2026-06-08（20天前）、opportunities最新2026-06-08（20天前）、data_exploration最新2026-06-18（10天前）。所有这些"活跃引用"目录的实际写入已断流，新数据都写到子技能内",
+    "【path_config 引用漂移】workspace/scripts/data/fetch_macro_data_unified.py 用 `from modules.core.path_config import DATA_PATH`，子技能版用 `from skills.xy_inv_tools.modules.core.path_config import DATA_PATH`（PROJ-007未规范的旧符号名）。workspace根版本反而更合规"
+  ],
+  "what_to_improve": [
+    "P0（小龙本session完成）：归档53个data/openclaw/历史文件到deprecated/2026-06-28_ISSUE-067_root_data_94files_cleanup/，剩余41文件全部是活跃引用但实际写入已断流——属于历史存量",
+    "P1（小树owner，本周内）：① 统一 path_config.PJT_ROOT 公式到 skills/xy-investment-brain/（即真项目根），所有脚本共享PROJECT_ROOT；② 清理workspace/scripts/目录（PROJ-007盲区，幽灵脚本），或整体归档到deprecated；③ 替换5个活跃引用脚本的 xy_inv_tools 符号名为 xy-inv-tools",
+    "P2（小龙下次每4小时）：创建 verify_issue_067.sh，固化"data/openclaw/活跃文件数≤10"验证标准",
+    "P3（小龙下次专项）：处理剩余41个活跃引用文件——要么建软链到子技能，要么确认已断流后归档"
+  ],
+  "comparison_with_last": {
+    "last_round": "session1（06:25）—— ISSUE-066症状闭环+7脚本verify+登记ISSUE-067",
+    "this_session": "session2（06:30）—— ISSUES验证稳定性+ISSUE-067治标（53文件归档）",
+    "growth_dimension": "📈 从"发现存量"升级到"分类清理"——94文件按cron活跃性分类，可归档的53个本session全部归档"
+  },
+  "metrics": {
+    "issues_processed": 2,
+    "issues_new": 0,
+    "files_archived": 53,
+    "verify_scripts_pass": "7/7",
+    "judgment": "📈进步+实质推进"
+  }
+}

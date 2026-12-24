@@ -1,0 +1,41 @@
+{
+  "date": "2026-06-28",
+  "round": "小龙凌晨分析-00:25",
+  "agent": "小龙🦞",
+  "type": "凌晨分析",
+  "analyzed_date": "2026-06-27",
+  "learned": [
+    "向阳06-27 21:10三线并行拍板后，5文件2小时内同步完成（响应速度+100%），说明'判定+落地'链路在小龙侧已打通",
+    "06-27 daily_progress日志只写2条（实际6轮），ISSUE-035同类问题本周第2次复发——'日志完整性'必须做硬校验",
+    "growth_tracking写入路径自违规：06-27写到了根目录data/openclaw/growth_tracking/，违反PROJ-007——小龙自己挖的坑",
+    "向阳06-27 19:27亲自推commit 58995d1删submodule内部11个违规软链（author=xiangyang），但workspace根目录skills/下还有2个残留——两位置不同步是新风险",
+    "小马06-27 凌晨分析完全没跑（hermes/growth_tracking目录不存在），团队协作链断点"
+  ],
+  "issues_found": [
+    "ISSUE-064（🆕本轮登记）: daily_progress漏写(6轮写2条)+growth_tracking路径自违规",
+    "ISSUE-065（🆕本轮登记）: workspace根目录skills/下还有2个xy_inv_xxx残留未清理（submodule内部已清理但workspace根未同步）",
+    "ISSUE-053/060: 向阳亲自清理了submodule内部11个违规软链（19:27 commit 58995d1），但workspace根目录还需清理+10+文件import路径批量替换",
+    "PROJ-008 Loop1: 影子账户脚本import path报错已连续2天",
+    "ISSUE-050: market_klines表缺失，06-27 13:57已登记闭环但表本身未重建"
+  ],
+  "improvements": [
+    "改进建议已写入growth_improvements/2026-06-28.md：包含6条具体改进建议+6条任务分配+成长判断",
+    "ISSUES_TRACKER.md已追加ISSUE-064/065",
+    "团队协作层改进建议：给小马提了'06-27凌晨分析必须补跑+PROJ-008必须今天给结论'"
+  ],
+  "comparison_with_yesterday": "vs 06-27（周六）: 06-27小龙解决3个ISSUE+主线落地+4铁律沉淀（实质进步）；本轮凌晨分析聚焦在'自我警示'（日志漏写+路径自违规）—— 进步同时暴露新问题，符合'持续迭代'",
+  "next_actions": [
+    "06-28 18:00前: 迁移growth_tracking/2026-06-27.json到skill子目录，根目录data/openclaw/归档",
+    "06-28 22:00前: 写scripts/check_daily_log_completeness.py日志完整性检查脚本",
+    "06-28 18:00前: 升级IDENTITY.md加入三线角色定位",
+    "等小马: PROJ-008 Loop1必须今天给结论+06-27凌晨分析必须补跑",
+    "等小树: workspace根目录xy_inv_xxx残留清理+10+文件import路径批量替换"
+  ],
+  "growth_judgment": "实质进步（连续7天），但有2个自我警示（ISSUE-064/065）",
+  "team_status": {
+    "小龙": "✅ 实质进步（6轮推进+3 ISSUE闭环+主线落地）",
+    "小马": "⚠️ 06-27凌晨分析缺位+PROJ-008连续2天无结论",
+    "小树": "🟡 向阳亲自补位19:27清理，但workspace根目录残留待清理"
+  },
+  "timestamp": "2026-06-28T00:25:00+08:00"
+}

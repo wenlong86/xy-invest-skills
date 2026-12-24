@@ -1,0 +1,157 @@
+{
+  "up": 2042,
+  "down": 6233,
+  "flat": 129,
+  "total": 8404,
+  "timestamp": "2026-05-12T20:46:37.031148",
+  "top_risers": [
+    {
+      "symbol": "sz301196",
+      "name": "唯科科技",
+      "percent": 20.002,
+      "price": 152.69,
+      "volume": 14275041
+    },
+    {
+      "symbol": "sz301196",
+      "name": "唯科科技",
+      "percent": 20.002,
+      "price": 152.69,
+      "volume": 14275041
+    },
+    {
+      "symbol": "sz300265",
+      "name": "通光线缆",
+      "percent": 20.0,
+      "price": 23.22,
+      "volume": 100100482
+    },
+    {
+      "symbol": "sz300265",
+      "name": "通光线缆",
+      "percent": 20.0,
+      "price": 23.22,
+      "volume": 100100482
+    },
+    {
+      "symbol": "sz300959",
+      "name": "线上线下",
+      "percent": 19.998,
+      "price": 111.49,
+      "volume": 2633191
+    },
+    {
+      "symbol": "sz300959",
+      "name": "线上线下",
+      "percent": 19.998,
+      "price": 111.49,
+      "volume": 2633191
+    },
+    {
+      "symbol": "sz301197",
+      "name": "工大科雅",
+      "percent": 19.988,
+      "price": 40.64,
+      "volume": 6907351
+    },
+    {
+      "symbol": "sz301197",
+      "name": "工大科雅",
+      "percent": 19.988,
+      "price": 40.64,
+      "volume": 6907351
+    },
+    {
+      "symbol": "sz300449",
+      "name": "汉邦高科",
+      "percent": 19.979,
+      "price": 11.47,
+      "volume": 9732531
+    },
+    {
+      "symbol": "sz300449",
+      "name": "汉邦高科",
+      "percent": 19.979,
+      "price": 11.47,
+      "volume": 9732531
+    }
+  ],
+  "top_fallers": [
+    {
+      "symbol": "sz301310",
+      "name": "鑫宏业",
+      "percent": -20.006,
+      "price": 51.02,
+      "volume": 7666364
+    },
+    {
+      "symbol": "sz301310",
+      "name": "鑫宏业",
+      "percent": -20.006,
+      "price": 51.02,
+      "volume": 7666364
+    },
+    {
+      "symbol": "sh688496",
+      "name": "*ST清越",
+      "percent": -20.0,
+      "price": 3.48,
+      "volume": 191860
+    },
+    {
+      "symbol": "sz301139",
+      "name": "*ST元道",
+      "percent": -20.0,
+      "price": 14.76,
+      "volume": 88500
+    },
+    {
+      "symbol": "sz301139",
+      "name": "*ST元道",
+      "percent": -20.0,
+      "price": 14.76,
+      "volume": 88500
+    },
+    {
+      "symbol": "sh688350",
+      "name": "富淼科技",
+      "percent": -11.72,
+      "price": 34.5,
+      "volume": 21239792
+    },
+    {
+      "symbol": "sz300461",
+      "name": "田中精机",
+      "percent": -11.521,
+      "price": 53.68,
+      "volume": 12962000
+    },
+    {
+      "symbol": "sz300461",
+      "name": "田中精机",
+      "percent": -11.521,
+      "price": 53.68,
+      "volume": 12962000
+    },
+    {
+      "symbol": "sh688268",
+      "name": "华特气体",
+      "percent": -10.869,
+      "price": 164.18,
+      "volume": 10220926
+    },
+    {
+      "symbol": "sz301189",
+      "name": "奥尼电子",
+      "percent": -10.817,
+      "price": 84.51,
+      "volume": 12253933
+    }
+  ],
+  "score": 24.3,
+  "level": "极度悲观",
+  "emoji": "💥",
+  "up_down_ratio": 0.33,
+  "description": "💥 极度悲观 (2042/6233/129)",
+  "update_time": "2026-05-12T20:46:37.040417"
+}

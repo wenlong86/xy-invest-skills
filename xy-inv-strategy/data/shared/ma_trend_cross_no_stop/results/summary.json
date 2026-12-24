@@ -1,0 +1,351 @@
+{
+  "strategy_key": "ma_trend_cross_no_stop",
+  "params": {
+    "short_period": 20,
+    "long_period": 60,
+    "momentum_period": 20
+  },
+  "results_summary": [
+    {
+      "symbol": "HK.00001",
+      "total_trades": 28,
+      "win_count": 10,
+      "loss_count": 18,
+      "win_rate": 35.71,
+      "total_return_pct": -18.05,
+      "max_drawdown_pct": 45.39,
+      "avg_hold_days": 41.7,
+      "avg_return": -0.38
+    },
+    {
+      "symbol": "HK.00002",
+      "total_trades": 29,
+      "win_count": 13,
+      "loss_count": 16,
+      "win_rate": 44.83,
+      "total_return_pct": 46.63,
+      "max_drawdown_pct": 29.64,
+      "avg_hold_days": 54.2,
+      "avg_return": 1.86
+    },
+    {
+      "symbol": "HK.00005",
+      "total_trades": 25,
+      "win_count": 14,
+      "loss_count": 11,
+      "win_rate": 56.0,
+      "total_return_pct": 591.68,
+      "max_drawdown_pct": 26.8,
+      "avg_hold_days": 64.1,
+      "avg_return": 11.2
+    },
+    {
+      "symbol": "HK.00010",
+      "total_trades": 26,
+      "win_count": 8,
+      "loss_count": 18,
+      "win_rate": 30.77,
+      "total_return_pct": -18.59,
+      "max_drawdown_pct": 63.65,
+      "avg_hold_days": 45.7,
+      "avg_return": 0.18
+    },
+    {
+      "symbol": "HK.00017",
+      "total_trades": 25,
+      "win_count": 7,
+      "loss_count": 18,
+      "win_rate": 28.0,
+      "total_return_pct": -31.82,
+      "max_drawdown_pct": 78.28,
+      "avg_hold_days": 47.2,
+      "avg_return": 0.31
+    },
+    {
+      "symbol": "HK.00291",
+      "total_trades": 26,
+      "win_count": 11,
+      "loss_count": 15,
+      "win_rate": 42.31,
+      "total_return_pct": 39.76,
+      "max_drawdown_pct": 61.97,
+      "avg_hold_days": 57.2,
+      "avg_return": 3.33
+    },
+    {
+      "symbol": "HK.00658",
+      "total_trades": 27,
+      "win_count": 10,
+      "loss_count": 17,
+      "win_rate": 37.04,
+      "total_return_pct": -47.07,
+      "max_drawdown_pct": 73.64,
+      "avg_hold_days": 44.8,
+      "avg_return": -0.79
+    },
+    {
+      "symbol": "HK.00772",
+      "total_trades": 20,
+      "win_count": 6,
+      "loss_count": 14,
+      "win_rate": 30.0,
+      "total_return_pct": -59.42,
+      "max_drawdown_pct": 61.61,
+      "avg_hold_days": 41.5,
+      "avg_return": -3.18
+    },
+    {
+      "symbol": "HK.00788",
+      "total_trades": 19,
+      "win_count": 5,
+      "loss_count": 14,
+      "win_rate": 26.32,
+      "total_return_pct": -3.93,
+      "max_drawdown_pct": 43.72,
+      "avg_hold_days": 46.0,
+      "avg_return": 1.08
+    },
+    {
+      "symbol": "HK.00939",
+      "total_trades": 28,
+      "win_count": 18,
+      "loss_count": 10,
+      "win_rate": 64.29,
+      "total_return_pct": 397.19,
+      "max_drawdown_pct": 50.37,
+      "avg_hold_days": 57.8,
+      "avg_return": 8.07
+    },
+    {
+      "symbol": "HK.00966",
+      "total_trades": 27,
+      "win_count": 11,
+      "loss_count": 16,
+      "win_rate": 40.74,
+      "total_return_pct": -34.61,
+      "max_drawdown_pct": 70.85,
+      "avg_hold_days": 48.3,
+      "avg_return": -0.23
+    },
+    {
+      "symbol": "HK.01024",
+      "total_trades": 10,
+      "win_count": 3,
+      "loss_count": 7,
+      "win_rate": 30.0,
+      "total_return_pct": -71.83,
+      "max_drawdown_pct": 71.83,
+      "avg_hold_days": 51.5,
+      "avg_return": -10.27
+    },
+    {
+      "symbol": "HK.01109",
+      "total_trades": 34,
+      "win_count": 18,
+      "loss_count": 16,
+      "win_rate": 52.94,
+      "total_return_pct": -60.83,
+      "max_drawdown_pct": 65.79,
+      "avg_hold_days": 41.9,
+      "avg_return": -1.85
+    },
+    {
+      "symbol": "HK.01177",
+      "total_trades": 25,
+      "win_count": 8,
+      "loss_count": 17,
+      "win_rate": 32.0,
+      "total_return_pct": 98.59,
+      "max_drawdown_pct": 53.8,
+      "avg_hold_days": 54.8,
+      "avg_return": 8.25
+    },
+    {
+      "symbol": "HK.01193",
+      "total_trades": 24,
+      "win_count": 13,
+      "loss_count": 11,
+      "win_rate": 54.17,
+      "total_return_pct": 4.4,
+      "max_drawdown_pct": 39.55,
+      "avg_hold_days": 58.3,
+      "avg_return": 0.96
+    },
+    {
+      "symbol": "HK.01211",
+      "total_trades": 24,
+      "win_count": 11,
+      "loss_count": 13,
+      "win_rate": 45.83,
+      "total_return_pct": 332.18,
+      "max_drawdown_pct": 50.59,
+      "avg_hold_days": 61.3,
+      "avg_return": 15.69
+    },
+    {
+      "symbol": "HK.01336",
+      "total_trades": 27,
+      "win_count": 10,
+      "loss_count": 17,
+      "win_rate": 37.04,
+      "total_return_pct": 129.68,
+      "max_drawdown_pct": 58.55,
+      "avg_hold_days": 51.0,
+      "avg_return": 6.69
+    },
+    {
+      "symbol": "HK.01398",
+      "total_trades": 23,
+      "win_count": 14,
+      "loss_count": 9,
+      "win_rate": 60.87,
+      "total_return_pct": 137.01,
+      "max_drawdown_pct": 56.89,
+      "avg_hold_days": 66.9,
+      "avg_return": 6.27
+    },
+    {
+      "symbol": "HK.01810",
+      "total_trades": 12,
+      "win_count": 6,
+      "loss_count": 6,
+      "win_rate": 50.0,
+      "total_return_pct": 340.42,
+      "max_drawdown_pct": 20.74,
+      "avg_hold_days": 70.0,
+      "avg_return": 20.38
+    },
+    {
+      "symbol": "HK.01919",
+      "total_trades": 0,
+      "win_count": 0,
+      "loss_count": 0,
+      "win_rate": 0.0,
+      "total_return_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "avg_hold_days": 0.0,
+      "avg_return": 0.0
+    },
+    {
+      "symbol": "HK.02359",
+      "total_trades": 14,
+      "win_count": 8,
+      "loss_count": 6,
+      "win_rate": 57.14,
+      "total_return_pct": 183.05,
+      "max_drawdown_pct": 55.09,
+      "avg_hold_days": 72.1,
+      "avg_return": 11.31
+    },
+    {
+      "symbol": "HK.02607",
+      "total_trades": 27,
+      "win_count": 6,
+      "loss_count": 21,
+      "win_rate": 22.22,
+      "total_return_pct": -41.84,
+      "max_drawdown_pct": 54.54,
+      "avg_hold_days": 45.7,
+      "avg_return": -1.18
+    },
+    {
+      "symbol": "HK.03690",
+      "total_trades": 14,
+      "win_count": 6,
+      "loss_count": 8,
+      "win_rate": 42.86,
+      "total_return_pct": 189.98,
+      "max_drawdown_pct": 45.27,
+      "avg_hold_days": 61.4,
+      "avg_return": 14.98
+    },
+    {
+      "symbol": "HK.03900",
+      "total_trades": 30,
+      "win_count": 9,
+      "loss_count": 21,
+      "win_rate": 30.0,
+      "total_return_pct": -85.12,
+      "max_drawdown_pct": 86.15,
+      "avg_hold_days": 45.7,
+      "avg_return": -3.91
+    },
+    {
+      "symbol": "HK.06060",
+      "total_trades": 18,
+      "win_count": 4,
+      "loss_count": 14,
+      "win_rate": 22.22,
+      "total_return_pct": -67.36,
+      "max_drawdown_pct": 72.52,
+      "avg_hold_days": 40.8,
+      "avg_return": -3.29
+    },
+    {
+      "symbol": "HK.06199",
+      "total_trades": 16,
+      "win_count": 1,
+      "loss_count": 15,
+      "win_rate": 6.25,
+      "total_return_pct": -52.64,
+      "max_drawdown_pct": 53.09,
+      "avg_hold_days": 31.4,
+      "avg_return": -4.43
+    },
+    {
+      "symbol": "SH.510300",
+      "total_trades": 27,
+      "win_count": 10,
+      "loss_count": 17,
+      "win_rate": 37.04,
+      "total_return_pct": -1.9,
+      "max_drawdown_pct": 26.9,
+      "avg_hold_days": 51.0,
+      "avg_return": 0.29
+    },
+    {
+      "symbol": "SH.512010",
+      "total_trades": 23,
+      "win_count": 9,
+      "loss_count": 14,
+      "win_rate": 39.13,
+      "total_return_pct": 33.55,
+      "max_drawdown_pct": 34.2,
+      "avg_hold_days": 55.3,
+      "avg_return": 1.64
+    },
+    {
+      "symbol": "SH.600028",
+      "total_trades": 26,
+      "win_count": 11,
+      "loss_count": 15,
+      "win_rate": 42.31,
+      "total_return_pct": 1.22,
+      "max_drawdown_pct": 60.84,
+      "avg_hold_days": 58.3,
+      "avg_return": 1.54
+    },
+    {
+      "symbol": "SH.600030",
+      "total_trades": 29,
+      "win_count": 8,
+      "loss_count": 21,
+      "win_rate": 27.59,
+      "total_return_pct": -39.46,
+      "max_drawdown_pct": 58.33,
+      "avg_hold_days": 43.5,
+      "avg_return": -0.77
+    },
+    {
+      "symbol": "SH.600036",
+      "total_trades": 8,
+      "win_count": 4,
+      "loss_count": 4,
+      "win_rate": 50.0,
+      "total_return_pct": 195.97,
+      "max_drawdown_pct": 18.68,
+      "avg_hold_days": 66.2,
+      "avg_return": 23.28
+    }
+  ]
+}

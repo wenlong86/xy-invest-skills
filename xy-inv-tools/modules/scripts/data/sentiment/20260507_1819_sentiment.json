@@ -1,0 +1,157 @@
+{
+  "up": 5346,
+  "down": 2810,
+  "flat": 245,
+  "total": 8401,
+  "timestamp": "2026-05-07T18:19:29.902279",
+  "top_risers": [
+    {
+      "symbol": "bj920200",
+      "name": "N振宏",
+      "percent": 356.851,
+      "price": 94.02,
+      "volume": 22820320
+    },
+    {
+      "symbol": "bj920152",
+      "name": "昆工科技",
+      "percent": 29.966,
+      "price": 19.17,
+      "volume": 7265938
+    },
+    {
+      "symbol": "bj920438",
+      "name": "戈碧迦",
+      "percent": 21.702,
+      "price": 57.2,
+      "volume": 12043160
+    },
+    {
+      "symbol": "sz300052",
+      "name": "中青宝",
+      "percent": 20.017,
+      "price": 14.27,
+      "volume": 44500324
+    },
+    {
+      "symbol": "sz300052",
+      "name": "中青宝",
+      "percent": 20.017,
+      "price": 14.27,
+      "volume": 44500324
+    },
+    {
+      "symbol": "sz301000",
+      "name": "肇民科技",
+      "percent": 20.015,
+      "price": 32.98,
+      "volume": 10230934
+    },
+    {
+      "symbol": "sz301000",
+      "name": "肇民科技",
+      "percent": 20.015,
+      "price": 32.98,
+      "volume": 10230934
+    },
+    {
+      "symbol": "sz301171",
+      "name": "易点天下",
+      "percent": 20.011,
+      "price": 43.0,
+      "volume": 94788528
+    },
+    {
+      "symbol": "sz301171",
+      "name": "易点天下",
+      "percent": 20.011,
+      "price": 43.0,
+      "volume": 94788528
+    },
+    {
+      "symbol": "sz300819",
+      "name": "聚杰微纤",
+      "percent": 20.003,
+      "price": 70.67,
+      "volume": 10982041
+    }
+  ],
+  "top_fallers": [
+    {
+      "symbol": "sz300010",
+      "name": "ST豆神",
+      "percent": -20.049,
+      "price": 3.27,
+      "volume": 126878132
+    },
+    {
+      "symbol": "sz300010",
+      "name": "ST豆神",
+      "percent": -20.049,
+      "price": 3.27,
+      "volume": 126878132
+    },
+    {
+      "symbol": "sz300352",
+      "name": "ST信源",
+      "percent": -20.0,
+      "price": 4.6,
+      "volume": 22444500
+    },
+    {
+      "symbol": "sz300352",
+      "name": "ST信源",
+      "percent": -20.0,
+      "price": 4.6,
+      "volume": 22444500
+    },
+    {
+      "symbol": "sz300430",
+      "name": "*ST益通",
+      "percent": -19.985,
+      "price": 10.89,
+      "volume": 437700
+    },
+    {
+      "symbol": "sz300430",
+      "name": "*ST益通",
+      "percent": -19.985,
+      "price": 10.89,
+      "volume": 437700
+    },
+    {
+      "symbol": "sh688022",
+      "name": "ST瀚川",
+      "percent": -19.954,
+      "price": 10.47,
+      "volume": 25801145
+    },
+    {
+      "symbol": "sz300068",
+      "name": "ST南都",
+      "percent": -19.35,
+      "price": 5.71,
+      "volume": 256730605
+    },
+    {
+      "symbol": "sz300068",
+      "name": "ST南都",
+      "percent": -19.35,
+      "price": 5.71,
+      "volume": 256730605
+    },
+    {
+      "symbol": "sh688268",
+      "name": "华特气体",
+      "percent": -13.631,
+      "price": 167.21,
+      "volume": 14365363
+    }
+  ],
+  "score": 63.6,
+  "level": "乐观",
+  "emoji": "📈",
+  "up_down_ratio": 1.9,
+  "description": "📈 乐观 (5346/2810/245)",
+  "update_time": "2026-05-07T18:19:29.911796"
+}

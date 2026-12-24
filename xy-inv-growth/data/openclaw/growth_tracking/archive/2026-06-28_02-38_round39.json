@@ -1,0 +1,33 @@
+{
+  "round": 39,
+  "round_label": "第39轮·每4小时推进",
+  "timestamp": "2026-06-28T02:38:00+08:00",
+  "executor": "[xl]小龙",
+  "context": {
+    "cron_id": "d4a608c4-0387-491a-8f92-a8edc1b3bf71",
+    "day_of_week": "周日",
+    "three_lines": "运营线（运营）",
+    "defect_lifecycle": "本轮验证→批量Close（角色分离+时间隔离双原则已满足）"
+  },
+  "what_i_learned": [
+    "【治本验证脚本威力】verify_issue_xxx.sh 是真正的客观验证——上一轮看git log以为已闭环，本轮跑脚本立刻发现残留",
+    "【时间隔离=真隔离】如果允许本轮修复+本轮Close，上一轮会直接Close ISSUE-064，残留15个违规就永远不被发现",
+    "【批量Close的成就感】6个ISSUE同轮Close（038/050/053/060/062/064），是治本体系成熟的标志",
+    "【根目录DB发现】data/openclaw/investment_brain.db（2223行stale）是ISSUE-030 path_config漂移的运行时证据——这就是小龙能采集到的现场数据"
+  ],
+  "what_i_discovered": [
+    "新发现 ISSUE-066：workspace根data/openclaw/investment_brain.db仍在被10+脚本通过path_config.PJT_ROOT/data/openclaw引用→软链xy-inv-tools/data/openclaw/investment_brain.db才是真值→根目录DB是stale副本",
+    "【软链vs真值的识别技巧】file命令看symbolic link才是软链；ls -la看到箭头是软链；sqlite3读到的内容是软链指向的文件内容——小龙已掌握这套验证方法"
+  ],
+  "what_to_improve": [
+    "P1（小龙下轮）：把verify_issue_xxx.sh模板抽取为specs/verify_template.sh，让ISSUE-066也能用脚本验证",
+    "P1（小龙下轮）：ISSUE-066建议方案：① 归档根目录DB到deprecated（合规）；② 10+脚本改用软链真值（治本）—— 但path_config统一是小树owner，小龙先做症状处理",
+    "P2（小龙持续）：每4小时跑一遍全量verify脚本，让假闭环无处藏身"
+  ],
+  "comparison_with_last": {
+    "last_round": "第38轮（02:31）—— 处理ISSUE-064子问题B/C（growth_tracking路径自违规+治本不彻底）",
+    "this_round": "第39轮（02:38）—— 全量跑6个verify脚本 → 6个ISSUE批量Close + 发现新违规ISSUE-066",
+    "progress": "从逐个修复升级到批量验证+批量Close，治本体系成熟度+1"
+  },
+  "next_round_plan": "【第40轮 06:20】(1) 跑verify脚本检查Close是否复发；(2) 处理ISSUE-066根目录DB（症状：归档到deprecated）；(3) 写check_daily_log_completeness.py（ISSUE-064子问题A治本）"
+}

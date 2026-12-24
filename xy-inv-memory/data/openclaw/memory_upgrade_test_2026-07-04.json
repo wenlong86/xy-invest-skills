@@ -1,0 +1,230 @@
+{
+  "version": "v1.1",
+  "time": "2026-07-04T09:16:32.226185",
+  "tester": "小马 hermes session",
+  "queries_count": 8,
+  "total_hits": {
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "scene": {
+    "expected": 2,
+    "actual": 2
+  },
+  "avg_time_ms": {
+    "A": 0,
+    "B": 3,
+    "C": 69
+  },
+  "results": [
+    {
+      "query": "向阳的决策模式",
+      "category": "向阳偏好",
+      "expected": [
+        "向阳决策模式",
+        "向阳日报标准",
+        "向阳苏格拉底原则"
+      ],
+      "A": {
+        "hits": 0,
+        "time_ms": 0
+      },
+      "B": {
+        "hits": 0,
+        "time_ms": 4,
+        "items": []
+      },
+      "C": {
+        "hits": 0,
+        "scenes": [],
+        "time_ms": 549
+      },
+      "scene_expected": false,
+      "scene_ok": null
+    },
+    {
+      "query": "Git提交冲突怎么处理",
+      "category": "团队铁律",
+      "expected": [
+        "Git提交铁律",
+        "破坏性变更前量化影响"
+      ],
+      "A": {
+        "hits": 0,
+        "time_ms": 0
+      },
+      "B": {
+        "hits": 0,
+        "time_ms": 3,
+        "items": []
+      },
+      "C": {
+        "hits": 0,
+        "scenes": [],
+        "time_ms": 0
+      },
+      "scene_expected": false,
+      "scene_ok": null
+    },
+    {
+      "query": "破坏性变更前要做什么",
+      "category": "团队铁律",
+      "expected": [
+        "破坏性变更前量化影响",
+        "Git提交铁律"
+      ],
+      "A": {
+        "hits": 0,
+        "time_ms": 0
+      },
+      "B": {
+        "hits": 0,
+        "time_ms": 3,
+        "items": []
+      },
+      "C": {
+        "hits": 0,
+        "scenes": [],
+        "time_ms": 0
+      },
+      "scene_expected": false,
+      "scene_ok": null
+    },
+    {
+      "query": "趋势优先仓位架构",
+      "category": "投研框架",
+      "expected": [
+        "趋势优先仓位架构"
+      ],
+      "A": {
+        "hits": 0,
+        "time_ms": 0
+      },
+      "B": {
+        "hits": 1,
+        "time_ms": 4,
+        "items": [
+          {
+            "tag": "趋势优先仓位架构",
+            "context": "向阳2026-05-30指出的根本问题：满仓拒单源于架构错。正确顺序：①判断大盘趋势质量→②确定总仓位%(熊0/震30/上升50-80/强100)→③在总仓位内",
+            "importance": 1.0,
+            "confidence": 1.0
+          }
+        ]
+      },
+      "C": {
+        "hits": 0,
+        "scenes": [],
+        "time_ms": 0
+      },
+      "scene_expected": false,
+      "scene_ok": null
+    },
+    {
+      "query": "苏格拉底对话原则",
+      "category": "向阳偏好",
+      "expected": [
+        "向阳苏格拉底原则",
+        "向阳决策模式"
+      ],
+      "A": {
+        "hits": 0,
+        "time_ms": 0
+      },
+      "B": {
+        "hits": 0,
+        "time_ms": 3,
+        "items": []
+      },
+      "C": {
+        "hits": 0,
+        "scenes": [],
+        "time_ms": 0
+      },
+      "scene_expected": false,
+      "scene_ok": null
+    },
+    {
+      "query": "央行降息对市场影响",
+      "category": "投研场景",
+      "expected": [],
+      "A": {
+        "hits": 0,
+        "time_ms": 0
+      },
+      "B": {
+        "hits": 0,
+        "time_ms": 1,
+        "items": []
+      },
+      "C": {
+        "hits": 0,
+        "scenes": [
+          {
+            "keyword": "央行降息",
+            "match": "fuzzy",
+            "emotion": "谨慎",
+            "forward": "银行净息差收窄 → 银行基本面承压; 地产销售改善预期升温; 债券收益率下行 → 保险资金配置转向; 汇率贬值压力 → 外资流出担忧",
+            "backward": "经济下行压力加大 → 政策放松信号"
+          }
+        ],
+        "time_ms": 0
+      },
+      "scene_expected": true,
+      "scene_ok": true
+    },
+    {
+      "query": "M1高位回落对投研的影响",
+      "category": "投研场景",
+      "expected": [],
+      "A": {
+        "hits": 0,
+        "time_ms": 0
+      },
+      "B": {
+        "hits": 0,
+        "time_ms": 3,
+        "items": []
+      },
+      "C": {
+        "hits": 0,
+        "scenes": [
+          {
+            "keyword": "M1回升",
+            "match": "fuzzy",
+            "emotion": "乐观",
+            "forward": "企业活化资金意愿增强 → 经济活性上升; 消费端改善预期; 库存周期启动信号; 制造业扩张加速",
+            "backward": "财政发力或内生需求回暖; 实体融资需求改善"
+          }
+        ],
+        "time_ms": 0
+      },
+      "scene_expected": true,
+      "scene_ok": true
+    },
+    {
+      "query": "execute_code有什么问题",
+      "category": "技术教训",
+      "expected": [
+        "execute_code注入bug"
+      ],
+      "A": {
+        "hits": 0,
+        "time_ms": 0
+      },
+      "B": {
+        "hits": 0,
+        "time_ms": 0,
+        "items": []
+      },
+      "C": {
+        "hits": 0,
+        "scenes": [],
+        "time_ms": 0
+      },
+      "scene_expected": false,
+      "scene_ok": null
+    }
+  ]
+}

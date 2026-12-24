@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-06-21T22:25:00+08:00",
+  "round": "第16轮",
+  "task": "代码合并+巡检+ISSUE推进",
+  "status": "ok",
+  "summary": "trae-dev分支107文件大变动巡检完成，删除不规范skills/data/目录，发现并修复skills/data/stop_loss_config.json不规范放置问题(ISSUE-050)，ISSUE-038/039/041已闭环，ISSUE-048实施已验证完成",
+  "details": {
+    "code_merge": "hermes/trae-dev/openclaw三分支已同步，无冲突",
+    "inspection": "trae-dev分支107文件大变动，执行全面巡检",
+    "issues_found": [
+      "skills/data/stop_loss_config.json - 不规范文件（在skills/根下，非xy-inv-xxx子技能内）"
+    ],
+    "issues_fixed": [
+      "ISSUE-050 - 删除skills/data/stop_loss_config.json，规范文件在xy-inv-market-data/data/openclaw/"
+    ],
+    "verified_closed": [
+      "ISSUE-038 - 根目录data/已清空，reports/已删除",
+      "ISSUE-039 - .db文件已迁移到data/openclaw/",
+      "ISSUE-041 - _push/queue/已建立",
+      "ISSUE-048 - 并行化+timeout降级腾讯已实施"
+    ],
+    "git_commit": "087e3d1"
+  },
+  "learning": "PROJ-007第十二章目录规范：数据文件禁止直接放在skills/下，必须在xy-inv-xxx子技能的data/目录下按角色分类"
+}

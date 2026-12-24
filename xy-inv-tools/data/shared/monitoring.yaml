@@ -1,0 +1,104 @@
+# 监控告警配置
+monitoring:
+  data_source:
+    health_check_interval: 300      # 5分钟检查一次
+    success_rate_threshold: 0.95    # 成功率低于95%告警
+    latency_threshold_ms: 5000     # 延迟超过5秒告警
+    consecutive_failures: 3         # 连续3次失败告警
+
+  data_quality:
+    score_threshold: 90            # 质量低于90分告警
+    check_interval: 3600           # 1小时检查一次
+
+  stop_loss:
+    check_interval: 1800          # 30分钟检查一次
+    notify_before_trigger: 0.05    # 亏损5%时提前通知
+
+  report:
+    generation_timeout: 300        # 报告生成超时5分钟
+    delivery_timeout: 60           # 推送超时1分钟
+    
+  agent_collaboration:
+    health_check_interval: 300     # 5分钟检查一次
+    response_timeout: 60          # Agent响应超时60秒
+    max_load_threshold: 8         # 最大负载8
+    low_success_threshold: 0.7    # 成功率低于70%告警
+    consecutive_failures: 2       # 连续2次失败告警
+
+alert:
+  channels:
+    - type: qclaw
+      enabled: true
+      priority: high
+    - type: feishu
+      enabled: true
+      priority: medium
+    - type: console
+      enabled: true
+      priority: low
+
+  rules:
+    - name: 数据源失败
+      condition: success_rate < 0.9
+      severity: high
+      message: "{source}成功率仅{rate}%，请检查"
+      notify_channels: [qclaw, feishu]
+
+    - name: 数据质量下降
+      condition: quality_score < 85
+      severity: medium
+      message: "{symbol}数据质量下降至{score}分"
+      notify_channels: [feishu]
+
+    - name: 止损预警
+      condition: loss > 0.05
+      severity: high
+      message: "{symbol}亏损达{loss_pct}%，接近止损线"
+      notify_channels: [qclaw, feishu]
+
+    - name: 数据延迟
+      condition: latency > 5000
+      severity: medium
+      message: "{source}响应延迟{latency}ms，性能下降"
+      notify_channels: [feishu]
+
+    - name: 报告生成失败
+      condition: timeout or error
+      severity: high
+      message: "{report_type}报告生成失败: {error}"
+      notify_channels: [qclaw, feishu]
+    
+    - name: Agent协作系统异常
+      condition: agent_health == 'unhealthy'
+      severity: high
+      message: "Agent协作系统状态异常: {error}"
+      notify_channels: [qclaw, feishu]
+    
+    - name: Agent响应超时
+      condition: response_time > 60
+      severity: high
+      message: "{agent_name}响应超时{response_time}秒"
+      notify_channels: [qclaw, feishu]
+    
+    - name: Agent高负载
+      condition: load > 8
+      severity: medium
+      message: "{agent_name}负载过高: {load}"
+      notify_channels: [feishu]
+    
+    - name: Agent成功率下降
+      condition: success_rate < 0.7
+      severity: medium
+      message: "{agent_name}成功率下降至{success_rate}%"
+      notify_channels: [feishu]
+    
+    - name: 任务分配失败
+      condition: task_allocation_failure
+      severity: medium
+      message: "任务分配失败: {task_id}"
+      notify_channels: [feishu]
+
+  throttle:
+    enabled: true
+    min_interval: 300              # 同一告警最小间隔5分钟
+    burst_limit: 5                 # 最大突发数量

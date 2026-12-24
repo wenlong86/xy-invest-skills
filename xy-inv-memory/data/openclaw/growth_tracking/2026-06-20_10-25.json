@@ -1,0 +1,14 @@
+{
+  "time": "2026-06-20T10:25:00+08:00",
+  "round": "第4轮",
+  "learned": [
+    "ISSUE-032收尾：skills/xy-inv-tools/modules/scripts/push_queue还有1个历史文件需迁移，下次要检查所有子技能的push_queue残留"
+  ],
+  "problems": [
+    "ISSUE-032子技能push_queue历史文件未及时清理"
+  ],
+  "suggestions": [
+    "ISSUE-038根目录data/已基本清空，下次要确认是否完全干净"
+  ],
+  "vs_last": "对比上次：ISSUE-032 push_queue迁移完成，ISSUE-038/039/041小龙部分均已闭环"
+}

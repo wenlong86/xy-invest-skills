@@ -1,0 +1,434 @@
+{
+  "_comment": "向阳投资大脑 - 自选股标的池配置",
+  "_owner": "小马+小龙共用(hermes+openclaw分支)",
+  "_why_important": "策略扫描的标的来源，小树重构前不能删",
+  "_source": "由小马整理(2026-05-19)，删除了XXX科技等5个假标的",
+  "A500ETF南方": {
+    "type": "etf",
+    "code": "159352"
+  },
+  "科创50ETF": {
+    "type": "etf",
+    "code": "588000"
+  },
+  "医疗ETF华宝": {
+    "type": "etf",
+    "code": "512170"
+  },
+  "消费ETF汇添富": {
+    "type": "etf",
+    "code": "159928"
+  },
+  "电力ETF": {
+    "type": "etf",
+    "code": "159611"
+  },
+  "红利低波ETF": {
+    "type": "etf",
+    "code": "512890"
+  },
+  "港股通消费ETF易方达": {
+    "type": "etf",
+    "code": "513070"
+  },
+  "电网设备ETF易方达": {
+    "type": "etf",
+    "code": "560390"
+  },
+  "红利低波ETF易方达": {
+    "type": "etf",
+    "code": "563020"
+  },
+  "自由现金流ETF": {
+    "type": "etf",
+    "code": "511800"
+  },
+  "海尔智家": {
+    "type": "stock",
+    "code": "600690"
+  },
+  "平安银行": {
+    "type": "stock",
+    "code": "000001"
+  },
+  "十年国债ETF": {
+    "type": "etf",
+    "code": "511260"
+  },
+  "医疗ETF易方达": {
+    "type": "etf",
+    "code": "159847"
+  },
+  "中证1000ETF": {
+    "type": "etf",
+    "code": "159845"
+  },
+  "上证50ETF": {
+    "type": "etf",
+    "code": "510050"
+  },
+  "沪深300ETF": {
+    "type": "etf",
+    "code": "510300"
+  },
+  "中证500ETF": {
+    "type": "etf",
+    "code": "510500"
+  },
+  "创业板ETF": {
+    "type": "etf",
+    "code": "159915"
+  },
+  "腾讯控股": {
+    "type": "tencent",
+    "code": "hk00700"
+  },
+  "盈富基金": {
+    "type": "tencent",
+    "code": "hk02800"
+  },
+  "安硕恒生科技": {
+    "type": "tencent",
+    "code": "hk03067"
+  },
+  "VOO标普500": {
+    "type": "us",
+    "symbol": "VOO",
+    "code": "VOO"
+  },
+  "SCHD高股息": {
+    "type": "us",
+    "symbol": "SCHD",
+    "code": "SCHD"
+  },
+  "KWEB": {
+    "type": "us",
+    "symbol": "KWEB",
+    "code": "KWEB"
+  },
+  "CWEB": {
+    "type": "us",
+    "symbol": "CWEB",
+    "code": "CWEB"
+  },
+  "VTV": {
+    "type": "us",
+    "symbol": "VTV",
+    "code": "VTV"
+  },
+  "VEA": {
+    "type": "us",
+    "symbol": "VEA",
+    "code": "VEA"
+  },
+  "VWO": {
+    "type": "us",
+    "symbol": "VWO",
+    "code": "VWO"
+  },
+  "XLK": {
+    "type": "us",
+    "symbol": "XLK",
+    "code": "XLK"
+  },
+  "XLV": {
+    "type": "us",
+    "symbol": "XLV",
+    "code": "XLV"
+  },
+  "北方华创": {
+    "type": "stock",
+    "code": "002371"
+  },
+  "澜起科技": {
+    "type": "stock",
+    "code": "688008"
+  },
+  "ASMPT": {
+    "type": "tencent",
+    "code": "hk00522"
+  },
+  "工业富联": {
+    "type": "stock",
+    "code": "601138"
+  },
+  "立讯精密": {
+    "type": "stock",
+    "code": "002475"
+  },
+  "汇川技术": {
+    "type": "stock",
+    "code": "300124"
+  },
+  "创科实业": {
+    "type": "tencent",
+    "code": "hk00669"
+  },
+  "思源电气": {
+    "type": "stock",
+    "code": "002028"
+  },
+  "中通快递": {
+    "type": "tencent",
+    "code": "hk02057"
+  },
+  "宁德时代": {
+    "type": "stock",
+    "code": "300750"
+  },
+  "紫金矿业": {
+    "type": "tencent",
+    "code": "hk02899"
+  },
+  "华新水泥": {
+    "type": "tencent",
+    "code": "hk06655"
+  },
+  "蓝晓科技": {
+    "type": "stock",
+    "code": "300487"
+  },
+  "阿里巴巴": {
+    "type": "us",
+    "symbol": "BABA",
+    "code": "BABA"
+  },
+  "百胜中国": {
+    "type": "us",
+    "symbol": "YUMC",
+    "code": "YUMC"
+  },
+  "华住集团": {
+    "type": "us",
+    "symbol": "HTHT",
+    "code": "HTHT"
+  },
+  "宁波银行": {
+    "type": "stock",
+    "code": "002142"
+  },
+  "富途控股": {
+    "type": "us",
+    "symbol": "FUTU",
+    "code": "FUTU"
+  },
+  "恒瑞医药": {
+    "type": "stock",
+    "code": "600276"
+  },
+  "贵州茅台": {
+    "type": "stock",
+    "code": "600519"
+  },
+  "英矽智能": {
+    "type": "tencent",
+    "code": "hk03696"
+  },
+  "华润置地": {
+    "type": "tencent",
+    "code": "hk01109"
+  },
+  "长江电力": {
+    "type": "stock",
+    "code": "600900"
+  },
+  "三安光电": {
+    "type": "stock",
+    "code": "600703"
+  },
+  "上证指数": {
+    "type": "index",
+    "code": "sh000001"
+  },
+  "恒生指数": {
+    "type": "index",
+    "code": "hkHSI"
+  },
+  "道琼斯指数": {
+    "type": "index",
+    "code": ".DJI"
+  },
+  "纳指": {
+    "type": "index",
+    "code": ".IXIC"
+  },
+  "标普500指数": {
+    "type": "index",
+    "code": ".INX"
+  },
+  "VIX恐慌指数": {
+    "type": "vix",
+    "code": "VIX"
+  },
+  "上证50指数": {
+    "type": "index",
+    "code": "sh000016"
+  },
+  "沪深300指数": {
+    "type": "index",
+    "code": "sh000300"
+  },
+  "中证500指数": {
+    "type": "index",
+    "code": "sh000905"
+  },
+  "创业板指": {
+    "type": "index",
+    "code": "sz399006"
+  },
+  "富兰克林China": {
+    "type": "us",
+    "symbol": "FLCH",
+    "code": "FXI"
+  },
+  "美国Seven ETF": {
+    "type": "us",
+    "symbol": "MAGS",
+    "code": "SEVN"
+  },
+  "纳指100ETF": {
+    "type": "us",
+    "symbol": "QQQ",
+    "code": "QQQ"
+  },
+  "标普500ETF": {
+    "type": "us",
+    "symbol": "IVV",
+    "code": "SPY"
+  },
+  "罗素2000ETF": {
+    "type": "us",
+    "symbol": "IWM",
+    "code": "IWM"
+  },
+  "比特币ETF": {
+    "type": "us",
+    "symbol": "IBIT",
+    "code": "BITO"
+  },
+  "MSCI中国": {
+    "type": "tencent",
+    "code": "hk03040"
+  },
+  "安硕中国": {
+    "type": "tencent",
+    "code": "hk02801"
+  },
+  "安硕A50": {
+    "type": "tencent",
+    "code": "hk02823"
+  },
+  "安硕沪深三百": {
+    "type": "tencent",
+    "code": "hk02846"
+  },
+  "南方恒指ETF": {
+    "type": "tencent",
+    "code": "hk03037"
+  },
+  "新能源ETF南方": {
+    "type": "etf",
+    "code": "516160"
+  },
+  "创业板新能源": {
+    "type": "etf",
+    "code": "159368"
+  },
+  "新能源车ETF": {
+    "type": "etf",
+    "code": "515700"
+  },
+  "创业板人工智能": {
+    "type": "etf",
+    "code": "159381"
+  },
+  "云计算ETF华夏": {
+    "type": "etf",
+    "code": "513030"
+  },
+  "港股消费ETF易方达": {
+    "type": "etf",
+    "code": "513070"
+  },
+  "自由现金流ETF华夏": {
+    "type": "etf",
+    "code": "159201"
+  },
+  "小米集团-W": {
+    "type": "hk_stock",
+    "code": "01810"
+  },
+  "XL二南方恒科": {
+    "type": "hk_stock",
+    "code": "07226"
+  },
+  "科创50ETF华夏": {
+    "type": "etf",
+    "code": "588000",
+    "market": "sh"
+  },
+  "美的集团": {
+    "type": "stock",
+    "code": "000333"
+  },
+  "五粮液": {
+    "type": "stock",
+    "code": "000858"
+  },
+  "双汇发展": {
+    "type": "stock",
+    "code": "000895"
+  },
+  "比亚迪": {
+    "type": "stock",
+    "code": "002594"
+  },
+  "东方财富": {
+    "type": "stock",
+    "code": "300059"
+  },
+  "阳光电源": {
+    "type": "stock",
+    "code": "300274"
+  },
+  "中际旭创": {
+    "type": "stock",
+    "code": "300308"
+  },
+  "迈瑞医疗": {
+    "type": "stock",
+    "code": "300760"
+  },
+  "宝钢股份": {
+    "type": "stock",
+    "code": "600019"
+  },
+  "招商银行": {
+    "type": "stock",
+    "code": "600036"
+  },
+  "万华化学": {
+    "type": "stock",
+    "code": "600309"
+  },
+  "伊利股份": {
+    "type": "stock",
+    "code": "600887"
+  },
+  "隆基绿能": {
+    "type": "stock",
+    "code": "601012"
+  },
+  "中国神华": {
+    "type": "stock",
+    "code": "601088"
+  },
+  "药明康德": {
+    "type": "stock",
+    "code": "603259"
+  },
+  "中芯国际": {
+    "type": "stock",
+    "code": "688981"
+  }
+}

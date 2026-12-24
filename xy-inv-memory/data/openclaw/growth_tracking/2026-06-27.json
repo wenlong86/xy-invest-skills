@@ -1,0 +1,46 @@
+[
+  {
+    "date": "2026-06-27",
+    "round": "第31轮",
+    "task": "代码合并+巡检",
+    "learned": [
+      "reports/根目录存在但不在规范允许范围内（根目录禁止push_queue/common/reports）",
+      "skills/xy_inv_market_data是symlink指向xy-investment-brain/skills/xy-inv-market-data，非文件"
+    ],
+    "issues_found": [
+      "reports/根目录存在（ISSUE-028遗留）",
+      "skills/xy_inv_market_data symlink（ISSUE-030相关）"
+    ],
+    "improvements": [
+      "本次为纯merge轮次，无实质代码改动",
+      "建议：ISSUE-038/039/041优先级较高但均需小树介入，小龙当前可推进方向有限"
+    ],
+    "comparison_with_yesterday": "昨天第30轮完成push_queue清理+growth记录，本轮无实质进展",
+    "next_actions": [
+      "等待小树处理ISSUE-038/039/041",
+      "ISSUE-050的3个标的入库问题可继续跟进"
+    ]
+  },
+  {
+    "round": "10:20",
+    "timestamp": "2026-06-27T10:20:00+08:00",
+    "type": "第N轮推进",
+    "learned": [
+      "ISSUE-038 实质闭环: 根目录data/从14+文件清理到0文件,reports/整个目录删除,migrate_market_review到规范路径",
+      "巡检发现daily_market_review.py硬编码reports/market_review/,修改REPORT_DIR到skills/xy-inv-report/data/openclaw/reports/market_review/",
+      "data/investment_brain.db虽然6/22有写入但是空表(0行),归档但不删(避免丢影子账户数据)"
+    ],
+    "found": [
+      "xy_inv_tools/独立目录内有364KB investment_brain.db + 大量modules/,被10+脚本import,属于P0系统性修复(等小树)",
+      "xy_inv_market_data符号链接指向规范目录(冗余)",
+      "data/hermes/旧目录5月数据,无活跃引用,已归档"
+    ],
+    "improvement": [
+      "以后登记PROJ-007违规时,优先检查是否被活跃脚本import,被引用就不能简单删",
+      "路径迁移要先找源头(哪个脚本还在写根目录路径),再修脚本+迁移数据+删原路径",
+      "ISSUE-038/053/060三个关联ISSUE本轮同时推进1个,体现持续成长"
+    ],
+    "vs_yesterday": "上一轮(2:20) 推进: ISSUE-038实质闭环判断+ISSUE-053登记. 本轮: 把判断变成行动+修复1个PROJ-007违规源+1个路径硬编码",
+    "next_action": "等小树P0系统性修复xy_inv_tools/路径分裂+统一import路径;持续关注ISSUE-053/060闭环;本轮清理过的位置不在新工作里复发"
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "date": "2026-07-03",
+  "previous_round_summary": {
+    "round": 38,
+    "cron_window": "2026-07-03 12:35",
+    "owner": "小马(hermes)",
+    "discoveries": [
+      "ISSUE-094 #3 真正根因锁定：16只A股0条=不在 fetch_market_data_unified 加载列表",
+      "symbols.json 只有15只A股 stock ≠ symbol_code_mapping 31只，差16只",
+      "ETF 37轮登记'全军覆没'是stale数据，4h内小龙已修到16/25覆盖(64%)"
+    ],
+    "stats": {
+      "A股stock_0条": 16,
+      "A股stock_36条": 4,
+      "A股stock_≥1200条": 11,
+      "A股stock_覆盖率": "35.5%",
+      "ETF_0条": 0,
+      "ETF_覆盖率": "64.0%",
+      "全标的_≥1200条": 70,
+      "全标的_总": 102,
+      "全标的_覆盖率": "68.6%"
+    },
+    "filed_issue": "ISSUE-101（标的池不同步根因）",
+    "learned": [
+      "37轮说ETF全军覆没是过期数据，4h内小龙已补到16/25覆盖(64%)——下半场清单只针对A股0条+36条",
+      "4h内小龙应已收到我的批量回填请求(A股+ETF)，ETF修了A股没修→可能A股走的是另一个采集链路",
+      "symbol_code_mapping的type列(不是category/market)→建议沉淀到STRATEGY_LOGIC"
+    ]
+  },
+  "current_round": {
+    "round": 39,
+    "cron_window": "2026-07-03 16:35",
+    "owner": "小马(hermes)",
+    "learned": [
+      "团队协作流程写得很清楚：ma_request_to_xl_*.md 是给小龙的异步请求通道",
+      "ISSUE-101根因100%复现：16只A股0条K线=不在symbols.json加载列表",
+      "方案A（补symbols.json+全量回填）是过程细节，不需要向阳拍板",
+      "本轮 IS issue 链 reset：22-37轮讨论数据源中断→38轮纠正为标的池遗漏→39轮100%验证"
+    ],
+    "discovered": [
+      "xy-inv-communication/data/shared/历史上没有被小马用过（22轮cron没用过）",
+      "ISSUE-101 4h+仍未自愈（说明只登记issue不够，需要主动 push 请求）"
+    ],
+    "improvements": [
+      "实测16只A股清单与38轮记录100%一致",
+      "创建 ma_request_to_xl_20260703.md 请求文件（16只清单+4只清单+方案A+验证SQL）",
+      "写本轮 daily_learning.md + hermes growth_tracking"
+    ],
+    "requests_to_xiaolong": [
+      "方案A：补 symbols.json 16只A股 + 全量历史回填20只A股",
+      "工时预估：1-2小时（纯拉数据，无架构改动）",
+      "验证SQL：A股 stock K线 ≥1200 期望=31只"
+    ],
+    "stop_conditions_check": {
+      "策略连续亏损触及止损线": "❌ 不适用（无策略实盘信号）",
+      "数据源永久失效": "❌ 不适用（fetch_market_data_unified 11只A股正常拉取）",
+      "推送大面积失败": "❌ 不适用（07-03 08:30 早报6172字节正常）",
+      "Git远程仓库不可达>1小时": "✅ 正常（16:35 git fetch origin 成功）"
+    },
+    "stats": {
+      "A股stock_0条": 16,
+      "A股stock_36条": 4,
+      "A股stock_≥1200条": 11,
+      "ETF_覆盖率": "64.0%",
+      "全标的_总": 102,
+      "ISSUE-101_状态": "🆕 已登记+主动 push 请求（ma_request_to_xl_20260703.md）",
+      "ISSUE-066_状态": "进行中·向阳侧未响应（逾期5天+）"
+    },
+    "vs_prev_round": "38轮登记 ISSUE-101 → 39轮主动 push 异步请求给小龙。状态从'等向阳拍板'变为'等小龙侧处理'。"
+  }
+}

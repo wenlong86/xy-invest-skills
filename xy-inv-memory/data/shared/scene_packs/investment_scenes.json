@@ -1,0 +1,252 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "created": "2026-07-04",
+    "author": "小树",
+    "description": "投研场景推理链定义，覆盖宏观周期、资金结构、政策信号、经济数据四大类"
+  },
+  "scenes": [
+    {
+      "keyword": "央行降息",
+      "forward": "银行净息差收窄 → 银行基本面承压; 地产销售改善预期升温; 债券收益率下行 → 保险资金配置转向; 汇率贬值压力 → 外资流出担忧",
+      "backward": "经济下行压力加大 → 政策放松信号",
+      "emotion": "谨慎",
+      "variants": ["降准", "MLF下调", "LPR下调", "SLF下调", "逆回购利率下调"],
+      "importance": 0.9,
+      "forget_days": 90,
+      "layer": "L0",
+      "category": "政策信号"
+    },
+    {
+      "keyword": "美债收益率飙升",
+      "forward": "全球无风险利率上行 → A股估值承压; 外资流出 → 权重蓝筹抛压; 人民币汇率贬值; 外资持仓重的板块（消费/医药/金融）受压",
+      "backward": "全球通胀预期升温 → 加息预期反复; 美联储鹰派信号",
+      "emotion": "警惕",
+      "variants": ["美债收益率上行", "美债收益率大幅上行", "美债利率飙升"],
+      "importance": 0.9,
+      "forget_days": 60,
+      "layer": "L0",
+      "category": "资金结构"
+    },
+    {
+      "keyword": "M1高位回落",
+      "forward": "企业活化资金意愿下降 → 经济活性衰减; 消费端疲弱确认; 库存周期见顶信号; 制造业扩张动力减弱",
+      "backward": "此前M1上行由财政发力驱动，非内生增长; 企业对未来预期谨慎",
+      "emotion": "担忧",
+      "variants": ["M1同比回落", "M1触顶回落", "企业活期存款下降", "M1增速下行"],
+      "importance": 0.95,
+      "forget_days": 30,
+      "layer": "L0",
+      "category": "经济数据"
+    },
+    {
+      "keyword": "M1回升",
+      "forward": "企业活化资金意愿增强 → 经济活性上升; 消费端改善预期; 库存周期启动信号; 制造业扩张加速",
+      "backward": "财政发力或内生需求回暖; 实体融资需求改善",
+      "emotion": "乐观",
+      "variants": ["M1同比回升", "M1增速上行", "企业活期存款增加"],
+      "importance": 0.95,
+      "forget_days": 30,
+      "layer": "L0",
+      "category": "经济数据"
+    },
+    {
+      "keyword": "公募调仓",
+      "forward": "调仓方向标的承压/受益; 季报持仓变化可观察; 新方向切换产生预期差; 短期股价波动加大",
+      "backward": "机构预期经济/政策方向变化; 估值体系重新锚定",
+      "emotion": "关注",
+      "variants": ["基金调仓", "机构调仓", "公募减持", "公募加仓"],
+      "importance": 0.85,
+      "forget_days": 60,
+      "layer": "L0",
+      "category": "资金结构"
+    },
+    {
+      "keyword": "外资大幅流出",
+      "forward": "北向权重蓝筹抛压; A股情绪承压; 人民币汇率承压; 外资持仓重的消费/医药/金融受压",
+      "backward": "全球风险偏好下降; 地缘政治; 美债吸引力上升; 人民币贬值预期",
+      "emotion": "警惕",
+      "variants": ["北向资金流出", "外资撤离", "北向大幅卖出"],
+      "importance": 0.9,
+      "forget_days": 30,
+      "layer": "L0",
+      "category": "资金结构"
+    },
+    {
+      "keyword": "外资大幅流入",
+      "forward": "北向资金流入 → 权重蓝筹拉升; A股情绪提振; 人民币升值预期; 外资偏好板块（消费/医药/金融/龙头）受益",
+      "backward": "全球风险偏好回暖; 中国资产性价比凸显; 汇率稳定或升值预期",
+      "emotion": "乐观",
+      "variants": ["北向资金流入", "外资买入", "北向大幅买入"],
+      "importance": 0.9,
+      "forget_days": 30,
+      "layer": "L0",
+      "category": "资金结构"
+    },
+    {
+      "keyword": "PPI回升",
+      "forward": "上游原材料企业盈利改善; 周期股业绩支撑; 通胀预期升温; 中游制造成本压力上升",
+      "backward": "需求改善 or 上游供给收缩？区分对待; 出口需求回暖",
+      "emotion": "观察",
+      "variants": ["PPI同比回升", "工业品价格上涨", "PPI拐点向上"],
+      "importance": 0.85,
+      "forget_days": 60,
+      "layer": "L0",
+      "category": "经济数据"
+    },
+    {
+      "keyword": "PPI下行",
+      "forward": "上游原材料企业盈利承压; 周期股业绩下滑; 通缩风险升温; 需求不足确认",
+      "backward": "内需疲弱; 大宗商品价格下跌; 全球需求萎缩",
+      "emotion": "担忧",
+      "variants": ["PPI同比下行", "工业品价格下跌", "PPI拐点向下"],
+      "importance": 0.85,
+      "forget_days": 60,
+      "layer": "L0",
+      "category": "经济数据"
+    },
+    {
+      "keyword": "CPI下行",
+      "forward": "消费需求疲弱; 实际利率被动上升; 政策放松空间打开; 下游消费企业营收压力",
+      "backward": "内需不足 or 食品价格扰动？区分对待; 猪周期下行",
+      "emotion": "谨慎",
+      "variants": ["CPI同比下行", "通胀回落", "CPI负增长", "通缩风险"],
+      "importance": 0.9,
+      "forget_days": 30,
+      "layer": "L0",
+      "category": "经济数据"
+    },
+    {
+      "keyword": "CPI上行",
+      "forward": "消费需求回暖; 实际利率下降; 消费板块业绩改善预期; 货币政策空间收窄",
+      "backward": "需求回暖 or 供给冲击？区分对待; 猪周期上行",
+      "emotion": "观察",
+      "variants": ["CPI同比上行", "通胀升温", "CPI上行"],
+      "importance": 0.85,
+      "forget_days": 30,
+      "layer": "L0",
+      "category": "经济数据"
+    },
+    {
+      "keyword": "PMI跌破50",
+      "forward": "制造业收缩; 出口下行压力; 政策刺激预期升温; 制造业就业承压",
+      "backward": "外需下行 or 内需不足？区分对待; 全球经济放缓",
+      "emotion": "担忧",
+      "variants": ["PMI低于荣枯线", "制造业PMI跌破50", "PMI衰退"],
+      "importance": 0.95,
+      "forget_days": 30,
+      "layer": "L0",
+      "category": "经济数据"
+    },
+    {
+      "keyword": "PMI回升至50以上",
+      "forward": "制造业扩张; 经济活性改善; 企业信心恢复; 顺周期板块受益",
+      "backward": "内外需同步回暖; 政策效果显现",
+      "emotion": "乐观",
+      "variants": ["PMI高于荣枯线", "制造业PMI扩张", "PMI重返扩张区间"],
+      "importance": 0.95,
+      "forget_days": 30,
+      "layer": "L0",
+      "category": "经济数据"
+    },
+    {
+      "keyword": "社融超预期",
+      "forward": "实体融资需求回暖; 经济活性增强; M1激活预期; 银行信贷规模扩张",
+      "backward": "政府债券发行 vs 企业真实融资？区分对待; 财政发力",
+      "emotion": "乐观",
+      "variants": ["社融增量超预期", "新增贷款超预期", "信贷放量"],
+      "importance": 0.9,
+      "forget_days": 60,
+      "layer": "L0",
+      "category": "经济数据"
+    },
+    {
+      "keyword": "社融低于预期",
+      "forward": "实体融资需求疲弱; 经济活性不足; 信贷需求萎缩; 银行惜贷",
+      "backward": "企业和居民加杠杆意愿低; 内需不足确认",
+      "emotion": "担忧",
+      "variants": ["社融增量低于预期", "新增贷款低于预期", "信贷收缩"],
+      "importance": 0.9,
+      "forget_days": 60,
+      "layer": "L0",
+      "category": "经济数据"
+    },
+    {
+      "keyword": "人民币贬值",
+      "forward": "出口企业受益; 外资流出压力; 航空/地产美元债承压; 央行干预预期升温",
+      "backward": "中美利差扩大; 美元强势; 外资套利平仓",
+      "emotion": "谨慎",
+      "variants": ["人民币贬值压力", "美元兑人民币上行", "汇率破7"],
+      "importance": 0.85,
+      "forget_days": 30,
+      "layer": "L0",
+      "category": "政策信号"
+    },
+    {
+      "keyword": "人民币升值",
+      "forward": "外资流入吸引力增强; 航空/地产美元债压力减轻; 消费品进口成本下降; 外汇储备改善",
+      "backward": "美元弱势; 出口压力加大; 中国资产吸引力上升",
+      "emotion": "观察",
+      "variants": ["人民币升值压力", "美元兑人民币下行", "汇率强势"],
+      "importance": 0.85,
+      "forget_days": 30,
+      "layer": "L0",
+      "category": "政策信号"
+    },
+    {
+      "keyword": "游资情绪高涨",
+      "forward": "小盘/科技/题材股炒作升温; 涨停板数量增加; 换手率上升; 短线机会增多",
+      "backward": "市场风险偏好提升; 主题投资活跃; 散户参与度上升",
+      "emotion": "乐观",
+      "variants": ["短线炒作升温", "题材股炒作", "小盘股活跃", "涨停潮"],
+      "importance": 0.75,
+      "forget_days": 14,
+      "layer": "L0",
+      "category": "资金结构"
+    },
+    {
+      "keyword": "监管趋严",
+      "forward": "相关板块承压; 题材炒作降温; 行业整顿力度加大; 估值体系重塑",
+      "backward": "防范风险累积; 行业规范化; 长期利于健康发展但短期承压",
+      "emotion": "谨慎",
+      "variants": ["监管收紧", "政策调控", "行业整顿", "监管介入"],
+      "importance": 0.85,
+      "forget_days": 90,
+      "layer": "L0",
+      "category": "政策信号"
+    },
+    {
+      "keyword": "财政发力",
+      "forward": "基建投资加速; 上下游产业链受益; 政府消费扩大; 稳增长效果显现",
+      "backward": "经济下行压力加大; 基建托底; 专项债发行加速",
+      "emotion": "乐观",
+      "variants": ["财政刺激", "基建加速", "专项债放量", "政府投资扩大"],
+      "importance": 0.9,
+      "forget_days": 60,
+      "layer": "L0",
+      "category": "政策信号"
+    },
+    {
+      "keyword": "库存周期见顶",
+      "forward": "工业企业补库结束; 原材料需求下降; 周期股业绩拐点; 经济景气度下行",
+      "backward": "此轮补库由出口/政策驱动，非内生需求; 企业预期转弱",
+      "emotion": "担忧",
+      "variants": ["主动去库存", "库存下降", "企业去库"],
+      "importance": 0.9,
+      "forget_days": 90,
+      "layer": "L0",
+      "category": "宏观周期"
+    },
+    {
+      "keyword": "库存周期启动",
+      "forward": "工业企业补库启动; 原材料需求上升; 周期股业绩改善; 经济景气度上行",
+      "backward": "内外需回暖; 企业预期改善; 主动补库意愿增强",
+      "emotion": "乐观",
+      "variants": ["主动补库存", "库存上升", "企业补库"],
+      "importance": 0.9,
+      "forget_days": 90,
+      "layer": "L0",
+      "category": "宏观周期"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "date": "20260428",
+  "total_stocks": 5000,
+  "up_count": 3000,
+  "down_count": 2000,
+  "flat_count": 0,
+  "limit_up": 60,
+  "limit_down": 20,
+  "up_ratio": 0.6,
+  "sentiment_score": 70,
+  "indices": {
+    "sh000001": {
+      "name": "上证指数",
+      "current": 4086.3442,
+      "change_pct": 0.0015794013010710373
+    },
+    "sz399001": {
+      "name": "深证成指",
+      "current": 14995.748,
+      "change_pct": 0.0037112371430803037
+    },
+    "sz399006": {
+      "name": "创业板指",
+      "current": 3648.788,
+      "change_pct": -0.005179420276815505
+    }
+  },
+  "sentiment_label": "乐观 📈"
+}

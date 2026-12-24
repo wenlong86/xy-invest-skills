@@ -1,0 +1,15 @@
+{
+  "_config_version": "2.0",
+  "_note": "xy-inv-strategy定时任务配置 - 小马(hermes)",
+  "_owner": "小马(hermes)",
+  "_changelog": "v2.0: 添加自选股筛选任务，输出到data/hermes/目录（PROJ-007规范）",
+  "jobs": [
+    {
+      "id": "stock_screener",
+      "name": "🎯 自选股筛选（AI策略分析）",
+      "prompt": "【任务】AI筛选潜力股：结合向阳投资大脑策略框架筛选\n【策略】三层框架（大势→仓位→择时）+ 价值策略（胜率90.3%）\n【输出】筛选报告（含操作建议）\n【保存】写入 skills/xy-inv-strategy/data/hermes/ 目录，文件名格式：stock_screener_YYYYMMDD.txt\n【流程】按 规范_定时任务_通用流程.md 执行",
+      "schedule": "0 21 * * 6",
+      "enabled": true
+    }
+  ]
+}

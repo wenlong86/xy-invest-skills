@@ -1,0 +1,14 @@
+{
+  "_config_version": "1.0",
+  "_note": "合规模块定时任务配置",
+  "_owner": "小龙(openclaw)",
+  "jobs": [
+    {
+      "id": "stop_loss_monitor",
+      "name": "⚠️ 止损监控",
+      "script": "skills/xy-inv-compliance/modules/risk/stop_loss_monitor_v2.py",
+      "schedule": "0,30 9-15,21-23,0-4 * * 1-5",
+      "enabled": true
+    }
+  ]
+}

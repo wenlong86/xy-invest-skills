@@ -1,0 +1,3 @@
+# xy-inv-stock-analysis - 标的分析子技能依赖
+# 继承父技能的 pandas, numpy
+scipy>=1.10.0

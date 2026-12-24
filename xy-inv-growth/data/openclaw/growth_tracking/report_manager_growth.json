@@ -1,0 +1,204 @@
+{
+  "task_name": "report_manager",
+  "created_at": "2026-06-09T18:00:01.770973",
+  "executions": [
+    {
+      "timestamp": "2026-06-09T18:00:02.911427",
+      "status": "success",
+      "summary": "evening报告生成并加入推送队列",
+      "discoveries": [],
+      "improvements": [
+        "报告长度: 4769字符"
+      ],
+      "metrics": {
+        "content_length": 4769,
+        "report_type": "evening"
+      },
+      "next_actions": [
+        "监控推送队列处理",
+        "检查报告质量"
+      ],
+      "root_cause": null,
+      "fixed_how": null,
+      "will_recur": null,
+      "recur_indicator": null
+    },
+    {
+      "timestamp": "2026-06-10T08:00:03.490229",
+      "status": "success",
+      "summary": "daily报告生成并加入推送队列",
+      "discoveries": [],
+      "improvements": [
+        "报告长度: 4748字符"
+      ],
+      "metrics": {
+        "content_length": 4748,
+        "report_type": "daily"
+      },
+      "next_actions": [
+        "监控推送队列处理",
+        "检查报告质量"
+      ],
+      "root_cause": null,
+      "fixed_how": null,
+      "will_recur": null,
+      "recur_indicator": null,
+      "comparison": {
+        "status_changed": false,
+        "discoveries_count_change": 0,
+        "improvements_count_change": 0,
+        "metrics_change": {
+          "content_length": {
+            "old": 4769,
+            "new": 4748,
+            "change": -21,
+            "change_pct": -0.44
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-10T18:00:03.298202",
+      "status": "success",
+      "summary": "evening报告生成并加入推送队列",
+      "discoveries": [],
+      "improvements": [
+        "报告长度: 4870字符"
+      ],
+      "metrics": {
+        "content_length": 4870,
+        "report_type": "evening"
+      },
+      "next_actions": [
+        "监控推送队列处理",
+        "检查报告质量"
+      ],
+      "root_cause": null,
+      "fixed_how": null,
+      "will_recur": null,
+      "recur_indicator": null,
+      "comparison": {
+        "status_changed": false,
+        "discoveries_count_change": 0,
+        "improvements_count_change": 0,
+        "metrics_change": {
+          "content_length": {
+            "old": 4748,
+            "new": 4870,
+            "change": 122,
+            "change_pct": 2.57
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-11T08:00:03.073576",
+      "status": "success",
+      "summary": "daily报告生成并加入推送队列",
+      "discoveries": [],
+      "improvements": [
+        "报告长度: 4818字符"
+      ],
+      "metrics": {
+        "content_length": 4818,
+        "report_type": "daily"
+      },
+      "next_actions": [
+        "监控推送队列处理",
+        "检查报告质量"
+      ],
+      "root_cause": null,
+      "fixed_how": null,
+      "will_recur": null,
+      "recur_indicator": null,
+      "comparison": {
+        "status_changed": false,
+        "discoveries_count_change": 0,
+        "improvements_count_change": 0,
+        "metrics_change": {
+          "content_length": {
+            "old": 4870,
+            "new": 4818,
+            "change": -52,
+            "change_pct": -1.07
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-11T12:00:03.481859",
+      "status": "success",
+      "summary": "noon报告生成并加入推送队列",
+      "discoveries": [],
+      "improvements": [
+        "报告长度: 4846字符"
+      ],
+      "metrics": {
+        "content_length": 4846,
+        "report_type": "noon"
+      },
+      "next_actions": [
+        "监控推送队列处理",
+        "检查报告质量"
+      ],
+      "root_cause": null,
+      "fixed_how": null,
+      "will_recur": null,
+      "recur_indicator": null,
+      "comparison": {
+        "status_changed": false,
+        "discoveries_count_change": 0,
+        "improvements_count_change": 0,
+        "metrics_change": {
+          "content_length": {
+            "old": 4818,
+            "new": 4846,
+            "change": 28,
+            "change_pct": 0.58
+          }
+        }
+      }
+    }
+  ],
+  "last_result": {
+    "timestamp": "2026-06-11T12:00:03.481859",
+    "status": "success",
+    "summary": "noon报告生成并加入推送队列",
+    "discoveries": [],
+    "improvements": [
+      "报告长度: 4846字符"
+    ],
+    "metrics": {
+      "content_length": 4846,
+      "report_type": "noon"
+    },
+    "next_actions": [
+      "监控推送队列处理",
+      "检查报告质量"
+    ],
+    "root_cause": null,
+    "fixed_how": null,
+    "will_recur": null,
+    "recur_indicator": null,
+    "comparison": {
+      "status_changed": false,
+      "discoveries_count_change": 0,
+      "improvements_count_change": 0,
+      "metrics_change": {
+        "content_length": {
+          "old": 4818,
+          "new": 4846,
+          "change": 28,
+          "change_pct": 0.58
+        }
+      }
+    }
+  },
+  "growth_metrics": {
+    "total_executions": 5,
+    "success_rate": 1.0,
+    "discoveries": 0,
+    "improvements": 5,
+    "failures": 0
+  }
+}

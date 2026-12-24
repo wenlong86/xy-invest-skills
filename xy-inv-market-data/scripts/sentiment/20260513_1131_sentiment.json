@@ -1,0 +1,157 @@
+{
+  "up": 4866,
+  "down": 3290,
+  "flat": 248,
+  "total": 8404,
+  "timestamp": "2026-05-13T11:31:21.613026",
+  "top_risers": [
+    {
+      "symbol": "bj920469",
+      "name": "富恒新材",
+      "percent": 29.889,
+      "price": 8.17,
+      "volume": 15491072
+    },
+    {
+      "symbol": "sz300210",
+      "name": "森远股份",
+      "percent": 20.02,
+      "price": 12.05,
+      "volume": 88874537
+    },
+    {
+      "symbol": "sz300210",
+      "name": "森远股份",
+      "percent": 20.02,
+      "price": 12.05,
+      "volume": 88874537
+    },
+    {
+      "symbol": "sz300959",
+      "name": "线上线下",
+      "percent": 20.002,
+      "price": 133.79,
+      "volume": 10987284
+    },
+    {
+      "symbol": "sz300959",
+      "name": "线上线下",
+      "percent": 20.002,
+      "price": 133.79,
+      "volume": 10987284
+    },
+    {
+      "symbol": "sz300965",
+      "name": "恒宇信通",
+      "percent": 20.0,
+      "price": 79.2,
+      "volume": 521544
+    },
+    {
+      "symbol": "sz300965",
+      "name": "恒宇信通",
+      "percent": 20.0,
+      "price": 79.2,
+      "volume": 521544
+    },
+    {
+      "symbol": "sh688187",
+      "name": "时代电气",
+      "percent": 19.996,
+      "price": 59.29,
+      "volume": 20805936
+    },
+    {
+      "symbol": "bj920699",
+      "name": "海达尔",
+      "percent": 18.325,
+      "price": 69.22,
+      "volume": 2175693
+    },
+    {
+      "symbol": "sz301590",
+      "name": "优优绿能",
+      "percent": 16.672,
+      "price": 223.73,
+      "volume": 1832025
+    }
+  ],
+  "top_fallers": [
+    {
+      "symbol": "sh688496",
+      "name": "*ST清越",
+      "percent": -20.115,
+      "price": 2.78,
+      "volume": 560640
+    },
+    {
+      "symbol": "sz301053",
+      "name": "远信工业",
+      "percent": -19.997,
+      "price": 49.29,
+      "volume": 9336120
+    },
+    {
+      "symbol": "sz301053",
+      "name": "远信工业",
+      "percent": -19.997,
+      "price": 49.29,
+      "volume": 9336120
+    },
+    {
+      "symbol": "sz301139",
+      "name": "*ST元道",
+      "percent": -19.986,
+      "price": 11.81,
+      "volume": 232300
+    },
+    {
+      "symbol": "sz301139",
+      "name": "*ST元道",
+      "percent": -19.986,
+      "price": 11.81,
+      "volume": 232300
+    },
+    {
+      "symbol": "sz301310",
+      "name": "鑫宏业",
+      "percent": -12.917,
+      "price": 44.43,
+      "volume": 14968898
+    },
+    {
+      "symbol": "sz301310",
+      "name": "鑫宏业",
+      "percent": -12.917,
+      "price": 44.43,
+      "volume": 14968898
+    },
+    {
+      "symbol": "sz301197",
+      "name": "工大科雅",
+      "percent": -10.999,
+      "price": 36.17,
+      "volume": 11104652
+    },
+    {
+      "symbol": "sz301197",
+      "name": "工大科雅",
+      "percent": -10.999,
+      "price": 36.17,
+      "volume": 11104652
+    },
+    {
+      "symbol": "sz000007",
+      "name": "全新好",
+      "percent": -9.495,
+      "price": 13.44,
+      "volume": 25389206
+    }
+  ],
+  "score": 57.9,
+  "level": "偏多",
+  "emoji": "🟢",
+  "up_down_ratio": 1.48,
+  "description": "🟢 偏多 (4866/3290/248)",
+  "update_time": "2026-05-13T11:31:21.622539"
+}

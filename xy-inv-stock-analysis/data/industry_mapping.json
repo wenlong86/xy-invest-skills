@@ -1,0 +1,172 @@
+{
+  "_note": "moat_scorer_live.py 行业映射表 - per-stock行业分类",
+  "_author": "小马",
+  "_created": "2026-07-01",
+  "_purpose": "解决 ISSUE-090：在 symbol_code_mapping 加 industry 字段的替代方案——用 JSON 文件做 code→sector 映射，不动 schema",
+  "_sectors_supported": [
+    "消费",
+    "医药",
+    "制造",
+    "金融",
+    "公用事业",
+    "科技",
+    "周期"
+  ],
+  "_coverage": "30只 A 股已采集/已映射（15+15），覆盖7大行业",
+  "000001": {
+    "name": "平安银行",
+    "sector": "金融",
+    "sw_industry": "银行"
+  },
+  "002028": {
+    "name": "思源电气",
+    "sector": "制造",
+    "sw_industry": "电气设备"
+  },
+  "002142": {
+    "name": "宁波银行",
+    "sector": "金融",
+    "sw_industry": "银行"
+  },
+  "002371": {
+    "name": "北方华创",
+    "sector": "制造",
+    "sw_industry": "电子"
+  },
+  "002475": {
+    "name": "立讯精密",
+    "sector": "制造",
+    "sw_industry": "电子"
+  },
+  "300124": {
+    "name": "汇川技术",
+    "sector": "制造",
+    "sw_industry": "电气设备"
+  },
+  "300487": {
+    "name": "蓝晓科技",
+    "sector": "制造",
+    "sw_industry": "化工"
+  },
+  "300750": {
+    "name": "宁德时代",
+    "sector": "制造",
+    "sw_industry": "电气设备"
+  },
+  "600276": {
+    "name": "恒瑞医药",
+    "sector": "医药",
+    "sw_industry": "医药生物"
+  },
+  "600519": {
+    "name": "贵州茅台",
+    "sector": "消费",
+    "sw_industry": "食品饮料"
+  },
+  "600690": {
+    "name": "海尔智家",
+    "sector": "消费",
+    "sw_industry": "家用电器"
+  },
+  "600703": {
+    "name": "三安光电",
+    "sector": "制造",
+    "sw_industry": "电子"
+  },
+  "600900": {
+    "name": "长江电力",
+    "sector": "公用事业",
+    "sw_industry": "公用事业"
+  },
+  "601138": {
+    "name": "工业富联",
+    "sector": "科技",
+    "sw_industry": "通信"
+  },
+  "688008": {
+    "name": "澜起科技",
+    "sector": "科技",
+    "sw_industry": "电子"
+  },
+  "_updated": "2026-07-01 (25轮扩到30只)",
+  "600036": {
+    "name": "招商银行",
+    "sector": "金融",
+    "sw_industry": "银行"
+  },
+  "000858": {
+    "name": "五粮液",
+    "sector": "消费",
+    "sw_industry": "食品饮料"
+  },
+  "603259": {
+    "name": "药明康德",
+    "sector": "医药",
+    "sw_industry": "医药生物"
+  },
+  "300760": {
+    "name": "迈瑞医疗",
+    "sector": "医药",
+    "sw_industry": "医疗器械"
+  },
+  "000895": {
+    "name": "双汇发展",
+    "sector": "消费",
+    "sw_industry": "食品饮料"
+  },
+  "600887": {
+    "name": "伊利股份",
+    "sector": "消费",
+    "sw_industry": "食品饮料"
+  },
+  "000333": {
+    "name": "美的集团",
+    "sector": "消费",
+    "sw_industry": "家用电器"
+  },
+  "688981": {
+    "name": "中芯国际",
+    "sector": "科技",
+    "sw_industry": "半导体"
+  },
+  "601012": {
+    "name": "隆基绿能",
+    "sector": "制造",
+    "sw_industry": "光伏设备"
+  },
+  "300274": {
+    "name": "阳光电源",
+    "sector": "制造",
+    "sw_industry": "光伏设备"
+  },
+  "002594": {
+    "name": "比亚迪",
+    "sector": "制造",
+    "sw_industry": "汽车整车"
+  },
+  "600019": {
+    "name": "宝钢股份",
+    "sector": "周期",
+    "sw_industry": "钢铁"
+  },
+  "601088": {
+    "name": "中国神华",
+    "sector": "周期",
+    "sw_industry": "煤炭"
+  },
+  "600309": {
+    "name": "万华化学",
+    "sector": "周期",
+    "sw_industry": "化学制品"
+  },
+  "300308": {
+    "name": "中际旭创",
+    "sector": "科技",
+    "sw_industry": "通信设备"
+  },
+  "300059": {
+    "name": "东方财富",
+    "sector": "金融",
+    "sw_industry": "证券"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "check_id": "check_20260628_001",
+  "check_time": "2026-06-28T02:04:00+08:00",
+  "checker": "🦞 小龙",
+  "check_type": "周末深度扫描（13条规范全量）",
+  "trigger": "周日 02:04 监督司法线定时触发（每周日 02:00 凌晨）",
+  "check_scope": "根目录+skills/子技能+本周commit+定时任务配置",
+  "specs_checked": [
+    {"spec_id": 1, "spec_name": "目录规范", "scope": "skills/ 子技能命名 + Python import 路径"},
+    {"spec_id": 2, "spec_name": "Git 提交规范", "scope": "本周 176 个 commit"},
+    {"spec_id": 3, "spec_name": "镜像一致性原则", "scope": ".gitignore + path_config.py 唯一职责源"},
+    {"spec_id": 4, "spec_name": "符号命名规范", "scope": "scripts/ 文件名命名"},
+    {"spec_id": 5, "spec_name": "工程结构规范", "scope": "skills/ 顶层 + modules/ 子目录嵌套"},
+    {"spec_id": 6, "spec_name": "日志路径规范", "scope": "logs/[角色]/ 子目录"},
+    {"spec_id": 7, "spec_name": "推送队列规范", "scope": "queue/push 路径"},
+    {"spec_id": 8, "spec_name": "唯一职责源原则", "scope": "daily_learning/process_queue/task_queue 重复"},
+    {"spec_id": 9, "spec_name": "设计文档必读+同步", "scope": "本周新功能 commit + 设计文档改动"},
+    {"spec_id": 14, "spec_name": "闭环沉淀机制", "scope": "TODO/draft + growth_tracking"},
+    {"spec_id": 15, "spec_name": "问题解决原则", "scope": "现有 ISSUE 闭环状态"},
+    {"spec_id": 16, "spec_name": "定时任务配置同步", "scope": "cron_config_*.json 多份散落"},
+    {"spec_id": 17, "spec_name": "持续成长性原则", "scope": "成长追踪器 06-27 vs 06-28 对比"}
+  ],
+  "violations_found": 5,
+  "violations_detail": [
+    {
+      "violation_id": "V1",
+      "spec_id": 1,
+      "spec_name": "目录规范",
+      "rule": "禁止 xy_inv_xxx 路径硬编码（应全为 xy-inv-xxx 连字符式）",
+      "evidence": "182 个 Python 文件仍引用 skills.xy_inv_xxx 软链路径",
+      "severity": "high",
+      "tracked_issue": "ISSUE-053 / ISSUE-060（已登记）",
+      "owner": "小树",
+      "deadline": "2026-06-28 18:00"
+    },
+    {
+      "violation_id": "V2",
+      "spec_id": 5,
+      "spec_name": "工程结构规范",
+      "rule": "禁止同名子目录嵌套（避免 import 歧义）",
+      "evidence": "skills/xy-inv-memory/modules/agent/ 下 5 处同名嵌套：clients/clients/、common/common/、intelligence/intelligence/、llm/llm/、manager/manager/",
+      "severity": "medium",
+      "tracked_issue": "ISSUE-065（🆕 本轮登记）",
+      "owner": "小树",
+      "deadline": "2026-07-04 22:00"
+    },
+    {
+      "violation_id": "V3",
+      "spec_id": 2,
+      "spec_name": "Git 提交规范",
+      "rule": "commit 必须有 [xl]/[xm]/[xs] 角色前缀",
+      "evidence": "小树本周 11 个 commit（xiangyang 身份直签）全部无 [xs] 前缀",
+      "severity": "medium",
+      "tracked_issue": "ISSUE-064（🆕 本轮登记）+ ISSUE-007（历史提醒，3周未闭环）",
+      "owner": "小树",
+      "deadline": "2026-07-05 22:00"
+    },
+    {
+      "violation_id": "V4",
+      "spec_id": 8,
+      "spec_name": "唯一职责源原则",
+      "rule": "禁止同一职责文件散落多处",
+      "evidence": "daily_learning.md 在 6+ 处副本：openclaw/daily_learning.md、openclaw/daily_learning_openclaw_legacy.md、shared/references/*、hermes/references/*、hermes/daily_learning_hermes.md、tools/deprecated_*/archive/*",
+      "severity": "medium",
+      "tracked_issue": "ISSUE-066（🆕 本轮登记）",
+      "owner": "小树",
+      "deadline": "2026-07-04 22:00"
+    },
+    {
+      "violation_id": "V5",
+      "spec_id": 16,
+      "spec_name": "定时任务配置同步",
+      "rule": "配置/文档/引擎必须同步，且单一真相源",
+      "evidence": "11 个 skills/ 下散落 33 份 cron_config_{hermes,shared,openclaw}.json，无 cron list 实证对比",
+      "severity": "high",
+      "tracked_issue": "ISSUE-067（🆕 本轮登记）",
+      "owner": "小树",
+      "deadline": "2026-07-11 22:00"
+    }
+  ],
+  "compliant_items": [
+    {"spec_id": 3, "note": "path_config.py 仅 1 份在 skills/xy-inv-tools/modules/core/（back-20260627 备份目录不算活跃）"},
+    {"spec_id": 4, "note": "scripts/ 下文件名无大写开头违规；含下划线的为历史 growth_tracking 数据文件，可接受"},
+    {"spec_id": 6, "note": "logs/ 子目录均有角色层（openclaw/hermes/shared）"},
+    {"spec_id": 7, "note": "推送队列集中在 skills/xy-inv-report/data/openclaw/{daily,weekly,_push,pushed}，路径合规"},
+    {"spec_id": 9, "note": "本周新功能 commit（PROJ-012 设计_发展主线 + 多Agent通信协议 + 规范_定时任务_配置同步）均有设计文档同步"},
+    {"spec_id": 14, "note": "无 TODO/FIXME/draft 残留；growth_tracking 持续记录到 06-28"},
+    {"spec_id": 15, "note": "现有 ISSUE 中已闭环 27+ 个；未闭环仅 3 个（ISSUE-029 情绪数据 + ISSUE-053/060 软链 + ISSUE-067 本轮新增）"},
+    {"spec_id": 17, "note": "成长追踪器 06-28.json 已记录第36轮凌晨综合分析，对比上次无退步"}
+  ],
+  "tracked_issue_summary": {
+    "new_issues_this_round": ["ISSUE-064", "ISSUE-065", "ISSUE-066", "ISSUE-067"],
+    "existing_in_progress": ["ISSUE-029", "ISSUE-030", "ISSUE-053", "ISSUE-060"],
+    "owner_distribution": {
+      "小树": ["ISSUE-064", "ISSUE-065", "ISSUE-066", "ISSUE-067", "ISSUE-053", "ISSUE-060"],
+      "小马": [],
+      "小龙": []
+    }
+  },
+  "fixed_count": 0,
+  "next_action": "4 个新 ISSUE 已分配给责任人（小树），本周监督闭环，等下周凌晨扫描看进度",
+  "outcome": "本周末深度扫描发现 5 类违规（V1-V5），V1 已跟踪，V2-V5 新登记 4 个 ISSUE（064-067）全部分配给小树。下次监督：2026-06-29 02:00（周一凌晨常规扫描）。",
+  "growth_note": "本轮执行严格遵守司法独立：仅发现+登记+分配，未做修复、未推进、未 Close、未做月度统计。月度复盘留给治理层（向阳 09:00 触发）。",
+  "boundary_check": {
+    "did_i_fix_anything": false,
+    "did_i_close_any_issue": false,
+    "did_i_do_monthly_stats": false,
+    "did_i_assign_properly": true,
+    "did_i_follow_judicial_independence": true
+  }
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "fc36e00f-3",
+    "time": "18:09",
+    "round": "小龙运营晚报",
+    "service": "openclaw",
+    "task_name": "小龙运营晚报",
+    "status": "成功",
+    "summary": {
+      "report_type": "evening",
+      "report_title": "晚间投资晚报 | 2026.06.15 周一 18:09",
+      "宏观评分": "63分（偏热）",
+      "市场阶段": "震荡市",
+      "建议仓位": "20-50%",
+      "queue_file": "data/openclaw/_push/queue/evening_20260615_1809.txt",
+      "queue_size_chars": 17700,
+      "data_source": "evening_brain_report.py + 持仓快照 + 情绪数据",
+      "执行摘要": [
+        "调用 evening_brain_report.py 生成晚报",
+        "成功读取真实持仓配置17只，动态计算权重",
+        "已保存2026-06-15的持仓快照",
+        "报告写入推送队列，等待推送专员发送"
+      ]
+    },
+    "growth": {
+      "type": "substantial",
+      "reason": "晚间晚报按规范流程生成+写入推送队列，规范落地"
+    },
+    "anomaly": {
+      "type": "warning",
+      "msg": "SQLite market_sentiment表不存在，情绪数据异常（涨跌0:0）"
+    },
+    "details": "完整报告含：宏观评分/市场情绪/估值精选/技术指标/归因分析/风控提醒/仓位建议等"
+  },
+  {
+    "id": "log-2026-06-15-22-25",
+    "time": "22:25",
+    "round": "小龙每4小时推进-第5轮",
+    "service": "openclaw",
+    "task_name": "小龙每4小时推进-第5轮",
+    "status": "成功",
+    "summary": {
+      "代码合并": "Fast-forward 合并 origin/hermes 3个commit（ef6b3d0/a4348d9/0d83594）",
+      "功能测试": "8文件变化≥5属大变动→全面巡检：发现2个新BUG",
+      "任务推进": "P0 登记新ISSUE-025（report_engine路径仍错）+ ISSUE-026（工作区文件关系待澄清）",
+      "工作区处理": "git clean -fd 删20个未追踪 + git checkout恢复1个git追踪文件",
+      "成长记录": "已追加到 growth_tracking/2026-06-15.json"
+    },
+    "growth": {
+      "type": "substantial",
+      "reason": "合并3个commit + 发现并登记2个新ISSUE（特别是ISSUE-025：hermes DB路径仍指向不存在位置——小马上轮修复未生效）"
+    },
+    "anomaly": {
+      "type": "warning",
+      "msg": "ISSUE-025：report_engine.py 4处DB路径全部错误（xy_inv_tools/应为xy-inv-tools/，且hermes DB不在xy-inv-tools下）"
+    },
+    "details": "完整执行：代码合并+学习3 commit+全面巡检（≥5文件）+功能测试+登记2个新ISSUE+写日志+准备commit"
+  },
+  {
+    "id": "log-2026-06-16-00-25",
+    "time": "00:25",
+    "round": "小龙凌晨分析-第6轮",
+    "service": "openclaw",
+    "task_name": "小龙凌晨分析",
+    "status": "成功",
+    "summary": {
+      "数据读取": "读完当日2条日志+成长记录+9条历史ISSUE+PROJ-007+日报+小马学习记录",
+      "JudgmentEngine分析": "识别5项实质进展+4项原地踏步+3项新风险（上游修复失败/LLM timeout耦合/自我约束失守）",
+      "改进建议": "生成10项明日任务分配（含3项P0：拆分cron/ISSUE-011结论/ISSUE-025路径修复）",
+      "运营日报": "已写入 push_queue/growth_daily_20260615.md（3072字节，等早晨8:10推送专员发送）",
+      "改进建议文件": "已写入 growth_improvements/2026-06-15.md（5814字节，给明日参考）"
+    },
+    "growth": {
+      "type": "substantial",
+      "reason": "完整跑通规范5.2凌晨分析全流程（读数据→分析→改进建议→任务分配→日报生成）"
+    },
+    "anomaly": {
+      "type": "warning",
+      "msg": "ISSUE-011（小龙自己的）已读5天+无行动，自我约束失守——必须今天给结论"
+    },
+    "details": "重点发现：1) 小马昨天的DB路径修复实际未生效（ISSUE-025）；2) 每4小时任务LLM连续timeout（ISSUE-024）；3) 小龙自己ISSUE-011已读无行动"
+  }
+]

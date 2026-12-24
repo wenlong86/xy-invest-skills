@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-06-21T00:17:15.417242",
+  "round": "凌晨分析",
+  "learned": [
+    "ISSUE-047修复验证：fetch_market_data_unified.py a_stock分支已有KeyError/ValueError降级腾讯逻辑，002371等深市股票自动降级",
+    "ISSUE-048根因分析：串行处理+固定1s间隔=至少86s固定开销，timeout异常处理不对称（直接跳过vs降级重试）",
+    "ISSUE-048优化方案：并行化(concurrent.futures 10并发)+动态间隔+timeout后降级腾讯",
+    "v2报告推送规则：message工具直发QQ，>4000字符分条，备份到reports/+_push/queue/"
+  ],
+  "discovered": [
+    "根目录back-20260619等备份目录可归档（不影响运行，风险可控）",
+    "trae-dev分支新增scripts/fetch/统一数据脚本",
+    "SUGG-008提示词精简效果：658→120字符，节省85%token"
+  ],
+  "improvements": [
+    "建议下一步实施ISSUE-048（并行化+降级腾讯），可节省5-10分钟处理时间",
+    "ISSUE-038根目录清理已基本完成，可申请关闭"
+  ],
+  "comparison": "今天比昨天进步：038/039/041三个ISSUE从进行中→闭环；047从发现→闭环；048从发现→根因分析完成。整体推进效率提升。"
+}

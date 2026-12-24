@@ -1,0 +1,29 @@
+{
+  "_config_version": "2.0",
+  "_note": "xy-inv-learning定时任务配置 - 小马(hermes) - 职责拆分版(ISSUE-044 v1.1)",
+  "_owner": "小马(hermes)",
+  "_changelog": "v2.0: ISSUE-044角色拆分，策略学习任务从小龙迁移到小马",
+  "jobs": [
+    {
+      "id": "technical_indicator_learning",
+      "name": "📚 技术指标学习（AI从网站学习）",
+      "prompt": "【任务】AI学习新技术指标：从雪球/东方财富学习技术指标，用真实数据验证\n【学习网站】雪球、东方财富、同花顺\n【输出】学习报告（含原理、实战案例、向阳投资大脑策略应用）\n【保存】写入 skills/xy-inv-learning/data/hermes/ 目录",
+      "schedule": "0 22 * * 1,3,5",
+      "enabled": true
+    },
+    {
+      "id": "market_review",
+      "name": "📊 市场复盘（AI智能分析）",
+      "prompt": "【任务】AI复盘当日市场：分析大盘走势、板块轮动、资金流向\n【输出】复盘报告（含次日操作建议）\n【保存】写入 skills/xy-inv-learning/data/hermes/ 目录",
+      "schedule": "0 19 * * 1-5",
+      "enabled": true
+    },
+    {
+      "id": "weekend_summary",
+      "name": "📝 周末总结（AI深度总结）",
+      "prompt": "【任务】AI总结本周学习：汇总本周所有学习成果，深度分析\n【输出】周末总结报告（含下周学习计划）\n【保存】写入 skills/xy-inv-learning/data/hermes/ 目录",
+      "schedule": "0 21 * * 6",
+      "enabled": true
+    }
+  ]
+}

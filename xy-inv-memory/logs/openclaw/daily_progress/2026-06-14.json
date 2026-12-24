@@ -1,0 +1,69 @@
+{
+  "test_results": [
+    {
+      "id": "test_20260614_2130",
+      "time": "21:30",
+      "tester": "小龙",
+      "test_type": "子技能健康检查",
+      "results": {
+        "xy-inv-market-data": {
+          "scripts_count": 80,
+          "scripts_status": "✅ 已迁移",
+          "cron_config": "✅ 存在",
+          "data_dir": "✅ 存在",
+          "test_result": "🔴 路径错误",
+          "error": "No module named 'modules' - sys.path.insert路径错误（parents[2]指向错误位置）"
+        },
+        "xy-inv-report": {
+          "scripts_count": 12,
+          "scripts_status": "✅ 已迁移",
+          "cron_config": "✅ 存在",
+          "data_dir": "✅ 存在",
+          "test_result": "🔴 待测试",
+          "note": "ma_growth_report.py在report目录下，应移到growth"
+        },
+        "xy-inv-compliance": {
+          "scripts_count": 17,
+          "scripts_status": "✅ 已迁移",
+          "cron_config": "✅ 存在",
+          "data_dir": "✅ 存在",
+          "test_result": "🔴 待测试",
+          "note": "同market-data，需要修复路径"
+        }
+      },
+      "issues_found": [
+        {
+          "priority": "P0",
+          "issue": "脚本中sys.path.insert路径错误（parents[2]指向错误）",
+          "affects": "xy-inv-market-data、xy-inv-report、xy-inv-compliance",
+          "root_cause": "子技能迁移后目录结构变化，sys.path需要调整",
+          "solution": "修改sys.path.insert，指向正确的modules目录"
+        },
+        {
+          "priority": "P0",
+          "issue": "模块导入错误：No module named 'modules'",
+          "affects": "xy-inv-market-data",
+          "root_cause": "迁移后modules目录结构变化",
+          "solution": "需要找到新的modules位置或创建软链接"
+        },
+        {
+          "priority": "P1",
+          "issue": "ma_growth_report.py在xy-inv-report，应移到xy-inv-growth",
+          "affects": "xy-inv-growth",
+          "root_cause": "脚本归属不清晰",
+          "solution": "移动脚本到正确的子技能目录"
+        }
+      ],
+      "learning_from_hermes": [
+        "小马的测试经验：检查cron路径、脚本缺失、SKILL.md完整性",
+        "cron任务路径应指向 skills/xy-inv-xxx/scripts/",
+        "每个子技能必须有完整的闭环结构：SKILL.md + scripts/ + config/ + data/"
+      ],
+      "next_actions": [
+        "修复sys.path路径问题",
+        "测试报告生成脚本",
+        "检查并修复cron配置路径"
+      ]
+    }
+  ]
+}

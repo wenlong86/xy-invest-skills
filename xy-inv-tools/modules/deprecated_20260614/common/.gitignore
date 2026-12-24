@@ -1,0 +1,9 @@
+# 公共能力模块忽略文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/

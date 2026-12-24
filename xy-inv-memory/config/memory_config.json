@@ -1,0 +1,89 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "created": "2026-07-04",
+    "author": "小树",
+    "description": "血管状记忆系统投研场景配置，包含遗忘周期、标签分类、调用路径等"
+  },
+  "capillary": {
+    "python_venv": "/tmp/capillary-venv",
+    "repo_path": "/tmp/capillary-memory",
+    "db_path": "/tmp/capillary-memory/memory.db",
+    "max_tags": 500,
+    "forget_days": 90,
+    "enable_vector": false
+  },
+  "memory_layers": {
+    "L0": {
+      "path": "data/shared/tags/",
+      "description": "标签索引，高频关键词快速召回",
+      "auto_extract": true
+    },
+    "L1": {
+      "path": "data/shared/refined/",
+      "description": "精炼包，项目/研究阶段性总结",
+      "auto_generate": true
+    },
+    "L2": {
+      "path": "data/openclaw/growth_tracking/",
+      "description": "原始记录，完整对话/数据/日志"
+    }
+  },
+  "forget_cycles": {
+    "macro_indicator": {
+      "days": 90,
+      "examples": ["M1", "CPI", "PPI", "PMI", "社融"],
+      "wake_on": ["数据发布日", "宏观数据发布时间"]
+    },
+    "sector_tracking": {
+      "days": 30,
+      "examples": ["科技TMT", "消费", "银行", "地产", "医药"],
+      "wake_on": ["板块出现异动", "板块涨跌超2%"]
+    },
+    "stock_research": {
+      "days": 60,
+      "examples": ["个股分析", "标的跟踪"],
+      "wake_on": ["股价大幅波动", "涨跌超5%"]
+    },
+    "cycle_judgment": {
+      "days": 90,
+      "examples": ["弱复苏", "滞胀", "衰退", "强复苏", "美林时钟"],
+      "wake_on": ["下一个数据验证节点", "季度末"]
+    },
+    "fund_flow": {
+      "days": 30,
+      "examples": ["外资流向", "公募调仓", "北向资金", "游资情绪"],
+      "wake_on": ["资金数据发布日", "龙虎榜"]
+    },
+    "policy_signal": {
+      "days": 90,
+      "examples": ["央行", "财政", "监管", "汇率政策"],
+      "wake_on": ["重要会议", "政策文件发布"]
+    },
+    "iron_rule": {
+      "days": 365,
+      "examples": ["三大铁律", "规范", "投资原则"],
+      "wake_on": []
+    }
+  },
+  "scene_packs": {
+    "path": "data/shared/scene_packs/investment_scenes.json",
+    "auto_load": true
+  },
+  "session_groups": {
+    "openclaw": "invest_openclaw",
+    "hermes": "invest_hermes",
+    "shared": "invest_shared"
+  },
+  "cron_jobs": {
+    "consolidate": {
+      "id": "1aeb5fd8-7134-4361-8bc9-643b915d9f7a",
+      "schedule": "0 3 * * * Asia/Shanghai",
+      "description": "每日凌晨3点自动触发记忆遗忘 consolidation",
+      "command": "python scripts/memory_bridge.py --action consolidate --session_group openclaw",
+      "env": {
+        "CAPILLARY_REPO": "/tmp/capillary-memory"
+      }
+    }
+  }
+}

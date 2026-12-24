@@ -1,0 +1,96 @@
+{
+  "check_id": "check_20260704_001",
+  "check_time": "2026-07-04T22:03:00+08:00",
+  "checker": "🐴 小马",
+  "check_type": "小马每日晚间规范监督（监督司法线）",
+  "trigger": "cron:3800d577 每日晚间触发",
+  "check_scope": "2026-07-01~2026-07-04 新增 commit + 当前仓库4条小马专属规范状态",
+  "specs_checked": [
+    {
+      "spec_id": 10,
+      "spec_name": "数据库 schema 规范",
+      "scope": "investment_brain.db 副本状态 + schema 合规性"
+    },
+    {
+      "spec_id": 11,
+      "spec_name": "推送渠道规范",
+      "scope": "channel_connector.py 副本状态"
+    },
+    {
+      "spec_id": 12,
+      "spec_name": "报告路径规范",
+      "scope": "reports/ 目录位置"
+    },
+    {
+      "spec_id": 13,
+      "spec_name": "配置文件唯一源",
+      "scope": "unified_config.json 副本状态"
+    }
+  ],
+  "violations_found": 1,
+  "violations_detail": [
+    {
+      "violation_id": "V1",
+      "spec_id": 10,
+      "spec_name": "数据库 schema 规范",
+      "rule": "investment_brain.db 表结构与数据一致性：06-28记录 xy-inv-tools/data/hermes/investment_brain.db = 31MB 3表（market_klines/market_sentiment等）；当前 xy-inv-tools/data/investment_brain.db = 20KB 仅2个shadow表（0行），原59MB内容丢失",
+      "evidence": "实测5份 investment_brain.db：\n• xy-inv-market-data/data/hermes/investment_brain.db (76.75MB) → 7 tables（含shadow_transactions/shadow_positions/macro_indicators/market_klines等）\n• xy-inv-market-data/data/openclaw/investment_brain.db (68MB) → 同上镜像\n• xy-inv-tools/data/openclaw/investment_brain.db (59MB) → 4 tables（market_sentiment/market_klines/symbol_code_mapping）\n• xy-inv-tools/data/investment_brain.db (20KB) → 2 tables（shadow_transactions/shadow_positions，0行）【新发现·原06-28为59MB，现20KB，内容丢失】\n• xy-inv-compliance/data/investment_brain.db (0字节空壳) → 无表\n→ xy-inv-tools/data/investment_brain.db 从06-28的59MB缩水至20KB，2个shadow表0行记录，原数据去向不明",
+      "severity": "high",
+      "tracked_issue": "ISSUE-070（06-28小马登记·数据割裂·仍在open状态）",
+      "owner": "小马",
+      "deadline": "下个验证窗口",
+      "note": "本违规在 ISSUE-070 覆盖范围内，06-28为59MB/4表，当前为20KB/2表，说明数据已被替换或截断，ISSUE-070范畴扩大"
+    }
+  ],
+  "pre_existing_violations": [
+    {
+      "violation_id": "V2（06-28 V1延续）",
+      "spec_id": 10,
+      "spec_name": "数据库 schema 规范",
+      "status": "仍在open（ISSUE-070）",
+      "note": "xy-inv-compliance/data/investment_brain.db = 0字节空壳，06-28已登记 ISSUE-065，owner=小马+小树，deadline已过（07-05）"
+    },
+    {
+      "violation_id": "V3（06-28 V3延续）",
+      "spec_id": 11,
+      "spec_name": "推送渠道规范",
+      "status": "仍在open（ISSUE-071）",
+      "evidence": "3份 channel_connector.py（均字节级相同）：\n• xy-inv-strategy/modules/strategy/learning/channel_connector.py\n• xy-inv-strategy/modules/strategy/learning/learning/channel_connector.py\n• xy-inv-strategy/scripts/learning/channel_connector.py（仍在当前分支，c9cb4b37删除commit未合入当前分支）\n→ 嵌套子目录违规（learning/learning/）+ 推送渠道副本",
+      "owner": "小树",
+      "note": "07-04小树执行strategy代码去重（c9cb4b37，trae-dev分支），删除scripts/下18个重复文件含channel_connector.py，但该commit未合入当前分支（openclaw/hermes），故当前workspace仍含3份"
+    },
+    {
+      "violation_id": "V4（06-28 V4延续）",
+      "spec_id": 13,
+      "spec_name": "配置文件唯一源",
+      "status": "仍在open（ISSUE-027 + ISSUE-072）",
+      "evidence": "3份 unified_config.json：\n• xy-inv-market-data/config/shared/unified_config.json\n• xy-inv-tools/config/unified_config.json\n• xy-inv-tools/data/shared/unified_config.json\n→ 真值在 data/shared/，但 config/ 下2个副本未清理",
+      "owner": "小树"
+    }
+  ],
+  "compliant_items": [
+    {
+      "spec_id": 12,
+      "note": "reports/ 目录合规：活跃报告统一在 skills/xy-inv-report/data/openclaw/reports/（无根目录违规）；根目录 reports/ 不存在"
+    }
+  ],
+  "tracked_issue_summary": {
+    "new_issues_this_round": [],
+    "existing_open": ["ISSUE-070", "ISSUE-065", "ISSUE-071", "ISSUE-027", "ISSUE-072"],
+    "owner_distribution": {
+      "小马": ["ISSUE-070", "ISSUE-065"],
+      "小树": ["ISSUE-071", "ISSUE-027", "ISSUE-072"]
+    }
+  },
+  "this_round_actions": "仅发现+登记，不修复，不推进，不Close",
+  "boundary_check": {
+    "did_i_fix_anything": false,
+    "did_i_close_any_issue": false,
+    "did_i_modify_any_file": false,
+    "did_i_assign_properly": true,
+    "did_i_follow_judicial_independence": true,
+    "did_i_do_any_operations_work": false
+  },
+  "growth_note": "本轮发现 xy-inv-tools/data/investment_brain.db 从06-28的59MB缩水至20KB（2个空shadow表），数据去向不明，ISSUE-070范畴扩大。代码去重（c9cb4b37）已在trae-dev执行但未合入当前分支，属跨分支状态，监督范围以当前分支workspace状态为准。",
+  "outcome": "本周首次监督，发现1个新状态异常（DB数据缩水）+ 3个pre-existing违规仍在open。监督司法线边界遵守：仅发现+登记，未做任何修复。"
+}

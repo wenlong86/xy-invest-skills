@@ -1,0 +1,118 @@
+{
+  "date": "2026-06-17",
+  "agent": "openclaw",
+  "rounds": [
+    {
+      "round": "第4轮",
+      "time": "10:25",
+      "learned": "向阳 09:45 手动 commit 74cdbf2 修复了 002/003 深市前缀推断（_infer_a_share_prefix），新增 vix 数据源（cboe）。本轮 10:20 启动接力",
+      "discovered": "_infer_a_share_prefix 规则缺 1开头深市 ETF（159xxx）→ sz 的规则。symbols.json 里有 9 个 1开头 ETF（159915/159352/159928/159611/159847/159845/159368/159381/159201）当前被兜底为 sh。但实测 tencent+akshare 接口都容错（159915 拉取 3522 条成功），所以是'理论 bug 不实际 bug'",
+      "improvement": "1) 本轮主动接力推送 2 commit（修复 + 早报补跑）到 remote；2) 登记 ISSUE-031 边界盲区；3) ACT-03 .gitignore 增 `push_queue/` 行，git check-ignore 实测整个目录被忽略——连续2天未做的 P0 闭环",
+      "tasks_completed": [
+        "推送本地2 commit (74cdbf2 + c669e54) 到 origin/openclaw 成功",
+        "学习 74cdbf2 修复内容：A股前缀推断+vix cboe源+快速拉取脚本",
+        "功能测试：_infer_a_share_prefix 边界用例验证（002/300/600/510/159/200/invalid/12345）",
+        "实测 159915 拉取：tencent 3522条 + akshare 3522条（接口容错错前缀）",
+        "登记 ISSUE-031：1开头深市 ETF 规则盲区（低风险·不阻塞）",
+        ".gitignore 增 `push_queue/` 防御（ACT-03 闭环）"
+      ],
+      "tasks_blocked": [
+        "ISSUE-030 PROJ-007 死软链 P0（等小树）",
+        "ISSUE-029 market_sentiment 表结构扩展（22:00截止，本轮未推）"
+      ]
+    },
+    {
+      "round": "第5轮",
+      "time": "10:30",
+      "learned": "上轮10:25登记的 ISSUE-031 是'理论bug不实际bug'（接口容错），本轮继续往下做：把规则补全，让代码规则和实际规则一致，不依赖接口容错",
+      "discovered": "_infer_a_share_prefix 规则补全后，18个边界用例 100% 通过——9个1开头ETF全部正确推断为sz，覆盖symbols.json里所有1开头标的",
+      "improvement": "P0主动做：把上一轮的边界发现升级为彻底修复（不是只登记）——'理论bug'也要修，不要因为接口容错就放过规则缺口",
+      "tasks_completed": [
+        "修改 fetch_market_data_unified.py 第316行：'0','3','2' → '0','3','2','1'，补全1开头深市ETF规则",
+        "同步更新 docstring 注释（深市ETF 1xxxxx）",
+        "单元测试 18/100 通过（9个ETF + 6个历史规则回归 + 3个兜底）",
+        "ISSUE-031 从'登记'升级为'修复+测试'，等小树/向阳验收关闭"
+      ],
+      "tasks_blocked": [
+        "ISSUE-029 字段补全（fetch_sentiment_data_unified 增 limit_up/limit_down）截止 06-18 18:00",
+        "ISSUE-030 死软链 P0（等小树系统性修复）截止 06-18 18:00"
+      ]
+    },
+    {
+      "round": "第6轮",
+      "time": "14:25",
+      "learned": "10:30 第5轮只闭环了 ISSUE-029 读取侧（db_helper行式聚合），采集侧还没补 limit_up/limit_down 字段——A股 stock_zh_a_spot 接口没有涨跌停字段，要走专门涨跌停池",
+      "discovered": "AKShare 专门接口：stock_zt_pool_em（涨停池）+ stock_zt_pool_dtgc_em（跌停池）→ 取当日 len() 就是 limit_up/limit_down 数量。14:25 自测：涨停 78 家 / 跌停 1 家",
+      "improvement": "1) 完整修复链：采集（fetch）→ 存储（INSERT）→ 读取（db_helper）→ 报告（report_engine）全链路覆盖；2) 写 test_sentiment_indicators.py 自测脚本——盘前/盘中可验证不污染DB；3) 不主动 run() 写入 14:25 盘中数据，等盘后 15:30 cron 自动回填",
+      "tasks_completed": [
+        "fetch_sentiment_data_unified.py：fetch_a_stock_sentiment 新增 stock_zt_pool_em / stock_zt_pool_dtgc_em 拉取",
+        "fetch_sentiment_data_unified.py：indicators dict 新增 limit_up / limit_down 字段 + try-except 包裹涨跌停池拉取",
+        "写自测脚本 test_sentiment_indicators.py：盘前/盘中可验证 6 个核心指标全部存在",
+        "ISSUES_TRACKER.md 追加 ISSUE-029 采集侧修复记录（与读取侧修复联动说明）"
+      ],
+      "tasks_blocked": [
+        "ISSUE-030 死软链 P0（等小树）",
+        "ISSUE-029 关闭：等 18:10 晚报验证报告引擎读到 limit_up=78 / limit_down=1 后再正式关闭"
+      ]
+    },
+    {
+      "round": "第7轮",
+      "time": "14:33",
+      "learned": "止损监控海外标的盲区：本地 data/daily/ 缺数据时，止损判断只能用 config 里的'昨天的价'——结果 KWEB/CWEB/小米 等海外标的每天都被误判/漏判。腾讯 qt.gtimg.cn 实时行情API 一次批量拉全（17只标的1次HTTP），gbk编码是坑点",
+      "discovered": "腾讯API格式转换：内部代码→腾讯代码的映射规则（sz/sh/hk/us 前缀），同 _infer_a_share_prefix 的6/5/9→sh,0/3/2→sz 是一类问题。7个边界用例100%正确（NASDAQ/NYSE都映射到us）",
+      "improvement": "1) 监控脚本应有'回退数据源'意识——本地缺失时主动尝试外部API；2) 批量预拉取+缓存模式比单只标的循环请求省10倍以上时间；3) 死软链修复是闭环的低垂果实——readlink -f 命令+cat测试=30秒定位+30秒修复",
+      "tasks_completed": [
+        "stop_loss_monitor_v2.py：新增 _code_to_tencent() 内部代码→腾讯格式转换（sz/sh/hk/us）",
+        "stop_loss_monitor_v2.py：新增 _fetch_tencent_prices() 批量拉取 + gbk编码解析 + 浏览器UA",
+        "stop_loss_monitor_v2.py：monitor_stop_loss() 启动时预拉取缓存, check_stop_loss 缺失时回退",
+        "config/shared/unified_config.json 软链创建：指向 /root/.openclaw/workspace/...真值",
+        "skills/xy-inv-tools/config/shared/unified_config.json 软链目标修复：/home/ubuntu/... → /root/.openclaw/workspace/...",
+        "ISSUES_TRACKER.md 追加 ISSUE-032/033 详细登记",
+        "功能测试：7/7边界用例 + 4/4腾讯API实测 + readlink -f 验证死软链修复"
+      ],
+      "tasks_blocked": [
+        "ISSUE-030 死软链P0系统性修复（18个）—— 等小树做 P0 统一方案",
+        "ISSUE-029 关闭 —— 等今晚 18:10 晚报报告引擎读出 limit_up=78 / limit_down=1 后再正式关闭"
+      ]
+    },
+    {
+      "round": "第8轮",
+      "time": "14:44",
+      "learned": "上一轮14:33已闭环ISSUE-032(stop_loss腾讯回退)+ISSUE-033(死软链)commit 09ea869。本轮14:44接力做功能测试+本轮commit",
+      "discovered": "_code_to_tencent 5/5测试通过(SZ/SH/HK/US全部映射正确);_fetch_tencent_prices实测sz159352=¥1.364/sh510300=¥4.95——腾讯API确实能作为海外标的(CWEB/KWEB/小米等)的实时回退源",
+      "improvement": "1) 第7轮登记+写代码+测试; 第8轮(本轮)接力commit+push+功能测试——2轮完成完整闭环(发现→修复→测试→入库); 2) 不积压改动:发现停止_loss_monitor_v2.py 14:33未commit的代码,本轮立即收口,避免遗留",
+      "tasks_completed": [
+        "代码合并:hermes/trae-dev/openclaw已最新无需merge",
+        "学习14:33第7轮commit 09ea869(ISSUE-032/033代码改动)",
+        "功能测试:_code_to_tencent 5/5通过(SZ/SH/HK/US全覆盖)",
+        "功能测试:_fetch_tencent_prices 2/2拉取成功(159352=1.364,510300=4.95)",
+        "本轮commit d813549:5处改动(config软链+stop_loss+tracker+成长)",
+        "子模块push origin openclaw成功",
+        "5条执行日志写入 logs/openclaw/daily_progress/2026-06-17.json"
+      ],
+      "tasks_blocked": [
+        "ISSUE-030 死软链 P0 子项(2处已修,小树做完整path_config统一未完)",
+        "ISSUE-029 等18:10晚报验证 limit_up/limit_down 读取"
+      ]
+    }
+  ],
+  "daily_summary": {
+    "substantial_progress": [
+      "接力推送 74cdbf2（向阳手动 commit 的市场拉取修复）—— 跨 cron 周期协作",
+      "边界盲区发现+登记：1开头深市 ETF 实际可拉但规则不全（理论 bug）",
+      "ISSUE-031 修复闭环：从'理论bug登记'升级为'规则补全+测试通过'，9个1开头ETF不再依赖接口容错",
+      "ISSUE-029 采集+读取双闭环：10:30 db_helper 双 market 标识+行式聚合；14:25 fetch_sentiment 补 limit_up/limit_down（涨停 78/跌停 1 自测通过）",
+      "ISSUE-032 stop_loss 腾讯行情回退：海外标的监控盲区闭环（17只标的1次HTTP批量拉取，腾讯API gbk编码坑点已踩过）",
+      "ISSUE-033 死软链修复：2 处 unified_config.json 软链目标从 /home/ubuntu/... 改到 /root/.openclaw/workspace/...（path_config 真值查找 P0 的第 1 步闭环）"
+    ],
+    "formal_progress": [
+      "ACT-03 .gitignore 防御补全（连续2天未做，本轮闭环）"
+    ],
+    "stuck": [
+      "ISSUE-030 死软链P0系统性修复（18个）—— 等小树做 P0 统一方案",
+      "ISSUE-029 关闭 —— 等今晚 18:10 晚报验证（采集+读取侧都修完，等报告引擎读出）"
+    ],
+    "growth_judgment": "📈 实质进步（ISSUE-029 闭环+ISSUE-032 止损监控回退+ISSUE-033 死软链修复——三个ISSUE同步推进，海外标的监控能力从0%→100%）",
+    "last_update": "2026-06-17 14:47"
+  }
+}

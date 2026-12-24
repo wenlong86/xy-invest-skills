@@ -1,0 +1,51 @@
+[
+  {
+    "time": "18:21",
+    "round": "第5轮（当日累计第5次，18:20 cron触发）",
+    "merge": {
+      "branches": ["origin/hermes", "origin/trae-dev", "origin/openclaw"],
+      "commits": 2,
+      "insights": [
+        "hermes合入了：ISSUE-040/041/043/044状态更新为已闭环（小马侧全部完成）",
+        "ISSUE-044小马侧已确认执行：cron_config_hermes.json v2.0→v3.0，凌晨分析删除，每4小时精简为ISSUE推进",
+        "trae-dev无新提交，openclaw已是最新"
+      ]
+    },
+    "inspection": {
+      "type": "日常",
+      "result": "通过",
+      "notes": [
+        "ISSUE-038/039/041/042/043：小马侧已全部闭环",
+        "ISSUE-044：小马侧已确认，openclaw侧待小龙修改cron_config_openclaw.json（SUGG-001~004）",
+        "ISSUE-038/039：仍需小龙持续推进（根目录迁移+db文件迁移）"
+      ]
+    },
+    "tasks": [
+      {
+        "name": "ISSUE-038 根目录data/reports迁移",
+        "priority": "P1",
+        "action": "已部分推进：growth_tracking迁移完成，reports迁移完成，_push/queue建立，sync脚本路径修正",
+        "result": "✅ 已推进（commit 88087d9）",
+        "next": "继续处理30+脚本路径引用"
+      },
+      {
+        "name": "ISSUE-044 openclaw侧确认（SUGG-001~004）",
+        "priority": "P1",
+        "action": "识别出需要修改的内容：cron_config_openclaw.json SUGG-001~004，xy-inv-report/cron_config_openclaw.json路径硬编码",
+        "result": "⏳ 待小龙执行（下次推进）",
+        "next": "下次推进执行SUGG-001~004"
+      }
+    ],
+    "issues_found": [
+      "ISSUE-038根目录迁移涉及30+脚本，本轮只处理了2个脚本（sync_position_to_symbols.py + save_position_snapshot.py），仍有大量脚本路径待修正"
+    ],
+    "need_help": [
+      "ISSUE-038/039数量大（30+脚本），建议小树提供批量路径替换工具"
+    ],
+    "git_push": {
+      "commit": "88087d9",
+      "message": "sync: ISSUE-038根目录data迁移 market-data sync脚本路径修正 20260619",
+      "pushed": false
+    }
+  }
+]

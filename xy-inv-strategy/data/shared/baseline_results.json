@@ -1,0 +1,59 @@
+[
+  {
+    "track": "A",
+    "initial": 1000000,
+    "final": 1117759.2519999996,
+    "total_return": 11.775925199999964,
+    "cagr": 2.184909781429556,
+    "max_drawdown": 19.54952762999999,
+    "win_rate": 33.68421052631579,
+    "buy_trades": 95,
+    "sell_trades": 95,
+    "parameters": {
+      "short_period": 20,
+      "long_period": 60,
+      "momentum_period": 20,
+      "stop_loss_pct": 0.05,
+      "partial_stop_pct": null,
+      "max_positions": 5
+    }
+  },
+  {
+    "track": "B",
+    "initial": 1000000,
+    "final": 956047.8909999998,
+    "total_return": -4.395210900000017,
+    "cagr": -0.868849995985499,
+    "max_drawdown": 12.736263722047699,
+    "win_rate": 47.76119402985074,
+    "buy_trades": 67,
+    "sell_trades": 67,
+    "parameters": {
+      "short_period": 20,
+      "long_period": 60,
+      "momentum_period": 20,
+      "stop_loss_pct": 0.05,
+      "partial_stop_pct": null,
+      "max_positions": 5
+    }
+  },
+  {
+    "track": "C",
+    "initial": 1000000,
+    "final": 1046099.2445999993,
+    "total_return": 4.609924459999927,
+    "cagr": 0.8788343813556532,
+    "max_drawdown": 7.285262636635912,
+    "win_rate": 27.380952380952383,
+    "buy_trades": 49,
+    "sell_trades": 84,
+    "parameters": {
+      "short_period": 20,
+      "long_period": 60,
+      "momentum_period": 20,
+      "stop_loss_pct": 0.05,
+      "partial_stop_pct": 0.03,
+      "max_positions": 3
+    }
+  }
+]

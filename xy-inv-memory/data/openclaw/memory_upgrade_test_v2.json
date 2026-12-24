@@ -1,0 +1,237 @@
+{
+  "version": "v2.0",
+  "time": "2026-07-04T10:41:24.125073",
+  "tester": "小马 hermes",
+  "queries_count": 12,
+  "summary": {
+    "A_hits": 0,
+    "B_hits": 1,
+    "C_hits": 10,
+    "scene_expected": 3,
+    "scene_actual": 1
+  },
+  "results": [
+    {
+      "query": "向阳是怎么做决策的",
+      "category": "向阳偏好",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": true,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [
+        {
+          "tag": "向阳决策模式",
+          "conf": 1.0,
+          "triggered_by": "向阳决策模式"
+        }
+      ],
+      "C_scenes": [],
+      "scene_match": false
+    },
+    {
+      "query": "代码冲突拉远程的时候怎么处理",
+      "category": "团队铁律",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": true,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [
+        {
+          "tag": "Git提交铁律",
+          "conf": 1.0,
+          "triggered_by": "Git提交铁律"
+        }
+      ],
+      "C_scenes": [],
+      "scene_match": false
+    },
+    {
+      "query": "execute_code工具的bug是什么",
+      "category": "技术教训",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": true,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [
+        {
+          "tag": "execute_code注入bug",
+          "conf": 1.0,
+          "triggered_by": "execute_code注入bug"
+        }
+      ],
+      "C_scenes": [],
+      "scene_match": false
+    },
+    {
+      "query": "趋势仓位架构",
+      "category": "投研框架",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": true,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [
+        {
+          "tag": "趋势优先仓位架构",
+          "conf": 1.0,
+          "triggered_by": "趋势优先仓位架构"
+        }
+      ],
+      "C_scenes": [],
+      "scene_match": false
+    },
+    {
+      "query": "央行如果降息了会怎么样",
+      "category": "投研场景-模糊自然语言",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": true,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [
+        {
+          "tag": "央行降息",
+          "conf": 1.0,
+          "triggered_by": "央行降息"
+        }
+      ],
+      "C_scenes": [
+        {
+          "keyword": "央行降息",
+          "match_type": "fuzzy",
+          "emotion": "谨慎",
+          "forward_preview": "银行净息差收窄 → 银行基本面承压; 地产销售改善预期升温; 债券收益率下行 → 保险资金配置转向; 汇率贬值压力 → 外资流出担忧"
+        }
+      ],
+      "scene_match": true
+    },
+    {
+      "query": "M1高位回落意味着什么",
+      "category": "投研场景-标准表达",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": false,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [],
+      "C_scenes": [],
+      "scene_match": false
+    },
+    {
+      "query": "PPI如果回升了对周期股的影响",
+      "category": "投研场景-含条件",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": false,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [],
+      "C_scenes": [],
+      "scene_match": false
+    },
+    {
+      "query": "苏格拉底对话法适用于什么",
+      "category": "向阳偏好",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": true,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [
+        {
+          "tag": "向阳苏格拉底原则",
+          "conf": 1.0,
+          "triggered_by": "向阳苏格拉底原则"
+        }
+      ],
+      "C_scenes": [],
+      "scene_match": false
+    },
+    {
+      "query": "怎么写日报格式",
+      "category": "向阳偏好",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": true,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [
+        {
+          "tag": "向阳日报标准",
+          "conf": 1.0,
+          "triggered_by": "向阳日报标准"
+        }
+      ],
+      "C_scenes": [],
+      "scene_match": false
+    },
+    {
+      "query": "小马每4小时cron做什么",
+      "category": "工作流",
+      "A_hit": false,
+      "B_hit": true,
+      "C_hit": true,
+      "B_triggered_by": "小马每",
+      "B_items": [
+        {
+          "tag": "小马4h_cron工作流",
+          "confidence": 1.0,
+          "importance": 0.95
+        },
+        {
+          "tag": "小马4h_cron工作流",
+          "confidence": 1.0,
+          "importance": 0.95
+        }
+      ],
+      "C_facts": [
+        {
+          "tag": "小马4h_cron工作流",
+          "conf": 1.0,
+          "triggered_by": "小马每"
+        }
+      ],
+      "C_scenes": [],
+      "scene_match": false
+    },
+    {
+      "query": "项目怎么拆分成子技能",
+      "category": "团队铁律",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": true,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [
+        {
+          "tag": "PROJ-007技能拆分本质",
+          "conf": 1.0,
+          "triggered_by": "PROJ-007技能拆分本质"
+        }
+      ],
+      "C_scenes": [],
+      "scene_match": false
+    },
+    {
+      "query": "删除目录前该做什么",
+      "category": "团队铁律",
+      "A_hit": false,
+      "B_hit": false,
+      "C_hit": true,
+      "B_triggered_by": null,
+      "B_items": [],
+      "C_facts": [
+        {
+          "tag": "破坏性变更前量化影响",
+          "conf": 1.0,
+          "triggered_by": "破坏性变更前量化影响"
+        }
+      ],
+      "C_scenes": [],
+      "scene_match": false
+    }
+  ]
+}

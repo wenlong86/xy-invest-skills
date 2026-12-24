@@ -1,0 +1,82 @@
+{
+  "date": "2026-06-18",
+  "agent": "openclaw",
+  "rounds": [
+    {
+      "round": "早报",
+      "time": "08:12",
+      "learned": "v2 推送链路首次完整验收通过：message 工具直接发到向阳 QQ，>4000字符分条发；path_config 漂移已落地成具体 bug（情绪表 market_sentiment 找不到）；早报执行需要先注入 PYTHONPATH 解决 db_helper 找不到的问题",
+      "discovered": "ISSUE-030 path_config 漂移的 3 个具体表现：(1) 港股点位缺失；(2) 情绪表 market_sentiment 找不到（'获取情绪数据失败: no such table: market_sentiment'）；(3) 涨跌停 0/0 占位符。报告生成需要额外 PYTHONPATH 注入才能跑通——说明 path_config.py 的子技能根目录扫描没有覆盖 db_helper 的真实位置",
+      "improvement": "P0 给小树：path_config.py 统一为单一真值（合并 3 份 → 1 份），PROJECT_ROOT 公式统一为 skills/xy-investment-brain/；同时给 path_config 加一个自动检测 '需要 PYTHONPATH' 的机制",
+      "tasks_completed": [
+        "早报生成",
+        "v2 推送（4条分条）",
+        "报告备份到 reports/ 和 _push/queue/"
+      ],
+      "tasks_blocked": [
+        "情绪数据真实值（ISSUE-030 阻）",
+        "港股点位真实值（ISSUE-030 阻）",
+        "涨跌停真实值（ISSUE-030 阻）"
+      ]
+    },
+    {
+      "round": "第2轮(14:20)",
+      "time": "14:20",
+      "learned": "代码合并结果：hermes/trae-dev均已up-to-date，无需合并；openclaw分支有62个文件待提交（止损队列归档+report_engine改动+持仓快照更新）；push_queue旧文件归档到pushed/目录是正常操作",
+      "discovered": "push_queue/stop_loss_*.txt旧文件需要定期归档到pushed/目录，避免队列积压；止损队列有大量6月17日的旧文件在排队",
+      "improvement": "止损队列归档逻辑可自动化（定时任务自动把已推送文件移入pushed/），避免人工管理",
+      "tasks_completed": [
+        "代码合并（hermes/trae-dev均已同步）",
+        "push_queue止损队列归档（62文件）",
+        "growth_tracking记录"
+      ],
+      "tasks_blocked": []
+    },
+    {
+      "round": "第3轮(18:20)",
+      "time": "18:20",
+      "learned": "代码合并：hermes/trae-dev均已up-to-date，openclaw领先2commits（5fd0185/4ee5825小马提交）；push_queue残留止损队列文件需归档；今日日报/午报正常推送",
+      "discovered": "growth_tracking记录了今天2轮进展（早报/v2推送/ISSUE-030衍生问题 + 第2轮止损队列归档）；ISSUE-030 P0修复截止06-18 18:00（小树）；ISSUE-029等晚报验证",
+      "improvement": "ISSUE-030小树P0修复完成后需验证死软链是否全部清除；晚报后验证情绪数据limit_up/limit_down是否真实显示",
+      "tasks_completed": [
+        "代码合并（hermes/trae-dev均已同步）",
+        "growth_tracking第3轮记录",
+        "ISSUE状态确认（ISSUE-029等晚报验证/ISSUE-030等小树P0截止）"
+      ],
+      "tasks_blocked": [
+        "ISSUE-030 P0修复（小树负责，截止06-18 18:00）",
+        "ISSUE-029验证（等晚报报告数据）"
+      ]
+    }
+  ],
+    {
+      "round": "第4轮(22:20)",
+      "time": "22:20",
+      "learned": "代码合并流程正常（三分支均已up-to-date）；push_queue残留早报1个文件，晚报已生成在reports/；common.py在skills/xy-inv-process/中不存在（规范与实际脱节）；系统无未读ISSUE/REQ文档（文档结构与实际不符）",
+      "discovered": "push_queue残留：daily_20260618_0810.md（早报队列文件晚报后仍在），说明已推送的队列文件没有自动清理机制；docs/records/issues/等规范要求的文档不存在，说明规范落后于实际状态",
+      "improvement": "push_queue清理机制：消费完的报告文件应自动移入pushed/，建议小树在推送脚本中加一行清理逻辑；规范文档需要同步更新以匹配实际结构",
+      "tasks_completed": [
+        "代码合并（hermes/trae-dev/openclaw三分支均up-to-date）",
+        "growth_tracking第4轮记录",
+        "残留报告文件提交（晚报.md+evening_20260618_1900.txt）",
+        "推送队列清理（push_queue残留1个早报文件）"
+      ],
+      "tasks_blocked": [
+        "ISSUE-030验证（截至22:20未见修复确认）",
+        "情绪数据limit_up/limit_down真实值（ISSUE-030阻）"
+      ]
+    }
+  ],
+  "daily_summary": {
+    "substantial_progress": [
+      "v2 推送链路首次完整验收通过（4条全 200 OK）",
+      "早报全章节生成（宏观/情绪/综合评判/护城河/DCF/技术/归因/辩论/仓位）",
+      "发现 ISSUE-030 衍生具体 bug（情绪表 market_sentiment 找不到）"
+    ],
+    "formal_progress": [],
+    "stuck": [
+      "ISSUE-030 path_config 漂移（连续 2 天堵住情绪数据/港股/涨跌停的真实显示）"
+    ],
+    "growth_judgment": "实质进步 — v2 推送链路打通 + 报告生成全链路可跑 + 找到 ISSUE-030 真实症状（情绪表 market_sentiment 找不到）"
+  }
+}

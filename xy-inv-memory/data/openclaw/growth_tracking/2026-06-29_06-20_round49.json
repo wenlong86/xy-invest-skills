@@ -1,0 +1,44 @@
+{
+  "date": "2026-06-29",
+  "rounds": [
+    {
+      "round": "第49轮（每4小时推进·06:20）",
+      "time": "06:20 CST",
+      "executor": "[xl]小龙",
+      "task": "小龙每4小时推进：日常运营成长线（第49轮）",
+      "code_merge": {
+        "status": "ok",
+        "fetch": "origin/hermes cf32dd60..dfc411b9（小龙第48轮commit）",
+        "openclaw": "already up to date（openclaw分支无新commit）",
+        "note": "本地改动stash保留"
+      },
+      "directory_inspection": {
+        "status": "发现3个死软链（同ISSUE-030残留）",
+        "dead_symlinks": [
+          "skills/xy-inv-report/xy-inv-report（自指）",
+          "skills/xy-inv-tools/xy-inv-tools（自指）",
+          "skills/xy-inv-communication/xy-inv-communication（自指）"
+        ],
+        "logs_issue": "ISSUE-079未修复：logs/stop_loss_monitor.log仍在被写入（06:29 04:34仍有新内容），旧路径脚本未定位",
+        "skills_push_queue": "skills/push_queue/是untracked运行时目录（非源码违规）"
+      },
+      "issues_check": {
+        "ISSUE-066小龙侧": "⚠️ 仍未处理（openclaw cron未变更为每周一04:15），截止今日18:00",
+        "ISSUE-079验证": "❌ 旧日志路径仍在写入，脚本未定位，本轮未完成修复",
+        "ISSUE-068": "🚧 小马+小树仍待补充本地环境文档",
+        "ISSUE-075验证": "⏳ 等待下轮cron验证（非交易日占位符修复是否生效）"
+      },
+      "data_flow": {
+        "position_sync": "✅ 正常（17只标的，05:03最后同步）",
+        "stop_loss_config": "✅ 正常（17只标的）",
+        "market_klines_db": "⚠️ shadow_positions表不存在于xy-inv-tools DB，需确认真库位置"
+      },
+      "pending_actions": [
+        "⚠️ P0：ISSUE-066小龙侧——openclaw cron变更（今日截止18:00）",
+        "🔲 ISSUE-079——定位写入旧日志路径的脚本",
+        "🔲 ISSUE-068——提醒小马+小树补充环境文档"
+      ],
+      "learning": "3个自指死软链是ISSUE-030的残留（已过截止日，小树未彻底清理）；ISSUE-079旧日志仍被写入但脚本来源不明，需要grep全workspace定位实际写文件逻辑"
+    }
+  ]
+}

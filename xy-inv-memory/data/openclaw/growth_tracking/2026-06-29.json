@@ -1,0 +1,143 @@
+{
+  "date": "2026-06-29",
+  "rounds": [
+    {
+      "round": "凌晨综合分析（第47轮）",
+      "date": "2026-06-29",
+      "time": "00:15 CST",
+      "executor": "[xl]小龙",
+      "task": "小龙凌晨综合分析：汇总当日执行+分析运营和策略两方面的成长性+分配任务",
+      "status": "ok",
+      "execution_time_ms": 300000,
+      "context": {
+        "向阳三线并行体系": "🏗️运营线 / 🔄策略线 / ⚖️司法独立监督线",
+        "当前主线": "年化20%+ 终极目标 / 三权分立 / 司法独立",
+        "本轮时间": "周一凌晨00:15"
+      },
+      "一_ISSUE推进总览": {
+        "本轮新增登记": "无（周末无新增ISSUE登记）",
+        "实质闭环（06-28 22:33）": "ISSUE-076/077/078 全部归档deprecated闭环",
+        "ISSUE-075 verify待验": "小龙06-28 18:20已修复，静默占位符问题已处理，等下轮自动验证",
+        "ISSUE-066合规检查频率变更": {
+          "小马侧": "✅ 已完成（hermes引擎注册新cron，06-28 10:45完成）",
+          "小龙侧": "⚠️ 未完成（openclaw引擎仍用每日频率，需小龙自己add cron）",
+          "截止": "2026-06-29 18:00（今日截止）"
+        }
+      },
+      "二_ISSUE-066合规检查频率变更（小龙侧⚠️未完成）": {
+        "问题": "ISSUE-066要求将每日合规检查改为每周一04:15（小龙）和每周三04:30（小马）",
+        "小马侧": "✅ 已完成（hermes引擎注册新cron 46a5bddb243f，下次运行2026-07-01 04:30）",
+        "小龙侧": "⚠️ 待处理：openclaw引擎中 `daily_compliance_xiaolong` 仍为每天频率，需小龙在openclaw cron里删除旧任务并add新任务 `weekly_compliance_xiaolong`（每周一04:15）",
+        "修复方案": "在openclaw cron引擎里：删除 `daily_compliance_xiaolong` job → add新job `weekly_compliance_xiaolong`（每周一04:15 Asia/Shanghai）",
+        "负责人": "[xl]小龙",
+        "截止": "2026-06-29 18:00"
+      },
+      "三_ISSUE-068本地环境文档（小马+小树仍待跟进）": {
+        "状态": "🚧 进行中（小🐉小龙✅ / 小🐴小马🔲 / 小🌲小树A🔲）",
+        "小龙": "✅ 已完成（06-28完成人员_小龙.md重写）",
+        "小马": "🔲 待补充（回测框架、策略研究依赖、本地数据存储）",
+        "小树": "🔲 待补充（macOS版本、Python配置、与Windows差异）",
+        "建议": "向阳或小树需要再次提醒小马和小树补充",
+        "负责人": "🐴小马 + 🌳小树A",
+        "截止": "2026-06-30 18:00"
+      },
+      "四_ISSUE-069记忆系统三层架构（小树主责，全部未完成）": {
+        "状态": "🚧 进行中",
+        "✅已完成": "整体设计文档 + 小树Windows版记忆系统详解",
+        "🔲未完成": [
+          "旧版mem0迁移（xy-inv-memory/shared/ → xy-trae-mem0-memory/）",
+          "记忆整理定时任务配置",
+          "各角色补充本地记忆系统配置"
+        ],
+        "建议": "小树继续推进mem0迁移，这是三层架构的核心",
+        "负责人": "🌳小树",
+        "截止": "2026-06-30 18:00"
+      },
+      "五_ISSUE-070/071/072数据库schema+推送渠道+配置源（小马发现，小龙需同步）": {
+        "ISSUE-070 数据库schema规范V1": {
+          "问题": "4份独立的investment_brain.db，schema不一致",
+          "状态": "🆕 已登记（小马发现，小龙侧需同步验证）",
+          "小龙行动": "检查openclaw侧DB路径和schema是否与监督扫描一致"
+        },
+        "ISSUE-071 推送渠道规范V3": {
+          "问题": "部分脚本推送渠道仍不规范",
+          "状态": "🆕 已登记"
+        },
+        "ISSUE-072 配置文件唯一源V4": {
+          "问题": "配置文件有多份副本/硬编码",
+          "状态": "🆕 已登记"
+        }
+      },
+      "六_今日KPI达成预判": {
+        "早报08:10": "⏳ 今日早报是检验报告v2链路的关键窗口",
+        "合规检查": "⚠️ ISSUE-066小龙侧未完成，今天需处理",
+        "司法监督": "✅ 小马周三04:30已注册新cron",
+        "成长闭环": "✅ 本次生成成长记录 + ISSUES_TRACKER更新 + QQ汇总推送"
+      },
+      "next_actions": [
+        "⚠️ P0：小龙在openclaw cron里删除 daily_compliance_xiaolong + add weekly_compliance_xiaolong（每周一04:15）",
+        "🔲 提醒小马补充 ISSUE-068 本地环境文档",
+        "🔲 提醒小树继续推进 ISSUE-069 mem0迁移",
+        "⏳ 今日早报08:10验证报告v2链路"
+      ],
+      "归档信息": {
+        "commit_pushed": false,
+        "branch": "openclaw",
+        "related_commits_last": "fd140783 [xl]小龙: 202606282233第22轮 - ISSUE-076/077/078归档闭环 + symbols.json路径修复"
+      },
+      "judgment": "周末无新增ISSUE，06-28最后进展是ISSUE-076/077/078闭环。本轮最大未完成项是ISSUE-066小龙侧合规cron频率变更（P0，今日截止）。",
+      "timestamp": "2026-06-29T00:15:00+08:00"
+    },
+    {
+      "date": "2026-06-29",
+      "time": "02:20 CST",
+      "round": "第48轮（每4小时推进）",
+      "executor": "[xl]小龙",
+      "task": "小龙每4小时推进：日常运营成长线（第48轮）",
+      "code_merge": {
+        "status": "ok",
+        "hermes": "cf32dd60 - 小马第13轮hermes cron",
+        "trae_dev": "already up to date",
+        "openclaw": "571e6eae → cf32dd60 (fast-forward merge)",
+        "stash": "本地改动保留（8个文件变更）"
+      },
+      "directory_inspection": {
+        "status": "ok",
+        "findings": [
+          "skills/push_queue/ (untracked运行时目录，非源码违规)",
+          "logs/openclaw/stop_loss_monitor.log 路径不规范 → 已迁移到 logs/openclaw/"
+        ]
+      },
+      "issues_found": [
+        {
+          "id": "ISSUE-082",
+          "type": "误判修正",
+          "description": "growth_tracking/目录为空是误判：检查路径是data/openclaw/growth_tracking/但实际数据在skills/xy-inv-memory/data/openclaw/growth_tracking/",
+          "action": "已确认2026-06-28.json存在于规范路径（skills/xy-inv-memory/data/openclaw/growth_tracking/）",
+          "status": "已修正ISSUES_TRACKER记录"
+        },
+        {
+          "id": "ISSUE-079",
+          "type": "新发现问题-已修复",
+          "description": "logs/stop_loss_monitor.log直接放在logs/根目录，违反日志路径规范",
+          "action": "已迁移到logs/openclaw/stop_loss_monitor.log",
+          "status": "已处理（下轮验证）"
+        }
+      ],
+      "pending_issues": [
+        {
+          "id": "ISSUE-066小龙侧",
+          "description": "openclaw引擎中daily_compliance_xiaolong仍为每日频率，需改为每周一04:15",
+          "status": "待处理（截止2026-06-29 18:00）",
+          "action": "需小龙在openclaw cron里删除旧任务并add weekly_compliance_xiaolong"
+        },
+        {
+          "id": "ISSUE-079验证",
+          "description": "下轮验证stop_loss_monitor.log是否正确迁移到logs/openclaw/",
+          "status": "待下轮验证"
+        }
+      ],
+      "learning": "路径规范巡检发现：skills/push_queue/是untracked运行时目录（stop_loss队列），非源码违规；但logs/stop_loss_monitor.log是实际违规（已在同一轮修复）。ISSUE-082的growth_tracking空目录误判，修正检查路径认知。"
+    }
+  ]
+}

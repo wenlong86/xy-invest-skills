@@ -1,0 +1,288 @@
+{
+  "industry_name": "医药行业",
+  "description": "医药行业专项分析模板",
+  "creation_date": "2026-05-09 09:09:25",
+  "version": "1.0",
+  "analysis_dimensions": {
+    "business_understanding": {
+      "weight": 0.35,
+      "questions": [
+        {
+          "question": "医药行业的核心业务模式是什么？",
+          "weight": 0.3
+        },
+        {
+          "question": "医药行业的主要产品或服务是什么？",
+          "weight": 0.25
+        },
+        {
+          "question": "医药行业的客户群体和市场定位是什么？",
+          "weight": 0.25
+        },
+        {
+          "question": "医药行业的竞争格局如何？",
+          "weight": 0.2
+        }
+      ],
+      "scoring_criteria": [
+        {
+          "level": "优秀",
+          "score_range": [
+            0.8,
+            1.0
+          ],
+          "description": "行业理解深入，商业模式清晰"
+        },
+        {
+          "level": "良好",
+          "score_range": [
+            0.6,
+            0.8
+          ],
+          "description": "行业理解较好，商业模式基本清晰"
+        },
+        {
+          "level": "一般",
+          "score_range": [
+            0.4,
+            0.6
+          ],
+          "description": "行业理解一般，商业模式较为复杂"
+        },
+        {
+          "level": "较差",
+          "score_range": [
+            0,
+            0.4
+          ],
+          "description": "行业理解不足，商业模式不清晰"
+        }
+      ]
+    },
+    "financial_analysis": {
+      "weight": 0.3,
+      "metrics": [
+        {
+          "name": "ROIC",
+          "weight": 0.35,
+          "description": "投入资本回报率"
+        },
+        {
+          "name": "ROE",
+          "weight": 0.25,
+          "description": "净资产收益率"
+        },
+        {
+          "name": "净利润增长",
+          "weight": 0.2,
+          "description": "净利润增长率"
+        },
+        {
+          "name": "毛利率",
+          "weight": 0.15,
+          "description": "毛利率水平"
+        },
+        {
+          "name": "现金流",
+          "weight": 0.05,
+          "description": "自由现金流状况"
+        }
+      ],
+      "scoring_criteria": [
+        {
+          "level": "优秀",
+          "score_range": [
+            0.8,
+            1.0
+          ],
+          "description": "财务数据优秀，ROIC/ROE表现突出"
+        },
+        {
+          "level": "良好",
+          "score_range": [
+            0.6,
+            0.8
+          ],
+          "description": "财务数据良好，ROIC/ROE表现不错"
+        },
+        {
+          "level": "一般",
+          "score_range": [
+            0.4,
+            0.6
+          ],
+          "description": "财务数据一般，ROIC/ROE表现普通"
+        },
+        {
+          "level": "较差",
+          "score_range": [
+            0,
+            0.4
+          ],
+          "description": "财务数据较差，ROIC/ROE表现不佳"
+        }
+      ]
+    },
+    "management_evaluation": {
+      "weight": 0.25,
+      "factors": [
+        {
+          "name": "管理团队质量",
+          "weight": 0.4,
+          "description": "管理层的专业能力和经验"
+        },
+        {
+          "name": "治理结构",
+          "weight": 0.3,
+          "description": "公司治理结构的合理性"
+        },
+        {
+          "name": "资本配置能力",
+          "weight": 0.2,
+          "description": "管理层的资本配置能力"
+        },
+        {
+          "name": "诚信度",
+          "weight": 0.1,
+          "description": "管理层的诚信度和透明度"
+        }
+      ],
+      "scoring_criteria": [
+        {
+          "level": "优秀",
+          "score_range": [
+            0.8,
+            1.0
+          ],
+          "description": "管理层质量高，治理结构完善"
+        },
+        {
+          "level": "良好",
+          "score_range": [
+            0.6,
+            0.8
+          ],
+          "description": "管理层质量较好，治理结构完善"
+        },
+        {
+          "level": "一般",
+          "score_range": [
+            0.4,
+            0.6
+          ],
+          "description": "管理层质量一般，治理结构基本合理"
+        },
+        {
+          "level": "较差",
+          "score_range": [
+            0,
+            0.4
+          ],
+          "description": "管理层质量较差，治理结构不合理"
+        }
+      ]
+    },
+    "valuation_analysis": {
+      "weight": 0.1,
+      "valuation_methods": [
+        {
+          "name": "市盈率法",
+          "weight": 0.4,
+          "description": "基于市盈率的估值方法"
+        },
+        {
+          "name": "市净率法",
+          "weight": 0.3,
+          "description": "基于市净率的估值方法"
+        },
+        {
+          "name": "现金流折现法",
+          "weight": 0.2,
+          "description": "现金流折现估值方法"
+        },
+        {
+          "name": "相对估值法",
+          "weight": 0.1,
+          "description": "相对估值方法"
+        }
+      ],
+      "scoring_criteria": [
+        {
+          "level": "优秀",
+          "score_range": [
+            0.8,
+            1.0
+          ],
+          "description": "估值合理，安全边际较高"
+        },
+        {
+          "level": "良好",
+          "score_range": [
+            0.6,
+            0.8
+          ],
+          "description": "估值基本合理，有一定安全边际"
+        },
+        {
+          "level": "一般",
+          "score_range": [
+            0.4,
+            0.6
+          ],
+          "description": "估值基本合理，安全边际较低"
+        },
+        {
+          "level": "较差",
+          "score_range": [
+            0,
+            0.4
+          ],
+          "description": "估值过高，缺乏安全边际"
+        }
+      ]
+    }
+  },
+  "industry_specific_factors": [
+    {
+      "name": "研发管线",
+      "weight": 0.3
+    },
+    {
+      "name": "产品疗效",
+      "weight": 0.25
+    },
+    {
+      "name": "专利保护",
+      "weight": 0.2
+    },
+    {
+      "name": "市场需求",
+      "weight": 0.15
+    },
+    {
+      "name": "监管审批",
+      "weight": 0.1
+    }
+  ],
+  "investment_recommendations": {
+    "buy": {
+      "conditions": "行业景气度高，公司基本面优秀",
+      "strategy": "长期持有"
+    },
+    "sell": {
+      "conditions": "行业景气度下降，公司基本面恶化",
+      "strategy": "及时止损"
+    },
+    "hold": {
+      "conditions": "行业景气度稳定，公司基本面一般",
+      "strategy": "继续观察"
+    }
+  },
+  "risk_assessment": {
+    "market_risk": "市场整体波动风险",
+    "industry_risk": "医药行业特定风险",
+    "company_risk": "公司个体风险",
+    "regulatory_risk": "监管政策风险",
+    "financial_risk": "财务风险"
+  }
+}

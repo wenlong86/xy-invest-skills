@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-06-21T18:20:00",
+  "role": "openclaw",
+  "round": "第15轮（当日第4次）",
+  "learned": [
+    "ISSUE-038收尾：确认根目录data/reports/已清空，data/openclaw/已迁移到skills子技能下",
+    "根目录logs/position_sync.log是旧路径遗留，脚本已全部迁移到skills/xy-inv-market-data/logs/openclaw/position_sync.log"
+  ],
+  "improved": [
+    "ISSUE-038进度：根目录遗留日志文件（logs/position_sync.log）已确认脚本路径已修正，下次可清理旧文件"
+  ],
+  "issues_discovered": [
+    "ISSUE-038遗留：根目录logs/position_sync.log（81KB）尚未删除，需下次确认所有脚本都不引用后清理"
+  ],
+  "compare_to_last": "➡️稳定：ISSUE-048继续推进（并行化_fetch_single_symbol框架已就绪），ISSUE-038收尾中"
+}

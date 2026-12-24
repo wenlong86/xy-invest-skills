@@ -1,0 +1,15 @@
+[
+  {
+    "id": "58b95c2c",
+    "time": "23:13",
+    "round": "第6轮",
+    "service": "openclaw",
+    "task_name": "路径测试",
+    "status": "ok",
+    "summary": "测试路径是否正确",
+    "growth": null,
+    "anomaly": null,
+    "details": null,
+    "timestamp": "2026-06-08T23:13:44.067695"
+  }
+]

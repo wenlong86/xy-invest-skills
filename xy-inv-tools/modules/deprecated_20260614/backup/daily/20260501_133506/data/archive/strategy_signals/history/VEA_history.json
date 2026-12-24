@@ -1,0 +1,20 @@
+{
+  "symbol": "VEA",
+  "first_check": "2026-04-30",
+  "last_check": "2026-04-30",
+  "total_checks": 1,
+  "signals": [
+    {
+      "date": "2026-04-30",
+      "price": 67.73,
+      "score": 17.5,
+      "signal": "观望 ⚪",
+      "action": "持有"
+    }
+  ],
+  "statistics": {
+    "buy_count": 0,
+    "sell_count": 0,
+    "hold_count": 1
+  }
+}

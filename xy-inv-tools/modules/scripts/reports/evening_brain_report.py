@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""
+向阳投资大脑 — 晚间晚报
+使用新版统一风格报告引擎
+加强版：异常捕捉 + 详细日志记录
+"""
+
+import sys
+import os
+import logging
+from datetime import datetime
+
+# 临时设置路径以便导入路径配置模块
+SKILL_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+if SKILL_DIR not in sys.path:
+    sys.path.insert(0, SKILL_DIR)
+
+# 统一路径配置
+from skills.xy_inv_tools.modules.core.path_config import configure_path, PROJECT_ROOT, LOGS_PATH
+configure_path()
+
+# khquant-skill 借鉴：命令回显原则 + A股配色 + 指标说明
+from skills.xy_inv_tools.modules.core.khquant_like_utils import echo_script_start, A股配色, 指标说明
+echo_script_start()
+
+# 设置工作目录
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SKILL_DIR = os.path.dirname(os.path.dirname(os.path.dirname(SCRIPT_DIR)))
+
+# 设置日志（子技能规范路径）
+LOG_DIR = os.path.join(SKILL_DIR, "logs", "openclaw")
+os.makedirs(LOG_DIR, exist_ok=True)
+LOG_FILE = os.path.join(LOG_DIR, "evening_report.log")
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='[%(asctime)s] [%(levelname)s] %(message)s',
+    handlers=[
+        logging.FileHandler(LOG_FILE, encoding='utf-8'),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger(__name__)
+
+def main():
+    """主函数"""
+    logger.info("=" * 60)
+    logger.info("开始生成晚间晚报")
+    logger.info("=" * 60)
+    
+    try:
+        # 参数解析
+        import argparse
+        parser = argparse.ArgumentParser(description='向阳投资大脑 - 晚间晚报')
+        parser.add_argument("--brief", action="store_true", help="精简版（已兼容）")
+        args = parser.parse_args()
+        
+        logger.info(f"参数: brief={args.brief}")
+        
+        # 检查工作目录
+        if not os.path.exists(SKILL_DIR):
+            logger.error(f"工作目录不存在: {SKILL_DIR}")
+            return 1
+        
+        logger.info(f"工作目录: {SKILL_DIR}")
+        
+        # 导入报告引擎
+        try:
+            from skills.xy_inv_report.modules.report.report_engine import format_report
+            logger.info("成功导入报告引擎模块")
+        except ImportError as e:
+            logger.error(f"导入报告引擎模块失败: {e}")
+            logger.error("请检查modules/report/report_engine.py是否存在")
+            return 1
+        
+        # 生成报告
+        logger.info("开始调用format_report生成报告...")
+        start_time = datetime.now()
+        
+        try:
+            report = format_report("evening")
+            elapsed_time = (datetime.now() - start_time).total_seconds()
+            logger.info(f"报告生成成功，耗时: {elapsed_time:.2f}秒")
+        except Exception as e:
+            elapsed_time = (datetime.now() - start_time).total_seconds()
+            logger.error(f"报告生成失败，耗时: {elapsed_time:.2f}秒")
+            logger.error(f"错误类型: {type(e).__name__}")
+            logger.error(f"错误信息: {e}")
+            
+            # 尝试输出更详细的错误信息
+            import traceback
+            logger.error("详细堆栈信息:")
+            for line in traceback.format_exc().split('\n'):
+                logger.error(line)
+            
+            return 1
+        
+        # 检查报告内容
+        if not report or not report.strip():
+            logger.error("报告内容为空")
+            return 1
+        
+        report_length = len(report)
+        report_lines = report.count('\n') + 1
+        logger.info(f"报告内容: {report_length} 字符, {report_lines} 行")
+        
+        # 输出报告
+        print(report)
+        
+        logger.info("=" * 60)
+        logger.info("晚间晚报生成完成")
+        logger.info("=" * 60)
+        
+        return 0
+    
+    except KeyboardInterrupt:
+        logger.warning("用户中断操作")
+        return 130
+    except Exception as e:
+        logger.error(f"未预期的错误: {type(e).__name__}: {e}")
+        import traceback
+        logger.error("详细堆栈信息:")
+        for line in traceback.format_exc().split('\n'):
+            logger.error(line)
+        return 1
+
+if __name__ == "__main__":
+    sys.exit(main())

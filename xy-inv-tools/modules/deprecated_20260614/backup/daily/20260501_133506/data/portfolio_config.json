@@ -1,0 +1,200 @@
+{
+  "updated_at": "2026-04-30",
+  "snapshot_date": "2026-04-30",
+  "total_allocation": 100,
+  "portfolio": [
+    {
+      "category": "A股",
+      "currency": "人民币",
+      "allocation": 64.23,
+      "holdings": [
+        {
+          "symbol": "A500ETF南方",
+          "code": "159352.SZ",
+          "allocation": 10.45,
+          "current_price": 1.326,
+          "cost_price": 1.006,
+          "pnl_pct": 31.81
+        },
+        {
+          "symbol": "电网设备ETF易方达",
+          "code": "560390.SH",
+          "allocation": 10.43,
+          "current_price": 0.986,
+          "cost_price": 0.981,
+          "pnl_pct": 0.51
+        },
+        {
+          "symbol": "消费ETF汇添富",
+          "code": "159928.SZ",
+          "allocation": 8.46,
+          "current_price": 0.747,
+          "cost_price": 0.814,
+          "pnl_pct": -8.23
+        },
+        {
+          "symbol": "平安银行",
+          "code": "000001.SZ",
+          "allocation": 7.19,
+          "current_price": 11.49,
+          "cost_price": 11.49,
+          "pnl_pct": 0.00
+        },
+        {
+          "symbol": "医疗ETF易方达",
+          "code": "159847.SZ",
+          "allocation": 7.09,
+          "current_price": 0.397,
+          "cost_price": 0.408,
+          "pnl_pct": -2.70
+        },
+        {
+          "symbol": "科创50ETF华夏",
+          "code": "588000.SH",
+          "allocation": 6.56,
+          "current_price": 1.654,
+          "cost_price": 1.432,
+          "pnl_pct": 15.50
+        },
+        {
+          "symbol": "红利低波ETF易方达",
+          "code": "563020.SH",
+          "allocation": 4.78,
+          "current_price": 1.195,
+          "cost_price": 1.173,
+          "pnl_pct": 1.88
+        },
+        {
+          "symbol": "自由现金流ETF华夏",
+          "code": "159201.SZ",
+          "allocation": 4.00,
+          "current_price": 1.318,
+          "cost_price": 1.162,
+          "pnl_pct": 13.42
+        },
+        {
+          "symbol": "港股消费ETF易方达",
+          "code": "513070.SH",
+          "allocation": 3.45,
+          "current_price": 1.206,
+          "cost_price": 1.340,
+          "pnl_pct": -10.00
+        },
+        {
+          "symbol": "海尔智家",
+          "code": "600690.SH",
+          "allocation": 1.82,
+          "current_price": 21.53,
+          "cost_price": 26.84,
+          "pnl_pct": -19.79
+        }
+      ]
+    },
+    {
+      "category": "港股",
+      "currency": "港币",
+      "allocation": 25.11,
+      "holdings": [
+        {
+          "symbol": "腾讯控股",
+          "code": "00700.HK",
+          "allocation": 7.97,
+          "current_price": 467.800,
+          "cost_price": 389.552,
+          "pnl_pct": 20.08
+        },
+        {
+          "symbol": "盈富基金",
+          "code": "02800.HK",
+          "allocation": 3.31,
+          "current_price": 25.90,
+          "cost_price": 23.205,
+          "pnl_pct": 11.60
+        },
+        {
+          "symbol": "小米集团-W",
+          "code": "01810.HK",
+          "allocation": 2.64,
+          "current_price": 29.020,
+          "cost_price": 31.215,
+          "pnl_pct": -7.03
+        },
+        {
+          "symbol": "安硕恒生科技",
+          "code": "03067.HK",
+          "allocation": 5.54,
+          "current_price": 10.26,
+          "cost_price": 11.057,
+          "pnl_pct": -7.20
+        },
+        {
+          "symbol": "XL二南方恒科",
+          "code": "07226.HK",
+          "allocation": 5.65,
+          "current_price": 3.792,
+          "cost_price": 5.007,
+          "pnl_pct": -24.27
+        }
+      ]
+    },
+    {
+      "category": "美股",
+      "currency": "美元",
+      "allocation": 10.65,
+      "holdings": [
+        {
+          "symbol": "Direxion每日两倍做多(CWEB)",
+          "code": "CWEB.US",
+          "allocation": 3.91,
+          "current_price": 26.09,
+          "cost_price": 26.58,
+          "pnl_pct": -1.84
+        },
+        {
+          "symbol": "中国海外互联网ETF(KWEB)",
+          "code": "KWEB.US",
+          "allocation": 6.74,
+          "current_price": 28.28,
+          "cost_price": 38.13,
+          "pnl_pct": -25.83
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_pnl": {
+      "A500ETF南方": "+31.81%",
+      "电网设备ETF易方达": "+0.51%",
+      "消费ETF汇添富": "-8.23%",
+      "平安银行": "0.00%",
+      "医疗ETF易方达": "-2.70%",
+      "科创50ETF华夏": "+15.50%",
+      "红利低波ETF易方达": "+1.88%",
+      "自由现金流ETF华夏": "+13.42%",
+      "港股消费ETF易方达": "-10.00%",
+      "海尔智家": "-19.79%",
+      "腾讯控股": "+20.08%",
+      "盈富基金": "+11.60%",
+      "小米集团-W": "-7.03%",
+      "安硕恒生科技": "-7.20%",
+      "XL二南方恒科": "-24.27%",
+      "CWEB.US": "-1.84%",
+      "KWEB.US": "-25.83%"
+    },
+    "top_performers": [
+      {"symbol": "A500ETF南方", "pnl": "+31.81%"},
+      {"symbol": "腾讯控股", "pnl": "+20.08%"},
+      {"symbol": "科创50ETF华夏", "pnl": "+15.50%"}
+    ],
+    "worst_performers": [
+      {"symbol": "KWEB.US", "pnl": "-25.83%"},
+      {"symbol": "XL二南方恒科", "pnl": "-24.27%"},
+      {"symbol": "海尔智家", "pnl": "-19.79%"}
+    ],
+    "allocation_by_market": {
+      "A股": 64.23,
+      "港股": 25.11,
+      "美股": 10.65
+    }
+  }
+}

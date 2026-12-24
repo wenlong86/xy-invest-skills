@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""
+MA(20,60) 趋势策略 - 无止损版
+===============================
+买入：MA20 > MA60 且近20日动量 > 0
+卖出：仅死叉（MA20 < MA60），无止损
+
+作者：小马 | 2026-05-22
+"""
+
+import sys, os, json
+from datetime import datetime
+from typing import Dict, List, Optional
+from dataclasses import dataclass, asdict
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+@dataclass
+class TradeRecord:
+    symbol: str
+    entry_date: str
+    exit_date: str
+    entry_price: float
+    exit_price: float
+    return_pct: float
+    hold_days: int
+    reason: str  # 'dead_cross' / 'end_of_data'
+
+
+def calc_ma(prices: List[float], period: int) -> List[Optional[float]]:
+    result = []
+    for i in range(len(prices)):
+        if i < period - 1:
+            result.append(sum(prices[:i+1]) / (i+1))
+        else:
+            result.append(sum(prices[i-period+1:i+1]) / period)
+    return result
+
+
+def calc_momentum(prices: List[float], period: int) -> List[Optional[float]]:
+    result = [None] * min(period, len(prices))
+    for i in range(period, len(prices)):
+        ret = (prices[i] - prices[i-period]) / prices[i-period]
+        result.append(ret)
+    return result
+
+
+def backtest_no_stop(symbol: str, klines: List[Dict],
+                     short: int = 20, long: int = 60,
+                     momentum_period: int = 20) -> Dict:
+    """
+    无止损版趋势策略回测
+    买入：金叉 + 动量 > 0
+    卖出：仅死叉，不设止损
+    """
+    if len(klines) < long + 2:
+        return {'symbol': symbol, 'total_trades': 0, 'error': '数据不足'}
+
+    closes = [k['close'] for k in klines]
+    dates = [k['date'] for k in klines]
+    ma20 = calc_ma(closes, short)
+    ma60 = calc_ma(closes, long)
+    momentum = calc_momentum(closes, momentum_period)
+
+    capital = 100000.0
+    position = 0.0
+    entry_price = 0.0
+    entry_date = ''
+    entry_idx = 0
+
+    trades = []
+
+    for i in range(long, len(klines)):
+        curr_bullish = ma20[i] > ma60[i]
+        prev_bullish = ma20[i-1] > ma60[i-1]
+        golden_cross = curr_bullish and not prev_bullish
+        dead_cross = not curr_bullish and prev_bullish
+
+        # 买入
+        if golden_cross and position == 0:
+            mom = momentum[i]
+            if mom is not None and mom <= 0:
+                continue  # 动量为负，趋势虽金叉但不买
+            position = capital / closes[i]
+            entry_price = closes[i]
+            entry_date = dates[i]
+            entry_idx = i
+
+        # 卖出（仅死叉）
+        elif dead_cross and position > 0:
+            pnl_pct = (closes[i] - entry_price) / entry_price * 100
+            capital = position * closes[i]
+            hold_days = i - entry_idx
+            trades.append({
+                'symbol': symbol,
+                'entry_date': entry_date,
+                'exit_date': dates[i],
+                'entry_price': round(entry_price, 4),
+                'exit_price': round(closes[i], 4),
+                'return_pct': round(pnl_pct, 2),
+                'hold_days': hold_days,
+                'reason': 'dead_cross'
+            })
+            position = 0.0
+
+    # 平最后持仓
+    if position > 0:
+        last_close = closes[-1]
+        last_date = dates[-1]
+        pnl_pct = (last_close - entry_price) / entry_price * 100
+        capital = position * last_close
+        trades.append({
+            'symbol': symbol,
+            'entry_date': entry_date,
+            'exit_date': last_date,
+            'entry_price': round(entry_price, 4),
+            'exit_price': round(last_close, 4),
+            'return_pct': round(pnl_pct, 2),
+            'hold_days': len(klines) - entry_idx,
+            'reason': 'end_of_data'
+        })
+
+    # 计算绩效
+    n = len(trades)
+    if n == 0:
+        return {
+            'symbol': symbol, 'total_trades': 0, 'win_count': 0, 'loss_count': 0,
+            'win_rate': 0.0, 'total_return_pct': 0.0, 'max_drawdown_pct': 0.0,
+            'avg_hold_days': 0.0, 'avg_return': 0.0, 'trades': []
+        }
+
+    rets = [t['return_pct'] for t in trades]
+    wins = [r for r in rets if r > 0]
+    losses = [r for r in rets if r <= 0]
+
+    # 最大回撤（净值曲线）
+    equity = 100000.0
+    peak = equity
+    max_dd = 0.0
+    for t in trades:
+        equity *= (1 + t['return_pct'] / 100)
+        if equity > peak:
+            peak = equity
+        dd = (peak - equity) / peak * 100
+        if dd > max_dd:
+            max_dd = dd
+
+    return {
+        'symbol': symbol,
+        'total_trades': n,
+        'win_count': len(wins),
+        'loss_count': len(losses),
+        'win_rate': round(len(wins) / n * 100, 2),
+        'total_return_pct': round((capital - 100000) / 100000 * 100, 2),
+        'max_drawdown_pct': round(max_dd, 2),
+        'avg_hold_days': round(sum(t['hold_days'] for t in trades) / n, 1),
+        'avg_return': round(sum(rets) / n, 2),
+        'trades': trades
+    }
+
+
+def main():
+    import sqlite3
+
+    DB = 'futu_local/cache/futu_cache_full.db'
+    OUTPUT_DIR = 'strategy_rules/ma_trend_cross_no_stop/results'
+
+    # 如果DB不存在，尝试上层路径
+    if not os.path.exists(DB):
+        DB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), DB)
+
+    # 获取标的列表
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from futu_local.sync_all_my_codes import MY_CODES
+        codes = MY_CODES
+    except Exception:
+        codes = []
+
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+    all_results = []
+    trade_records = []
+
+    for i, code in enumerate(codes, 1):
+        conn = sqlite3.connect(DB)
+        c = conn.cursor()
+        c.execute("""
+            SELECT trade_date, open, high, low, close, volume
+            FROM futu_klines
+            WHERE code=? AND ktype='K_DAY'
+            ORDER BY trade_date ASC
+        """, (code,))
+        rows = c.fetchall()
+        conn.close()
+
+        if not rows:
+            print(f"[{i}] ⚠️ 无数据: {code}")
+            continue
+
+        klines = [{'date': r[0], 'open': r[1], 'high': r[2],
+                   'low': r[3], 'close': r[4], 'volume': r[5]} for r in rows]
+
+        result = backtest_no_stop(code, klines)
+        all_results.append(result)
+
+        if result.get('trades'):
+            trade_records.extend(result['trades'])
+
+        print(f"[{i}] ✅ {code}: {result['total_trades']}笔, "
+              f"{result['total_return_pct']:+.2f}%, 回撤{result['max_drawdown_pct']:.2f}%")
+
+    # 保存汇总
+    summary = {
+        'strategy_key': 'ma_trend_cross_no_stop',
+        'params': {'short_period': 20, 'long_period': 60, 'momentum_period': 20},
+        'results_summary': [
+            {k: v for k, v in r.items() if k != 'trades'}
+            for r in all_results
+        ]
+    }
+    with open(os.path.join(OUTPUT_DIR, 'summary.json'), 'w', encoding='utf-8') as f:
+        json.dump(summary, f, ensure_ascii=False, indent=2)
+
+    # 保存明细
+    if trade_records:
+        import pandas as pd
+        df = pd.DataFrame(trade_records)
+        df.to_csv(os.path.join(OUTPUT_DIR, 'detailed_trades.csv'), index=False)
+
+    print(f"\n🏁 完成: {len(all_results)}只标的, {len(trade_records)}笔交易")
+    print(f"📁 结果: {OUTPUT_DIR}/summary.json + detailed_trades.csv")
+
+
+if __name__ == '__main__':
+    main()

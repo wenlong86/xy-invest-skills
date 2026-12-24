@@ -1,0 +1,189 @@
+[
+  {
+    "symbol": "A500ETF南方",
+    "code": "159352.SZ",
+    "name": "A500ETF南方",
+    "cost_price": 1.006,
+    "stop_loss_pct": 0.15,
+    "stop_loss_price": 0.8551,
+    "stop_loss_reason": "long_term持仓，默认15%止损线",
+    "risk_level": "中风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "电网设备ETF易方达",
+    "code": "560390.SH",
+    "name": "电网设备ETF易方达",
+    "cost_price": 0.981,
+    "stop_loss_pct": 0.1,
+    "stop_loss_price": 0.8829,
+    "stop_loss_reason": "band持仓，默认10%止损线",
+    "risk_level": "高风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "消费ETF汇添富",
+    "code": "159928.SZ",
+    "name": "消费ETF汇添富",
+    "cost_price": 0.814,
+    "stop_loss_pct": 0.1,
+    "stop_loss_price": 0.7326,
+    "stop_loss_reason": "band持仓，默认10%止损线",
+    "risk_level": "高风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "平安银行",
+    "code": "000001.SZ",
+    "name": "平安银行",
+    "cost_price": 11.49,
+    "stop_loss_pct": 0.15,
+    "stop_loss_price": 9.7665,
+    "stop_loss_reason": "long_term持仓，默认15%止损线",
+    "risk_level": "中风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "医疗ETF易方达",
+    "code": "159847.SZ",
+    "name": "医疗ETF易方达",
+    "cost_price": 0.408,
+    "stop_loss_pct": 0.1,
+    "stop_loss_price": 0.3672,
+    "stop_loss_reason": "band持仓，默认10%止损线",
+    "risk_level": "高风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "科创50ETF华夏",
+    "code": "588000.SH",
+    "name": "科创50ETF华夏",
+    "cost_price": 1.432,
+    "stop_loss_pct": 0.15,
+    "stop_loss_price": 1.2172,
+    "stop_loss_reason": "long_term持仓，默认15%止损线",
+    "risk_level": "中风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "红利低波ETF易方达",
+    "code": "563020.SH",
+    "name": "红利低波ETF易方达",
+    "cost_price": 1.173,
+    "stop_loss_pct": 0.15,
+    "stop_loss_price": 0.997,
+    "stop_loss_reason": "long_term持仓，默认15%止损线",
+    "risk_level": "中风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "自由现金流ETF华夏",
+    "code": "159201.SZ",
+    "name": "自由现金流ETF华夏",
+    "cost_price": 1.162,
+    "stop_loss_pct": 0.15,
+    "stop_loss_price": 0.9877,
+    "stop_loss_reason": "long_term持仓，默认15%止损线",
+    "risk_level": "中风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "港股消费ETF易方达",
+    "code": "513070.SH",
+    "name": "港股消费ETF易方达",
+    "cost_price": 1.34,
+    "stop_loss_pct": 0.1,
+    "stop_loss_price": 1.206,
+    "stop_loss_reason": "band持仓，默认10%止损线",
+    "risk_level": "高风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "海尔智家",
+    "code": "600690.SH",
+    "name": "海尔智家",
+    "cost_price": 26.84,
+    "stop_loss_pct": 0.1,
+    "stop_loss_price": 24.156,
+    "stop_loss_reason": "band持仓，默认10%止损线",
+    "risk_level": "高风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "腾讯控股",
+    "code": "00700.HK",
+    "name": "腾讯控股",
+    "cost_price": 389.552,
+    "stop_loss_pct": 0.15,
+    "stop_loss_price": 331.1192,
+    "stop_loss_reason": "long_term持仓，默认15%止损线",
+    "risk_level": "中风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "盈富基金",
+    "code": "02800.HK",
+    "name": "盈富基金",
+    "cost_price": 23.205,
+    "stop_loss_pct": 0.15,
+    "stop_loss_price": 19.7242,
+    "stop_loss_reason": "long_term持仓，默认15%止损线",
+    "risk_level": "中风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "小米集团-W",
+    "code": "01810.HK",
+    "name": "小米集团-W",
+    "cost_price": 31.215,
+    "stop_loss_pct": 0.1,
+    "stop_loss_price": 28.0935,
+    "stop_loss_reason": "band持仓，默认10%止损线",
+    "risk_level": "高风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "安硕恒生科技",
+    "code": "03067.HK",
+    "name": "安硕恒生科技",
+    "cost_price": 11.057,
+    "stop_loss_pct": 0.1,
+    "stop_loss_price": 9.9513,
+    "stop_loss_reason": "band持仓，默认10%止损线",
+    "risk_level": "高风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "XL二南方恒科",
+    "code": "07226.HK",
+    "name": "XL二南方恒科",
+    "cost_price": 5.007,
+    "stop_loss_pct": 0.08,
+    "stop_loss_price": 4.6064,
+    "stop_loss_reason": "short_term持仓，默认8%止损线",
+    "risk_level": "高风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "CWEB",
+    "code": "CWEB.US",
+    "name": "CWEB",
+    "cost_price": 26.58,
+    "stop_loss_pct": 0.08,
+    "stop_loss_price": 24.4536,
+    "stop_loss_reason": "short_term持仓，默认8%止损线",
+    "risk_level": "高风险",
+    "action": "监控止损"
+  },
+  {
+    "symbol": "KWEB",
+    "code": "KWEB.US",
+    "name": "KWEB",
+    "cost_price": 38.13,
+    "stop_loss_pct": 0.08,
+    "stop_loss_price": 35.0796,
+    "stop_loss_reason": "short_term持仓，默认8%止损线",
+    "risk_level": "高风险",
+    "action": "监控止损"
+  }
+]

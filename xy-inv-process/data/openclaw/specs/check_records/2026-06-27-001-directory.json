@@ -1,0 +1,30 @@
+{
+  "check_id": "check_20260627_001",
+  "check_time": "2026-06-27T20:09:00+08:00",
+  "checker": "🦞 小龙",
+  "spec_id": 1,
+  "spec_name": "目录规范",
+  "trigger": "向阳 20:09 要求检查过程记录可追溯化",
+  "check_scope": "根目录+skills/子技能",
+  "checked_files": 170,
+  "violations_found": 168,
+  "violations_detail": [
+    {
+      "file": "skills/xy-inv-report/scripts/report_engine.py",
+      "rule": "禁止 xy_inv_xxx 路径硬编码",
+      "severity": "high",
+      "status": "已修复"
+    },
+    {
+      "file": "skills/xy-inv-market-data/data/hermes/investment_brain.db (软链)",
+      "rule": "数据应在 data/[角色]/ 路径下",
+      "severity": "medium",
+      "status": "ISSUE-053 跟进中"
+    }
+  ],
+  "fixed_count": 1,
+  "fixed_detail": "report_engine.py 路径硬编码 xy_inv_market_data → xy-inv-market-data 修复（ISSUE-050 闭环）",
+  "next_action": "168 个文件路径批量修复纳入 ISS-053/060 系统化处理",
+  "outcome": "向阳指出的目录违规问题已记录，ISSUE-050 已闭环",
+  "growth_note": "今天向阳多次提出规范检查方向（治本/过程记录），PROJ-012 已建立完整框架"
+}

@@ -1,0 +1,123 @@
+{
+  "task_name": "git_sync_checker",
+  "created_at": "2026-06-14T15:56:12.734567",
+  "executions": [
+    {
+      "timestamp": "2026-06-14T15:56:17.036989",
+      "status": "failure",
+      "summary": "Git同步巡检发现5个问题",
+      "discoveries": [
+        "⚠️ 当前分支异常：feature/skill-split（预期：openclaw）",
+        "📝 未提交的更改：299个文件",
+        "⬆️ 本地领先远程：17个commit未推送",
+        "⬇️ 远程领先本地：2个commit未拉取",
+        "   未拉取的commit：\n   cf3d83f Merge branch 'openclaw' of https://github.com/wenlong86/xy-investment-brain into openclaw\n   18c48ee Merge branch 'trae-dev' into openclaw"
+      ],
+      "improvements": [],
+      "metrics": {
+        "issues_found": 5,
+        "notification_sent": false
+      },
+      "next_actions": [
+        "检查并修复同步问题"
+      ],
+      "root_cause": null,
+      "fixed_how": null,
+      "will_recur": null,
+      "recur_indicator": null
+    },
+    {
+      "timestamp": "2026-06-14T16:00:55.372892",
+      "status": "failure",
+      "summary": "Git同步巡检发现5个问题",
+      "discoveries": [
+        "⚠️ 当前分支异常：feature/skill-split（预期：openclaw）",
+        "📝 未提交的更改：312个文件",
+        "⬆️ 本地领先远程：17个commit未推送",
+        "⬇️ 远程领先本地：2个commit未拉取",
+        "   未拉取的commit：\n   cf3d83f Merge branch 'openclaw' of https://github.com/wenlong86/xy-investment-brain into openclaw\n   18c48ee Merge branch 'trae-dev' into openclaw"
+      ],
+      "improvements": [],
+      "metrics": {
+        "issues_found": 5,
+        "notification_sent": false
+      },
+      "next_actions": [
+        "检查并修复同步问题"
+      ],
+      "root_cause": null,
+      "fixed_how": null,
+      "will_recur": null,
+      "recur_indicator": null,
+      "comparison": {
+        "status_changed": false,
+        "discoveries_count_change": 0,
+        "improvements_count_change": 0,
+        "metrics_change": {
+          "issues_found": {
+            "old": 5,
+            "new": 5,
+            "change": 0,
+            "change_pct": 0.0
+          },
+          "notification_sent": {
+            "old": false,
+            "new": false,
+            "change": 0,
+            "change_pct": 0
+          }
+        }
+      }
+    }
+  ],
+  "last_result": {
+    "timestamp": "2026-06-14T16:00:55.372892",
+    "status": "failure",
+    "summary": "Git同步巡检发现5个问题",
+    "discoveries": [
+      "⚠️ 当前分支异常：feature/skill-split（预期：openclaw）",
+      "📝 未提交的更改：312个文件",
+      "⬆️ 本地领先远程：17个commit未推送",
+      "⬇️ 远程领先本地：2个commit未拉取",
+      "   未拉取的commit：\n   cf3d83f Merge branch 'openclaw' of https://github.com/wenlong86/xy-investment-brain into openclaw\n   18c48ee Merge branch 'trae-dev' into openclaw"
+    ],
+    "improvements": [],
+    "metrics": {
+      "issues_found": 5,
+      "notification_sent": false
+    },
+    "next_actions": [
+      "检查并修复同步问题"
+    ],
+    "root_cause": null,
+    "fixed_how": null,
+    "will_recur": null,
+    "recur_indicator": null,
+    "comparison": {
+      "status_changed": false,
+      "discoveries_count_change": 0,
+      "improvements_count_change": 0,
+      "metrics_change": {
+        "issues_found": {
+          "old": 5,
+          "new": 5,
+          "change": 0,
+          "change_pct": 0.0
+        },
+        "notification_sent": {
+          "old": false,
+          "new": false,
+          "change": 0,
+          "change_pct": 0
+        }
+      }
+    }
+  },
+  "growth_metrics": {
+    "total_executions": 2,
+    "success_rate": 0.0,
+    "discoveries": 10,
+    "improvements": 0,
+    "failures": 2
+  }
+}

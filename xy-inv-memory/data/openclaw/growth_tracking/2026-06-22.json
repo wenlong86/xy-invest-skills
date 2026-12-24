@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026-06-22",
+    "round": "第6轮-14:32",
+    "learned": [
+      "git stash pop遇到冲突时，用git status看unmerged paths；文件存在则可直接git add解决",
+      "skills/xy-inv-compliance/push_queue是ISSUE-032待处理项，已迁至deprecated_20260622"
+    ],
+    "problem_found": [
+      "ISSUE-038根目录reports/仍被写入：path_config.py中_REPORTS_ROOT=reports/而非skill子目录",
+      "skills/xy-inv-report/scripts/path_config.py第145行需改为skill子目录路径"
+    ],
+    "improvement": [
+      "ISSUE-032 compliance/push_queue已闭环，commit 7c38b48推送成功"
+    ],
+    "comparison": "相比上轮(第4轮)：增加了ISSUE-032闭环，ISSUE-038定位到具体文件",
+    "timestamp": "2026-06-22T14:38:26.060991"
+  },
+  {
+    "date": "2026-06-22",
+    "round": "第9轮-22:45",
+    "learned": [
+      "hermes/trae-dev/openclaw三分支已全部up-to-date，无冲突需要合并",
+      "PROJ-007目录规范巡检清单：skills/下无xy_inv_xxx文件、禁止双重嵌套skills/skills/"
+    ],
+    "problem_found": [
+      "根目录reports/（包括daily/和openclaw/子目录）仍是ISSUE-038遗留残留，需要迁移到skills/xy-inv-report/data/openclaw/reports/",
+      "skills/xy-inv-compliance/push_queue/停止止损日志已堆积（ISSUE-032已迁移但仍在写入），需进一步处理"
+    ],
+    "improvement": [
+      "data/openclaw/目录已完全迁移到skill子目录（growth_tracking/reports/_push/queue）",
+      "日志统一到logs/openclaw/daily_progress/2026-06-22.json",
+      "ISSUE-036补丁：stop_loss_monitor_v2.py send_alert路径已修复为project_root/push_queue（v2规范）"
+    ],
+    "comparison": "相比上轮(第6轮)：新增growth_tracking和daily_progress写入；根目录reports/残留问题已定位，待下一轮闭环",
+    "timestamp": "2026-06-22T22:55:00+08:00"
+  }
+]

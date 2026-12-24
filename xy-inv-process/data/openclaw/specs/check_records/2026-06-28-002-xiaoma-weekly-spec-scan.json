@@ -1,0 +1,88 @@
+{
+  "check_id": "check_20260628_002",
+  "check_time": "2026-06-28T10:30:00+08:00",
+  "checker": "🐴 小马",
+  "check_type": "小马每周三 04:30 规范监督（监督司法线·首次按周执行）",
+  "trigger": "向阳 2026-06-27 司法独立决策 + 2026-06-28 10:35 节约 token 改每周三 04:30 + cron 46a5bddb243f 首次实际执行",
+  "check_scope": "本周（2026-06-22 ~ 2026-06-28）216 个 commit + 当前仓库状态 + 4 条小马专属规范",
+  "specs_checked": [
+    {"spec_id": 10, "spec_name": "数据库 schema 规范", "scope": "investment_brain.db 多副本 + 0字节空壳 + path_config 真值"},
+    {"spec_id": 11, "spec_name": "推送渠道规范", "scope": "channel_connector.py + send_notification.py + 各 skill 推送入口"},
+    {"spec_id": 12, "spec_name": "报告路径规范", "scope": "reports/ 目录位置 + report_engine.py 硬编码"},
+    {"spec_id": 13, "spec_name": "配置文件唯一源", "scope": "unified_config.json 副本 + cron_config_*.json 散落"}
+  ],
+  "violations_found": 4,
+  "violations_detail": [
+    {
+      "violation_id": "V1",
+      "spec_id": 10,
+      "spec_name": "数据库 schema 规范",
+      "rule": "investment_brain.db 应只有 1 份真值（PROJ-007 后应在 data/hermes/），其他副本应软链或清理",
+      "evidence": "实测 4 份投资脑 DB 大小/Schema 各异：\n• skills/xy-inv-market-data/data/hermes/investment_brain.db (59MB) → 7 tables（含 shadow_transactions/shadow_positions/macro_indicators/market_klines 等）\n• skills/xy-inv-tools/data/openclaw/investment_brain.db (59MB) → 4 tables（market_sentiment/market_klines/symbol_code_mapping）\n• skills/xy-inv-tools/data/hermes/investment_brain.db (31MB) → 3 tables（market_klines/market_sentiment）\n• data/hermes/investment_brain.db (43MB) → 2 tables（market_klines）\n→ 数据割裂：同一份 DB 在 4 个不同位置表结构不同，读写哪个取决于调用者所在路径",
+      "severity": "high",
+      "tracked_issue": "🆕 ISSUE-070（本轮新登记）",
+      "owner": "小马",
+      "deadline": "2026-07-05 04:30（下周三 04:30 验证窗口）"
+    },
+    {
+      "violation_id": "V2",
+      "spec_id": 10,
+      "spec_name": "数据库 schema 规范",
+      "rule": "禁止 0 字节空 DB 壳（会被某些脚本误判为可用）",
+      "evidence": "data/investment_brain.db = 0 字节（创建于 2026-06-28 07:47）\nsymlink 断了，但空壳文件本身没清，会被任何粗心 import 的脚本误用",
+      "severity": "medium",
+      "tracked_issue": "ISSUE-065（2026-06-28 10:30 小马登记·待小树协作清理 36 个硬编码点 + 删除空壳）",
+      "owner": "小马（主推） + 小树（批量协作）",
+      "deadline": "2026-07-05 04:30"
+    },
+    {
+      "violation_id": "V3",
+      "spec_id": 11,
+      "spec_name": "推送渠道规范",
+      "rule": "channel_connector.py 应只有 1 份（PROJ-007 后归属 xy-inv-strategy/modules/strategy/learning/）",
+      "evidence": "2 份完全相同的 channel_connector.py：\n• skills/xy-inv-strategy/modules/strategy/learning/channel_connector.py\n• skills/xy-inv-strategy/modules/strategy/learning/learning/channel_connector.py\ndiff 返回空（字节级完全相同）\n→ 同名子目录嵌套违规 + 推送渠道副本",
+      "severity": "high",
+      "tracked_issue": "🆕 ISSUE-071（本轮新登记）",
+      "owner": "小树",
+      "deadline": "2026-07-05 04:30"
+    },
+    {
+      "violation_id": "V4",
+      "spec_id": 13,
+      "spec_name": "配置文件唯一源",
+      "rule": "unified_config.json 应只有 1 份真值",
+      "evidence": "3 份 unified_config.json：\n• skills/xy-inv-market-data/config/shared/unified_config.json\n• skills/xy-inv-tools/config/unified_config.json\n• skills/xy-inv-tools/data/shared/unified_config.json（PROJ-007 后真值位置）\n→ 与 path_config.get_unified_config_path() 查找顺序不匹配，会触发 FileNotFoundError\n→ 报告引擎虽 try-except 兜底（静默失真）",
+      "severity": "medium",
+      "tracked_issue": "ISSUE-027（2026-06-17 小龙登记 path_config 漂移） + 🆕 ISSUE-072（本轮新登记·专项盯统一配置）",
+      "owner": "小树",
+      "deadline": "2026-07-05 04:30"
+    }
+  ],
+  "compliant_items": [
+    {"spec_id": 12, "note": "data/openclaw/reports/ 已只剩 archive/（无新报告生成）；活跃报告统一在 skills/xy-inv-report/data/openclaw/reports/（13 份，含 06-22 ~ 06-26）；根目录 reports/ 已不存在（ISSUE-038/062 闭环成果）"},
+    {"spec_id": 12, "note": "report_engine.py 路径硬编码已修复（ISSUE-062 闭环）"},
+    {"spec_id": 13, "note": "skill 内 config/ 目录结构合规：每个 skill 都有自己的 config/{hermes,shared,openclaw}.json（按角色分），非重复而是职责分工"}
+  ],
+  "tracked_issue_summary": {
+    "new_issues_this_round": ["ISSUE-070", "ISSUE-071", "ISSUE-072"],
+    "existing_in_progress": ["ISSUE-065", "ISSUE-027"],
+    "owner_distribution": {
+      "小马": ["ISSUE-070", "ISSUE-065"],
+      "小龙": [],
+      "小树": ["ISSUE-071", "ISSUE-072", "ISSUE-027"]
+    }
+  },
+  "fixed_count": 0,
+  "next_action": "3 个新 ISSUE 已分配给责任人（小马+小树），按时间隔离原则 T+4h（即下周三 04:30）由运营线自验证。本轮监督不修复、不推进、不 Close。",
+  "outcome": "本周首次按周三 04:30 频率执行监督司法线扫描，发现 4 类违规（V1-V4），其中 V2/V4 已在历史 ISSUE 中跟进（065/027），新登记 ISSUE-070/071/072。所有违规按向阳司法独立原则分配，运营线下轮自验证。",
+  "growth_note": "本次严格遵守监督司法线边界：仅发现+登记+分配，未做任何修复、未推进任何 ISSUE、未标 Close。V3 channel_connector 重复严格说属于目录嵌套违规（属小龙 #1 规范·目录规范），但同时违反推送渠道规范（#11），按小马监督范围记账登记。",
+  "boundary_check": {
+    "did_i_fix_anything": false,
+    "did_i_close_any_issue": false,
+    "did_i_do_monthly_stats": false,
+    "did_i_assign_properly": true,
+    "did_i_follow_judicial_independence": true,
+    "did_i_modify_path_config_or_db": false,
+    "did_i_run_cron_or_operate": false
+  }
+}

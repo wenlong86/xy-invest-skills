@@ -1,0 +1,66 @@
+{
+  "date": "2026-06-16",
+  "agent": "openclaw",
+  "rounds": [
+    {
+      "round": "第6轮-午报",
+      "time": "12:10",
+      "learned": "午报数据从'拼凑缓存'升级到'DB实时查询+交叉验证'，推送队列路径严格用path_config.py",
+      "discovered": "午后关注清单可提前精确化（14:00港股+15:00A股验证+18:10晚报）",
+      "improvement": "PROJ-007 path修复后需daemon restart验证",
+      "tasks_completed": [
+        "查询 market_klines DB 关键指数",
+        "生成小龙午报内容（值守状态+速览+持仓+进展+风险+下午关注）",
+        "写入推送队列：data/openclaw/_push/queue/noon_20260616.txt"
+      ],
+      "tasks_blocked": [
+        "ISSUE-024 P0 timeoutSeconds - 平台侧"
+      ]
+    },
+    {
+      "round": "第7轮-晚报",
+      "time": "18:10",
+      "learned": "晚报完整跑通report_engine.format_report('evening')全链路：246行6006字符; path_config.py路径规范已落实",
+      "discovered": "1) 港股A股市场情绪数据全部缺失（涨跌比0:0、成交额缺失）连续2天; 2) 影子账户仍0只持仓（hermes DB路径修复未验证）",
+      "improvement": "把'生成report→写reports/→写push_queue'形成标准3步法",
+      "tasks_completed": [
+        "运行 evening_brain_report.py 生成完整晚报",
+        "保存到 reports/openclaw/evening_20260616_1810.txt",
+        "写入推送队列 data/openclaw/_push/queue/evening_20260616_1810.txt"
+      ],
+      "tasks_blocked": [
+        "market_sentiment表结构异常",
+        "ISSUE-025 hermes侧DB路径修复仍未验证",
+        "ISSUE-011 小龙已读无行动（第6天）"
+      ]
+    },
+    {
+      "round": "第8轮-晚报二次触发",
+      "time": "18:37",
+      "learned": "幂等性原则：18:10晚报已落盘，cron二次触发时核对队列文件存在/完整性即可，不重复生成；发现report_engine现在因unified_config.json symlink断裂（指向/home/ubuntu/）跑不通",
+      "discovered": "symlink迁移未完全修复：skills/xy_inv_tools/config/shared/unified_config.json -> /home/ubuntu/xy-investment-brain/... 已断链；该问题早应登记但未进ISSUE_TRACKER",
+      "improvement": "为晚报/日报/午报加幂等保护（先查queue是否已存在）；symlink修复列入下一轮P0",
+      "tasks_completed": [
+        "核对 evening_20260616_1810.txt 完整性（246行UTF-8 ✅）",
+        "记录执行日志 logs/openclaw/daily_progress/2026-06-16.json",
+        "追加成长记录到 growth_tracking/2026-06-16.json"
+      ],
+      "tasks_blocked": [
+        "ISSUE-NEW symlink迁移未完全修复（需登记）"
+      ]
+    }
+  ],
+  "daily_summary": {
+    "substantial_progress": [
+      "晚报全链路跑通（report_engine→reports/→push_queue）",
+      "推送队列路径规范落实（path_config.py PUSH_QUEUE_PATH）",
+      "PROJ-007 path修复机制已基本生效（symlink + module导入成功）"
+    ],
+    "formal_progress": [],
+    "stuck": [
+      "ISSUE-011 小龙已读无行动（第6天）—— 自约束失守",
+      "market_sentiment数据连续2天异常——上游数据问题未根治"
+    ],
+    "growth_judgment": "📈 实质进步（连续4天+），日报/午报/晚报三件套全部走通规范流程，但个人ISSUE-011持续拖延是减分项"
+  }
+}
