@@ -106,6 +106,9 @@ skills/xy-inv-communication/data/shared/
 
 **小马交付流程**：灰度验证 → 有数据支撑 → 写共享笔记@小龙 → push → 小龙4h内拉取执行
 
+> 📄 **详细契约文档**：`data/collaboration/三角色分工协作SOP.md`
+> （小马=策略大脑 / 小龙=执行手脚 / 小树=开发支撑端，含GitHub三分支通信机制与完整协作SOP）
+
 ---
 
 ## 六、向阳的决策模式（团队全员必读）
